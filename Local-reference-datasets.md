@@ -28,13 +28,26 @@ cvmfs_server transaction
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/
 ```
-(On the test server use `"cd /cvmfs/data.test.usegalaxy.no/byhand/"`).
+(Note: On the test server, the second-level directory is named `"data.test.usegalaxy.no"` instead).
 
-Reference datasets under the `"byhand"` directory are usually organized first by genome build and then by data table. E.g. Bowtie indexes for hg19 should be located under `"hg19/bowtie_index/"`. Whole genome sequences in FASTA format is usually placed in a directory called `"seq"`, e.g. `"hg38/seq/"`. Create a new directory for the genomebuild and/or table, if needed, and download/copy the reference dataset file(s) into this directory.
-Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
+Reference datasets under the `"byhand"` directory are usually organized first by genome build and then by data table. E.g. HISAT2 indexes for hg38 should be located under `"hg38/hisat2_index/"`. Whole genome sequences in FASTA format is usually placed in a directory called `"seq"`, e.g. `"hg38/seq/"`. Create a new directory for the genomebuild and/or data table, if needed, and download/copy the reference dataset file(s) into this directory. (Make sure they are readable by all!) Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
 
-5. Next, you must add a new entry for the reference dataset in the _location file_ for the data table
-The contents (or ".loc"-files)
+5. Next, you must add a new entry for the reference dataset in the _location file_ for the data table.
+```bash
+cd /cvmfs/data.usegalaxy.no/byhand/location/
+```
+Find the correct correct loc-file for the data table in this directory, and open it in an available editor of your choice. 
+
+If you are unsure of which loc-file the tool uses, you can examine the "tool_data_table_conf.xml.sample" file that comes with the tool wrapper. If the tool was installed from a tool shed ([Main](https://toolshed.g2.bx.psu.edu/ or [NeLS Tool Shed](https://galaxy-ntnu.bioinfo.no/toolshed_nels/)), you can search for the tool, click on it to bring up the tool's information page and then click on the "Repository Actions" button in the upper-right corner of the page. Select "Browse repository tip files" from the menu. This will show you all the files in the tool wrapper, and you can click on them to view the contents.
+
+If you know the name of the loc-file but the file does not exist in the directory, you must create it yourself. This can be a bit tricky, since the tool will expect the loc-file to be formatted in a certain way (which can vary from table to table). It can be a good idea to look around to see if there is another loc-file for the same table somewhere that you can use as a template. If you SSH into the regular usegalaxy.no VM, you can look in the following two locations: 
+
+ - /cvmfs/data.galaxyproject.org/byhand/location/
+ - /cvmfs/data.galaxyproject.org/managed/location/
+
+
+Log into a server that has the "standard" Galaxy reference data CVMFS, for instance one of the five NeLS Galaxies or usegalaxy.no. Then look in the following two locations. (You can also check the "tool-data" directory, which is usually located under Galaxy's root directory.)  
+
 
 ### Using a Data Manager tool
 
