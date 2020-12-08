@@ -30,7 +30,9 @@ cd /cvmfs/data.usegalaxy.no/byhand/
 ```
 (Note: On the test server, the second-level directory is named `"data.test.usegalaxy.no"` instead).
 
-Reference datasets under the `"byhand"` directory are usually organized first by genome build and then by data table. E.g. HISAT2 indexes for hg38 should be located under `"hg38/hisat2_index/"`. Whole genome sequences in FASTA format is usually placed in a directory called `"seq"`, e.g. `"hg38/seq/"`. Create a new directory for the genomebuild and/or data table, if needed, and download/copy the reference dataset file(s) into this directory. (Make sure they are readable by all!) Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
+Reference datasets under the `"byhand"` directory are usually organized first by genome build and then by data table. E.g. HISAT2 indexes for hg38 are located under `"hg38/hisat2_index/"`. Whole genome sequences in FASTA format is usually placed in a directory called `"seq"`, e.g. `"hg38/seq/"`. If you have more than one dataset for the same genome and each dataset contains multiple files, you can add a third directory level to keep them separate. For instance, we have two RNA STAR reference datasets for SeaLice that were generated with different parameter settings, and these are located in "lsal01/star_index/lsalatl2s_o75" and "lsal01/star_index/lsalatl2s_o99", respectively.
+
+Create a new directory for the genomebuild and data table (and dataset), if needed, and download/copy the reference dataset file(s) into this directory. Make sure the files are readable by all! Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
 
 5. Next, you must add a new entry for the reference dataset in the _location file_ for the data table.
 ```bash
