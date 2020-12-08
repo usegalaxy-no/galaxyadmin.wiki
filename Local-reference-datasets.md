@@ -1,9 +1,11 @@
 ## Background
 Galaxy tools can access shared reference datasets that are described in _Data Tables_. A data table can be specific to a single tool or be used by several tools. For instance, the data tables "`all_fasta`" and "`gene_annotations`" contain, respectively, full genome sequences in FASTA format and feature annotations in GFF/GTF format, and they are both used by many different tools. On the other hand, the table "`bowtie2_indexes`" contains index-files that are specific to the Bowtie2 tool. The contents of a data table are described in _location files_ (or ".loc"-files), which usually provide the _identifier_, _name_ and _genome build_ for each dataset in addition to the full _path_ pointing to the location where the dataset can be found. Usually, a data table is made up of multiple location files that are merged together into a single table. If you have access to the Admin page in Galaxy, you can click on "Data Tables" in the left panel to see an overview of all registered data tables and the corresponding loc-files they are made up of. If you click on the name of a table in the left-most column you can also see the full contents of the table.
 
-## Adding new datasets
+On UseGalaxy.no, we have two repositores with reference datasets that are shared via CVMFS. The first, located in the directory "`/cvmfs/data.galaxyproject.org/`" is prepared and maintained by the greater Galaxy community. The second, located in "`/cvmfs/data.usegalaxy.no/`" is a local repository maintained by Elixir Norway to host reference datasets that we have prepared ourselves.
 
-There are two ways to add local reference datasets
+## Adding new datasets to the local repository
+
+There are two ways to add new reference datasets to our local CVMFS repository
 
 1. [Manually adding datasets and updating configuration files](#manually-adding-datasets-and-updating-configuration-files)
 2. [Using a Data Manager tool](#using-a-data-manager-tool)
