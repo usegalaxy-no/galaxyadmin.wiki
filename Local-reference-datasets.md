@@ -14,7 +14,8 @@ There are two ways to add new reference datasets to our local CVMFS repository
 
 1. Prepare the reference dataset in advance so that it is easily accessible. This could simply mean finding the URL for a reference dataset online or optionally downloading it. For tool-specific indexes, you will probably have to install the tool somewhere yourself and run a specific command in order to create the index file(s).
 
-2. Login as "sysadmin" to the VM containg the local reference CVMFS: `data.usegalaxy.no`  ([Howto?]())
+2. Login as "sysadmin" to the VM containg the local reference CVMFS ([Howto?]()). 
+The name of the VM is `data.usegalaxy.no` for the production server and `data.test.usegalaxy.no` for the test server.
 
 3. Become _root_ and make the CVMFS repository writable with the following commands
 ```bash
@@ -27,6 +28,8 @@ cvmfs_server transaction
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/
 ```
+(On the test server use `"cd /cvmfs/data.test.usegalaxy.no/byhand/"`).
+
 Reference datasets under the `"byhand"` directory are usually organized first by genome build and then by data table. E.g. Bowtie indexes for hg19 should be located under `"hg19/bowtie_index/"`. Whole genome sequences in FASTA format is usually placed in a directory called `"seq"`, e.g. `"hg38/seq/"`. Create a new directory for the genomebuild and/or table, if needed, and download/copy the reference dataset file(s) into this directory.
 Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
 
