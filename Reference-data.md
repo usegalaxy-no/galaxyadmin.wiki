@@ -5,7 +5,7 @@ There are two ways to add local reference datasets
 
 ### Manually adding datasets and updating configuration files
 
-1. Login as "sysadmin" to the VM containg the local reference CVMFS: data.usegalaxy.no  (Howto?)
+1. Login as "sysadmin" to the VM containg the local reference CVMFS: `data.usegalaxy.no`  ([Howto?]())
 
 2. xxx
 
