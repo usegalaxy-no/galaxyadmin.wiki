@@ -51,5 +51,5 @@ Log into a server that has the "standard" Galaxy reference data CVMFS, for insta
 
 ### Using a Data Manager tool
 
-Lorem ipsum
+... coming ...
  
