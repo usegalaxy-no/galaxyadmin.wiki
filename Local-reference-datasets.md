@@ -88,12 +88,12 @@ Alternatively, you can discard the changes with the command: `cvmfs_server abort
 
 8. You can now logout from the DB server and log into "usegalaxy.no" instead to check that the CVMFS is updated there. Note that it will take some time for the changes to be distributed across the nodes, so be patient if it does not happen right away. 
 
-Once the CVMFS has been updated, go to the Admin page in Galaxy and select "Data Tables" from the panel on the left. Search for the data table on the page and click on it (there could be multiple entries, so just select one of them). 
+9. Once the CVMFS has been updated, go to the Admin page in Galaxy and select "Data Tables" from the panel on the left. Search for the data table on the page and click on it (there could be multiple entries, so just select one of them). 
 Click the refresh button to update the table and verify that your new reference dataset now appears. A restart of the Galaxy server should not be necessary, unless you have added a new table definition to the `"tool_data_table_conf.xml"` file. Note that the table does not always update right away. Just keep trying or come back later and try again. (If it still does not work, you can consider a restart of Galaxy.)
 
 ### Adding new genome build keys
 
-9. If you added a reference dataset for a genome build that Galaxy currently does not recognize, you must add the genome build ("dbkey") also. For this, you need a file containing the length of each chromosome/scaffold in the genome in a two-column TAB-separated format where the first column contains the chromosome names (make sure these are the same names as used by the other reference datasets for this genome!) and the second column is the corresponding length (in bp). You can use the "faSize" tool (available from UCSC or BioConda) to create such a file based on the genome FASTA.
+If you added a reference dataset for a genome build that Galaxy currently does not recognize, you must add the genome build ("dbkey") also. For this, you need a file containing the length of each chromosome/scaffold in the genome in a two-column TAB-separated format where the first column contains the chromosome names (make sure these are the same names as used by the other reference datasets for this genome!) and the second column is the corresponding length (in bp). You can use the "faSize" tool (available from UCSC or BioConda) to create such a file based on the genome FASTA.
 
 Make the CVMFS writeable, as described above, and place the file in this directory
 
