@@ -66,7 +66,7 @@ If you don't find it here, but you know the name of a tool that uses this table,
 
 6. If the `"/cvmfs/data.usegalaxy.no/byhand/location/"` directory did _not_ contain a loc-file for the data table and you had to create a new one, you must also add the table definition for the table to the file `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`. 
 
-A table definition consists of an outer `"<table>"` element with a "name" attribute specifying the name of the table. This element also has two child-elements. First, a `"<columns>"` element which should contain a comma-separated list of the names of the columns in the table, and also a `"<file>"` element with a "path" attribute that points to the location of the corresponding loc-file within the "/cvmfs/data.usegalaxy.no/byhand/location/" directory
+A table definition consists of an outer `"<table>"` element with a "name" attribute specifying the name of the table. This element also has two child-elements. First, a `"<columns>"` element which should contain a comma-separated list of the names of the columns in the table, and also a `"<file>"` element with a "path" attribute that points to the location of the corresponding loc-file within the "/cvmfs/data.usegalaxy.no/byhand/location/" directory.
 
 For example, here is the table definition for the local "all_fasta" data table.
 ```xml
