@@ -43,7 +43,7 @@ Find the correct loc-file for the data table in this directory, and open it in a
 ```
 # all_fasta.loc.sample
 # This file has the format (white space characters are TAB characters):
-# <unique_build_id>      <dbkey> <display_name>  <file_path>
+# <unique_build_id>  <dbkey>  <display_name>  <file_path>
 #
 apiMel3        apiMel3 Honeybee (Apis mellifera): apiMel3      /path/to/genome/apiMel3/apiMel3.fa
 hg19canon      hg19    Human (Homo sapiens): hg19 Canonical    /path/to/genome/hg19/hg19canon.fa
