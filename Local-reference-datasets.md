@@ -64,7 +64,7 @@ If you know the name of the loc-file but the file does not exist in the director
 
 If you don't find it here, but you know the name of a tool that uses this table, you can search for the tool in a tool shed and "Browse [its] repository tip files" as explained above. The wrapper should contain a "tool-data" directory with a sample loc-file for the data table, and the top-level directory should also contain a sample "tool_data_table_conf.xml" file.
 
-6. If the `"/cvmfs/data.usegalaxy.no/byhand/location/"` directory did _not_ contain a loc-file for the data table and you had to create a new one in the step aboe, you must also add the table definition for the table to the file `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`. 
+6. If the `"/cvmfs/data.usegalaxy.no/byhand/location/"` directory did _not_ contain a loc-file for the data table and you had to create a new one in the step above, you must also add the table definition for the table to the file `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`. 
 
 A table definition consists of an outer `"<table>"` element with a "name" attribute specifying the name of the table. This element also has two child-elements. First, a `"<columns>"` element which should contain a comma-separated list of the names of the columns in the table, and also a `"<file>"` element with a "path" attribute that points to the location of the corresponding loc-file within the "/cvmfs/data.usegalaxy.no/byhand/location/" directory.
 
