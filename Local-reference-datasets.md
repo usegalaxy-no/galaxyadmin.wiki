@@ -16,7 +16,7 @@ There are two ways to add new reference datasets to our local CVMFS repository
 
 2. Login as "sysadmin" to the VM containg the local reference CVMFS: `data.usegalaxy.no`  ([Howto?]())
 
-3. Become _root_ and make the CVMFS writable with the following commands
+3. Become _root_ and make the CVMFS repository writable with the following commands
 ```bash
 sudo -s  
 cvmfs_server transaction
