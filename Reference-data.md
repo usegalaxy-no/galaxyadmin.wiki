@@ -15,12 +15,12 @@ sudo -s
 cvmfs_server transaction
 ```
 
-4. Create a new directory (if necessary) and add the data to the CVMFS in the right location under `/cvmfs/data.usegalaxy.no/byhand/`.
+4. Create a new directory (if necessary) and add the data to the CVMFS in the right location
 
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/
 ```
-Reference datasets under the "`byhand`" directory are usually organized first by genome build and then by table. E.g. Bowtie indexes for hg19 should be located under "`hg19/bowtie_index/`". Whole genome sequences in FASTA format is usually placed in a directory called "`seq`", e.g. "`hg38/seq/`". Create a new directory for the genomebuild and/or table, if needed, and download/copy the reference datasets into this directory.
+Reference datasets under the `"byhand"` directory are usually organized first by genome build and then by table. E.g. Bowtie indexes for hg19 should be located under `"hg19/bowtie_index/"`. Whole genome sequences in FASTA format is usually placed in a directory called "`seq`", e.g. "`hg38/seq/`". Create a new directory for the genomebuild and/or table, if needed, and download/copy the reference datasets into this directory.
 Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
 
 
