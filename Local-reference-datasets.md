@@ -40,23 +40,17 @@ cd /cvmfs/data.usegalaxy.no/byhand/location/
 ```
 Find the correct loc-file for the data table in this directory, and open it in an available text editor of your choice to add a new entry. The format (column definitions) of the loc-file is usually described in the file itself. This normally includes a unique _identifier_ for the dataset (often called _value_), the genome build (_dbkey_), a _name_ (which will be displayed to the user) and the _path_ pointing to the dataset, as shown in the example below.
 
-> #This file lists the locations and dbkeys of all the fasta files
-> #under the "genome" directory (a directory that contains a directory
-> #for each build). The script extract_fasta.py will generate the file
-> #all_fasta.loc. This file has the format (white space characters are
-> #TAB characters):
-> #
-> #<unique_build_id>      <dbkey> <display_name>  <file_path>
-> #
-> #So, all_fasta.loc could look something like this:
-> #
-> apiMel3        apiMel3 Honeybee (Apis mellifera): apiMel3      /path/to/genome/apiMel3/apiMel3.fa
-> hg19canon      hg19    Human (Homo sapiens): hg19 Canonical    /path/to/genome/hg19/hg19canon.fa
-> hg19full       hg19    Human (Homo sapiens): hg19 Full /path/to/genome/hg19/hg19full.fa
+```
+# all_fasta.loc.sample
+# This file has the format (white space characters are TAB characters):
+# <unique_build_id>      <dbkey> <display_name>  <file_path>
+#
+apiMel3        apiMel3 Honeybee (Apis mellifera): apiMel3      /path/to/genome/apiMel3/apiMel3.fa
+hg19canon      hg19    Human (Homo sapiens): hg19 Canonical    /path/to/genome/hg19/hg19canon.fa
+hg19full       hg19    Human (Homo sapiens): hg19 Full /path/to/genome/hg19/hg19full.fa
+```
 
-
-
- The path should always be absolute (starting with "/") but . If the reference dataset only contains a single file, the path should point directory to this file. If the reference dataset contains multiple files, the path would normally point to the parent directory. 
+The path should always be absolute (starting with "/") but . If the reference dataset only contains a single file, the path should point directory to this file. If the reference dataset contains multiple files, the path would normally point to the parent directory. 
 Note that the columns in the loc-file _must_ be separated with TABs. It is a good idea to check afterwards that the file is correctly formatted, for instance by using the command `"cut -f _N_ <file>"` to extract the columns one by one (start with N=1 and increase it).
 
 If you are adding a reference dataset for a specific tool but are unsure of which loc-file the tool uses, you can examine the "tool_data_table_conf.xml.sample" file that comes with the tool wrapper. If the tool was installed from a tool shed ([Main](https://toolshed.g2.bx.psu.edu/ or [NeLS Tool Shed](https://galaxy-ntnu.bioinfo.no/toolshed_nels/)), you can search for the tool, click on it to bring up the tool's information page and then click on the "Repository Actions" button in the upper-right corner of the page. Select "Browse repository tip files" from the menu. This will show you all the files in the tool wrapper, and you can click on them to view the contents.
