@@ -82,9 +82,9 @@ Again, the tools will expect the table to be defined in a certain way with certa
 cd
 cvmfs_server publish
 ```
-(The first "cd" command is just to take you back to your home directory, since you cannot commit the changes while you are inside the CVMFS directory).
+ (The first "cd" command is just to take you back to your home directory, since you cannot commit the changes while you are inside the CVMFS directory).
 
-Alternatively, you can discard the changes with the command: `cvmfs_server abort`.
+ Alternatively, you can discard the changes with the command: `cvmfs_server abort`.
 
 8. You can now logout from the DB server and log into "usegalaxy.no" instead to check that the CVMFS is updated there. Note that it will take some time for the changes to be distributed across the nodes, so be patient if it does not happen right away. 
 
