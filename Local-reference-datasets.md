@@ -38,7 +38,7 @@ Create a new directory for the genomebuild and data table (and dataset), if need
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/location/
 ```
-Find the correct loc-file for the data table in this directory, and open it in an available text editor of your choice to add a new entry. The format (column definitions) of the loc-file is usually described in the file itself. This normally includes a unique _identifier_ for the dataset (often called _value_), the genome build (_dbkey_), a _name_ (which will be displayed to the user) and the _path_ pointing to the dataset, as shown in the example below.
+Find the correct loc-file for the data table in this directory, and open it in an available text editor of your choice to add a new entry. The format (column definitions) of the loc-file is usually described in the file itself. This normally includes a unique _identifier_ for the dataset (often called _value_), the genome build (_dbkey_), a _name_ (which will be displayed to the user) and the _path_ pointing to the dataset, as shown in the example loc-file below.
 
 ```
 # all_fasta.loc.sample
