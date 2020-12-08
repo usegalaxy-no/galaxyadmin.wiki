@@ -38,7 +38,7 @@ Create a new directory for the genomebuild and data table (and dataset), if need
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/location/
 ```
-Find the correct correct loc-file for the data table in this directory, and open it in an available editor of your choice. 
+Find the correct correct loc-file for the data table in this directory, and open it in an available text editor of your choice (vim, nano or emacs). 
 
 If you are unsure of which loc-file the tool uses, you can examine the "tool_data_table_conf.xml.sample" file that comes with the tool wrapper. If the tool was installed from a tool shed ([Main](https://toolshed.g2.bx.psu.edu/ or [NeLS Tool Shed](https://galaxy-ntnu.bioinfo.no/toolshed_nels/)), you can search for the tool, click on it to bring up the tool's information page and then click on the "Repository Actions" button in the upper-right corner of the page. Select "Browse repository tip files" from the menu. This will show you all the files in the tool wrapper, and you can click on them to view the contents.
 
