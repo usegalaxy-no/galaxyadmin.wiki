@@ -1,6 +1,6 @@
 * How to add a new tool
 * How to add local reference data
-* How to add a new Galaxy Admin
+* How to add a new Galaxy Admin with access to the Admin page
 * How to access the server with SSH
 * How to restart Galaxy
 * How to make changes to the NeLS style
