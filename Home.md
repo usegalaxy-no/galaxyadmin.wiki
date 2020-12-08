@@ -1,1 +1,3 @@
-Welcome to the galaxyadmin wiki!
+Contents
+
+- [FAQ](FAQ)
