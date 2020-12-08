@@ -1,7 +1,7 @@
 There are two ways to add local reference datasets
 
-1. [Manually adding datasets and updating configuration files](manually-adding-datasets-and-updating-configuration-files)
-2. [Using a Data Manager tool](using-a-data-manager-tool)
+1. [Manually adding datasets and updating configuration files](#manually-adding-datasets-and-updating-configuration-files)
+2. [Using a Data Manager tool](#using-a-data-manager-tool)
 
 ### Manually adding datasets and updating configuration files
 
