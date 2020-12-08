@@ -77,6 +77,35 @@ For example, here is the table definition for the local "all_fasta" data table.
 ```
 Again, the tools will expect the table to be defined in a certain way with certain column names, so you should check if you can find an existing table definition for the table and use that. You can SSH into the `"usegalaxy.no"` VM and the look at the two files `"/cvmfs/data.galaxyproject.org/byhand/location/tool_data_table_conf.xml"` and `"/cvmfs/data.galaxyproject.org/managed/location/tool_data_table_conf.xml"` to see if any of them contain a definition of the table in question, or find a sample "tool_data_table_conf.xml" file bundled with a tool wrapper that uses this table in a tool shed and copy/paste the table definition from there. Just remember to change the "path" attribute of the `"<file>"` element to point to the local loc-file under the "/cvmfs/data.usegalaxy.no/byhand/location/" directory when you add the table definition to `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`.
 
+7. Finally, you must publish the changes to the CVMFS repository and make it read-only again. 
+```
+cd
+cvmfs_server publish
+```
+(The first "cd" command is just to take you back to your home directory, since you cannot commit the changes while you are inside the CVMFS directory).
+
+Alternatively, you can discard the changes with the command `"cvmfs_server abort"`.
+
+8. You can now logout from the DB server and log into "usegalaxy.no" instead to check that the CVMFS is updated there. Note that it will take some time before the changes are distributed across the nodes. 
+
+Once the CVMFS has been updated, go to the Admin page in Galaxy and select "Data Tables" from the panel on the left. Search for the data table on the page and click on it (there could be multiple entries, so just select one of them). 
+Click the refresh button to update the table and verify that your new reference dataset now appears. A restart of the Galaxy server should not be necessary, unless you have added a new table definition to the `"tool_data_table_conf.xml"` file. Note that the table does not always update right away. Just keep trying or come back later and try again. (If it still does not work, you can consider a restart of Galaxy.)
+
+### Adding new genome build keys
+
+9. If you added a reference dataset for a genome build that Galaxy currently does not recognize, you must add the genome build ("dbkey") also. For this, you need a file containing the length of each chromosome/scaffold in the genome in a two-column TAB-separated format where the first column contains the chromosome names (make sure these are the same names as used by the other reference datasets for this genome!) and the second column is the corresponding length (in bp). You can use the "faSize" tool (available from UCSC or BioConda) to create such a file based on the genome FASTA.
+
+Make the CVMFS writeable, as described above, and place the file in this directory
+
+`/cvmfs/data.usegalaxy.no/byhand/lengths/`
+
+The file should be named after the genome build (with optional ".len" suffix), e.g. "hg38.len".
+Next, open the file `/cvmfs/data.usegalaxy.no/byhand/location/dbkeys.loc` in a text editor and add a new line for your genome build.
+
+Enter the unique ID ("dbkey") for the genome in the first column (e.g. "hg38"), a descriptive name in the second column (e.g. "Human Dec. 2013 (GRCh38/hg38)" ) and finally the full path to the chromosome lengths-file in the third column. Publish the results to CVMFS as explained above and refresh the data table via the Galaxy Admin page.   
+
+***
+
 ### Using a Data Manager to add reference datasets
 
 ... coming ...
