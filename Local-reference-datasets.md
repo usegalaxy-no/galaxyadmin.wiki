@@ -102,7 +102,7 @@ Make the CVMFS writeable, as described above, and place the file in this directo
 The file should be named after the genome build (with optional ".len" suffix), e.g. "hg38.len".
 Next, open the file `/cvmfs/data.usegalaxy.no/byhand/location/dbkeys.loc` in a text editor and add a new line for your genome build.
 
-Enter the unique ID ("dbkey") for the genome in the first column (e.g. "hg38"), a descriptive name in the second column (e.g. "Human Dec. 2013 (GRCh38/hg38)" ) and finally the full path to the chromosome lengths-file in the third column. Verify that the loc-file is correctly TAB-separated afterwards. Publish the results to CVMFS as explained above and refresh the "__dbkeys__" data table via the Admin page in Galaxy.   
+Enter the unique ID ("dbkey") for the genome in the first column (e.g. "hg38"), a descriptive name in the second column (e.g. "Human Dec. 2013 (GRCh38/hg38)" ) and finally the full path to the chromosome lengths-file in the third column. Verify that the loc-file is correctly TAB-separated afterwards. Publish the results to CVMFS as explained above and refresh the `"__dbkeys__"` data table via the Admin page in Galaxy.   
 
 ***
 
