@@ -51,7 +51,7 @@ hg19full     hg19      Human (Homo sapiens): hg19 Full         /path/to/genome/h
 ```
 
 The path should always be absolute (starting with "/"), but different tables have different ways of defining the path. 
-If the reference dataset only contains a single file, the path should point directory to this file. If the reference dataset contains multiple files, the path would normally point to the parent directory. Some tools use other alternatives. For instance, reference datasets for Bowtie2 and HISAT2 consist of multiple files that have the same name but with different suffixes. For these tools, the path should be the full absolute path up to and including the common name-prefix (so if you run the command `"ls /path_with_name_prefix*"` you should see all the reference files listed).
+If the reference dataset only contains a single file, the path should point directly to this file. If the reference dataset contains multiple files, the path would normally point to the parent directory of the files. Some tools use other alternatives, however. For instance, reference datasets for Bowtie2 and HISAT2 consist of multiple files that have the same name but with different suffixes. For these tools, the path should be the full absolute path up to and including the common name-prefix (so if you run the command `"ls /path_with_name_prefix*"` you should see all the reference files listed).
 
 Note that the columns in the loc-file _must_ be separated with TABs. It is a good idea to check afterwards that the file is correctly formatted, for instance by using the command `"cut -f N <file>"` to extract the columns one by one (start with N=1 and increase it).
 
