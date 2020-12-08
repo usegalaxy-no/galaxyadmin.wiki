@@ -4,3 +4,4 @@
 * How to access the server with SSH
 * How to restart Galaxy
 * How to make changes to the NeLS style
+* How to get information from the logs
