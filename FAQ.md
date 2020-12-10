@@ -3,6 +3,7 @@
 - How to upgrade Galaxy to a new release `[Torfinn]`
 - How to update playbooks
 - How to add a new Galaxy Admin with access to the Admin page `[Torfinn]`
+- How to update the playbooks to grant a new Galaxy Admin ssh access
 - [How to access the server with SSH](How-to-ssh)  `[Kjell]`
 - How to restart Galaxy
 - How to make changes to the NeLS style `[Kjetil]`
