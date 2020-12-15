@@ -13,7 +13,7 @@ Log into the database node (for test or prod) as "sysadmin" [[Howto?]](How-to-ss
 ```bash
 pg_dump usegalaxy > backupfile.sql
 ```
-Note that the test database is called "usegalaxy-test" instead of "usegalaxy".
+Note that the database on the test instance is called "usegalaxy-test" instead of "usegalaxy".
 
 You can also temporarily disable job dispatching by logging in to the Galaxy server, go to the Admin page, select "Jobs" in the panel on the left and toggle the switch on top of the page. Make sure to reenable job dispatching again after you have done the upgrade.
 
