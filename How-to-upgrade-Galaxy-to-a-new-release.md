@@ -60,9 +60,9 @@ This description assumes that someone has followed the steps to upgrade the test
 Move into the playbook directory and do a "`git pull`", if necessary, to get the latest updates. Make sure you are on the "master" branch. (`git checkout master`). Check that the version in the playbook is correct by running 
 ```bash
 grep "galaxy_commit_id" env/main/group_vars/env.yml  
+```
 If the version is incorrect, the repository needs to be updated first. (See above).
 
-```
 Run the playbook inside the "`env/main`" directory. This will run it against the production stack defined in "`env/main/hosts`".
 ```bash
    cd env/main
