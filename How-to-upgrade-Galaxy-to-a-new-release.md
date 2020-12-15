@@ -41,7 +41,7 @@ To run the playbook on the test server, change into the "`env/test`" directory a
 ```bash
 ansible-playbook -v galaxy.yml
 ```
-This will run against the hosts defined in the file "`env/test/hosts`", which is the test stack. The playbook will restart the Galaxy server automatically after the upgrade. If the playbook finishes without problems, you can start testing.
+This will run against the hosts defined in the file "`env/test/hosts`", which is the test stack. The playbook will restart the Galaxy server automatically after the upgrade. If the playbook finishes without problems, you can start testing afterwards.
 
 When you are done testing, you should prepare the playbook for upgrade to production.
 Open the file "`env/main/group_vars/env.yml`" in an editor and update the setting "`galaxy_commit_id`" to point to the same release that you just used for the test server. Then commit the changes to your upgrade branch, merge the changes into the master branch and push them back to GitHub.
