@@ -1,6 +1,6 @@
 - How to add a new tool `[Torfinn]`
 - [How to add local reference data](Local-reference-datasets)
-- How to upgrade Galaxy to a new release `[Torfinn]`
+- How to upgrade Galaxy to a new release `[Torfinn/Kjetil]`
 - How to update playbooks
 - How to add a new Galaxy Admin with access to the Admin page `[Torfinn]`
 - How to update the playbooks to grant a new Galaxy Admin ssh access
