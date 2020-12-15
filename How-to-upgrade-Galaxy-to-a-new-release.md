@@ -36,7 +36,7 @@ galaxy_config:
     Add_new_setting_here: some_value
 ```
 
-To run the playbook on the test server, move into the "`env/test`" directory and execute the command:
+To run the playbook on the test server, change into the "`env/test`" directory and execute the command:
 
 ```bash
 ansible-playbook -v galaxy.yml
