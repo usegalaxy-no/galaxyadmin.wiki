@@ -51,7 +51,7 @@ git checkout master
 git merge upgrade_21.01
 git push origin
 ```
-If you don’t have push rights, you must set up a pull request instead [[Howto?]](How-to-update-playbooks).
+If you don't have write access to the GitHub repository, you must set up a pull request instead [[Howto?]](How-to-update-playbooks).
 
 # Upgrade in production
 This description assumes that someone has followed the steps above to upgrade the test server first and the playbook repository has been updated.
