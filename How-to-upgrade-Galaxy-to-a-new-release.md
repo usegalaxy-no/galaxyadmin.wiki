@@ -19,7 +19,7 @@ You can also temporarily disable job dispatching by logging in to the Galaxy ser
 
 
 # Upgrade in test
-The test server should always be upgraded first and tested thouroughly before the production server is upgraded. To keep the changes you make to the playbook separate, you should create a new branch in the repository, e.g.:
+The test server should always be upgraded first and tested thoroughly before the production server is upgraded. To keep the changes you make to the playbook separate, you should create a new branch in the repository, e.g.:
 ```bash
 git checkout -b upgrade_21.01
 ```
