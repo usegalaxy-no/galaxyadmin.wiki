@@ -54,7 +54,7 @@ git push origin
 If you don’t have push rights, you must set up a pull request instead [[Howto?]](How-to-update-playbooks).
 
 # Upgrade in production
-This description assumes that someone has followed the steps to upgrade the test server above first and the playbook repository has been updated.
+This description assumes that someone has followed the steps above to upgrade the test server first and the playbook repository has been updated.
 
 Move into the playbook directory and do a "`git pull`", if necessary, to get the latest updates. Make sure you are on the "master" branch. (`git checkout master`). Check that the version in the playbook is correct by running 
 ```bash
