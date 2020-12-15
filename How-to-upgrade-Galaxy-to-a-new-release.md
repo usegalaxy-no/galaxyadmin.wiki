@@ -1,5 +1,5 @@
 # Preparation
-The upgrade process can be performed by running the infrastructure playbook on your local computer. You don’t have to login to the usegalaxy.no server to do this. It you haven’t obtained the [playbook](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
+The upgrade process can be performed by running the infrastructure playbook on your local computer. You don’t have to login to the UseGalaxy.no server to do this. It you haven’t obtained the [playbook](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook.git
 cd infrastructure-playbook
