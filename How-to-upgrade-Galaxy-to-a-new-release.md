@@ -56,7 +56,7 @@ If you don’t have push rights, you must set up a pull request instead [[Howto?
 # Upgrade in production
 This description assumes that someone has followed the steps above to upgrade the test server first and the playbook repository has been updated.
 
-Move into the playbook directory and do a "`git pull`", if necessary, to get the latest updates. Make sure you are on the "master" branch. (`git checkout master`). Check that the version in the playbook is correct by running 
+Change into the playbook directory and do a "`git pull`", if necessary, to get the latest updates. Make sure you are on the "master" branch. (`git checkout master`). Check that the version in the playbook is correct by running 
 ```bash
 grep "galaxy_commit_id" env/main/group_vars/env.yml  
 ```
