@@ -18,7 +18,7 @@ Note that the test database is called "usegalaxy-test" instead of "usegalaxy".
 You can also temporarily disable job dispatching by logging in to the Galaxy server, go to the Admin page, select "Jobs" in the panel on the left and toggle the switch on top of the page. Make sure to reenable job dispatching again after you have done the upgrade.
 
 
-# Upgrade in Test
+# Upgrade in test
 The test server should always be upgraded first and tested thouroughly before the production server is upgraded. To keep the changes you make to the playbook separate, you should create a new branch in the repository, e.g.:
 ```bash
 git checkout -b upgrade_21.01
