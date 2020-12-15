@@ -21,8 +21,9 @@ You can also temporarily disable job dispatching by logging in to the Galaxy ser
 The test server should always be upgraded first and tested thouroughly before the production server is upgraded. To keep the changes you make to the playbook separate, you should create a new branch in the repository, e.g.:
 ```bash
 git checkout -b upgrade_21.01
-```bash
-Open the file "env/test/group_vars/env.yml" in an editor and update the setting "galaxy_commit_id" to point to the latest Galaxy release, e.g. "release_21.01".
+```
+
+Open the file "`env/test/group_vars/env.yml`" in an editor and update the setting "galaxy_commit_id" to point to the latest Galaxy release, e.g. "release_21.01".
 
 The new release may include features that have to be configured in the "galaxy.yml" config file. Read the on-line release notes carefully to find out if this is the case. If modifications to "galaxy.yml" are needed, open the file "env/common/group_vars/galaxy.yml" in an editor (this file is shared between test and production), and add/modify the settings in the "galaxy" block under "galaxy_config".
 ```yaml
