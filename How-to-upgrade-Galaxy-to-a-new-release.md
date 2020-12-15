@@ -44,7 +44,7 @@ ansible-playbook -v galaxy.yml
 This will run against the hosts defined in the file "`env/test/hosts`", which is the test stack. The playbook will restart the Galaxy server automatically after the upgrade. If the playbook finishes without problems, you can start testing afterwards. You should also commit the upgrade branch to the GitHub repository in case you or someone else needs to run the playbook again.
 
 ```bash
-git commit -a -m "Upgraded playbook to Galaxy version 21.01"
+git commit -a -m "Upgraded playbook to Galaxy version 21.01 for test instance"
 git push origin
 ```
 If you don't have write access to the repository, you must set up a pull request instead [[Howto?]](How-to-update-playbooks).
@@ -54,7 +54,7 @@ If you don't have write access to the repository, you must set up a pull request
 When you are done testing, you should prepare the playbook for upgrade to production.
 Open the file "`env/main/group_vars/env.yml`" in an editor and update the setting "galaxy_commit_id" to point to the same release that you just used for the test server. Then commit the changes to your upgrade branch, merge the changes into the master branch and push them back to GitHub.
 ```bash
-git commit -a -m "Upgraded playbook to Galaxy version 21.01"
+git commit -a -m "Upgraded playbook to Galaxy version 21.01 for prod instance"
 git checkout master
 git merge upgrade_21.01
 git push origin
