@@ -26,7 +26,7 @@ git checkout -b upgrade_21.01
 
 Open the file "`env/test/group_vars/env.yml`" in an editor and update the setting "galaxy_commit_id" to point to the latest Galaxy release, e.g. "release_21.01".
 
-The new release may include features that have to be configured in the "galaxy.yml" config file. Read the on-line release notes carefully to find out if this is the case. If modifications to "galaxy.yml" are needed, open the file "env/common/group_vars/galaxy.yml" in an editor (this file is shared between test and production), and add/modify the settings in the "galaxy" block under "galaxy_config".
+The new release may include features that have to be configured in the "galaxy.yml" config file. Read the on-line release notes carefully to find out if this is the case. If modifications to "galaxy.yml" are needed, open the file "`env/common/group_vars/galaxy.yml`" in an editor (this file is shared between test and production), and add/modify the settings in the "galaxy" block under "galaxy_config".
 ```yaml
 galaxy_config:
   galaxy:
