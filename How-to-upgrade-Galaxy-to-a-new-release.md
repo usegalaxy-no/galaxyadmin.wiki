@@ -6,7 +6,7 @@ cd infrastructure-playbook
 ```
 If you already have the playbook, do a "`git pull`" in the playbook directory to get the latest changes.
 
-In order to run the playbook, you need a master password that can be obtained from Kim or Torfinn. Save this password in a file called "`XXX/???`". Also, if you don’t have Ansible already, you must install this first.
+In order to run the playbook, you need a master password that can be obtained from Kim or Torfinn. Save this password in a file called "`XXX/???`". Also, if you don't have Ansible already, you must install this first.
 
 Before you upgrade Galaxy, it can be wise to make a backup of the database, just in case. 
 Log into the database node (for test or prod) as "sysadmin" [[Howto?]](How-to-ssh) and run:
