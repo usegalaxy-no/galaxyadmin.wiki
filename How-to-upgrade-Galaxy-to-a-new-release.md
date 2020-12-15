@@ -10,7 +10,7 @@ If you already have the playbook, do a "`git pull`" in the playbook directory to
 In order to run the playbook, you need a master password that can be obtained from Kim or Torfinn. Save this password in a file called "???". Also, if you don’t have Ansible already, you must install this first.
 
 Before you upgrade Galaxy, it can be wise to make a backup of the database, just in case. 
-Log into the database node (test or prod) as sysadmin [Howto?](x) and run:
+Log into the database node (test or prod) as sysadmin [[Howto?]](How-to-ssh) and run:
 ```bash
 pg_dump usegalaxy > backupfile.sql
 ```
