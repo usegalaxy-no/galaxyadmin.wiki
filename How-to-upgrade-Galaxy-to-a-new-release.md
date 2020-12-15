@@ -1,68 +1,63 @@
-## Preparation
+# Preparation
 The upgrade process can be performed by running the playbook on your local computer. You don’t have to login to the usegalaxy.no server.
 It you haven’t obtained the [UseGalaxy.no infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the commands
-``
+```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook.git
 cd infrastructure-playbook
+```
+If you already have the playbook, do a "`git pull`" in the playbook directory to get the latest changes.
 
-If you already have the playbook. Do a “git pull” in the playbook directory to get the latest changes.
-
-In order to run the playbook, you need a master password that can be obtained from Kim or Torfinn. Save this password in a file called “XXX”. Also, if you don’t have Ansible already, you must install this first.
+In order to run the playbook, you need a master password that can be obtained from Kim or Torfinn. Save this password in a file called "???". Also, if you don’t have Ansible already, you must install this first.
 
 Before you upgrade Galaxy, it can be wise to make a backup of the database, just in case. 
 Log into the database server (db.usegalaxy.no or db.test.usegalaxy.no) and run:
-
+```bash
 pg_dump usegalaxy > backupfile.sql
+```
+You can also temporarily disable job dispatching by logging in to the Galaxy server, go to the Admin page, select "Jobs" in the panel on the left and toggle the switch on top of the page. Make sure to reenable job dispatching again after you have done the upgrade.
 
-You can also temporarily disable job dispatching by logging in to the Galaxy server, go to the Admin page, select “Jobs” in the panel on the left and toggle the switch on top of the page. Make sure to reenable job dispatching again after you have done the upgrade.
 
-
-Upgrade in Test
+# Upgrade in Test
 The test server should always be upgraded first and tested thouroughly before the production server is upgraded. To keep the changes you make to the playbook separate, you should create a new branch in the repository, e.g.:
-
+```bash
 git checkout -b upgrade_21.01
+```bash
+Open the file "env/test/group_vars/env.yml" in an editor and update the setting "galaxy_commit_id" to point to the latest Galaxy release, e.g. "release_21.01".
 
-Open the file “env/test/group_vars/env.yml” in an editor and update the setting “galaxy_commit_id” to point to the latest Galaxy release, e.g. “release_21.01”.
-
-The new release may include features that have to be configured in the “galaxy.yml” config file. Read the on-line release notes carefully . If there are  
-Open the file “env/common/group_vars/galaxy.yml” in an editor (this file is shared between test and production), and add the setting to the “galaxy” block under “galaxy_config”.
-
+The new release may include features that have to be configured in the "galaxy.yml" config file. Read the on-line release notes carefully to find out if this is the case. If modifications to "galaxy.yml" are needed, open the file "env/common/group_vars/galaxy.yml" in an editor (this file is shared between test and production), and add/modify the settings in the "galaxy" block under "galaxy_config".
+```yaml
 galaxy_config:
   galaxy:
     brand: "Norway"
     admin_users: "{{ galaxy_admin }}"
-    …
+    ...
     Add_new_setting_here: some_value
+```
 
+To run the playbook, move into the "env/test" directory and execute the command:
 
-
-
-To run the playbook, move into the “env/test” directory and execute the command:
-
+```bash
 	ansible-playbook -v galaxy.yml
-
-This will run against the hosts defined in the file “env/test/hosts”, which is the test stack.
+```
+This will run against the hosts defined in the file "`env/test/hosts`", which is the test stack.
 If the playbook finishes without problems, you can start testing.
 
 When you are done testing, you should prepare the playbook for upgrade to production.
-Open the file “env/main/group_vars/env.yml” in an editor and update the setting “galaxy_commit_id” to point to the same release that you just used for the test server.
-Then commit the changes to your upgrade branch, merge the changes into the master branch and push them back to GitHub.
-
+Open the file "`env/main/group_vars/env.yml`" in an editor and update the setting "`galaxy_commit_id`" to point to the same release that you just used for the test server. Then commit the changes to your upgrade branch, merge the changes into the master branch and push them back to GitHub.
+```bash
 git commit -a -m "Upgraded playbook to Galaxy version 21.01"
 git checkout master
 git merge upgrade_21.01
 git push origin
-
+```bash
 If you don’t have push rights, you must set up a pull request instead.
 
-
-
-Upgrade in production
+# Upgrade in production
 This description assumes that someone has followed the steps to upgrade the test server above first and the playbook repository has been updated.
 
-Move into the playbook directory and do a “git pull”, if necessary, to get the latest updates. Make sure you are on the “master” branch. (git checkout master).
-Check that the version in the playbook is correct by running “grep “galaxy_commit_id” env/main/group_vars/env.yml”.  If not, the repository needs to be updated first. (See above).
-Run the playbook inside the “env/main” directory. This will run it against the production stack defined in “env/main/hosts”.
-
-	cd env/main
-	ansible-playbook -v galaxy.yml
+Move into the playbook directory and do a "`git pull`", if necessary, to get the latest updates. Make sure you are on the "master" branch. (`git checkout master`). Check that the version in the playbook is correct by running "`grep "galaxy_commit_id" env/main/group_vars/env.yml`".  If not, the repository needs to be updated first. (See above).
+Run the playbook inside the "`env/main`" directory. This will run it against the production stack defined in "`env/main/hosts`".
+```bash
+   cd env/main
+   ansible-playbook -v galaxy.yml
+```
