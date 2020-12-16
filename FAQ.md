@@ -1,14 +1,14 @@
+- [How to access the server with SSH](How-to-ssh)
+- [How to restart Galaxy](How-to-restart-Galaxy)
+- [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - How to add a new tool `[Torfinn]`
+- How to debug a tool that has failed
 - [How to add local reference data](Local-reference-datasets)
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Torfinn/Kjetil]`
 - How to update playbooks
 - How to grant a new Galaxy Admin SSH access to the servers `[Torfinn]`
 - How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy `[Torfinn]`
-- [How to access the server with SSH](How-to-ssh)
-- [How to restart Galaxy](How-to-restart-Galaxy)
-- [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - [How to edit the welcome page](How-to-edit-the-welcome-page)
 - [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page)
 - How to make changes to the NeLS style `[Kjetil]`
-- How to debug a tool that has failed
 - How to restore the UseGalaxy.no server from backup
