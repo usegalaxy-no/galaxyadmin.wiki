@@ -18,7 +18,8 @@ ime should not be affected.",
     "text"  : "UseGalaxy.no has now been upgraded to version 20.09.<br>New features include the ability to upload data directly from the tool form and support for multimedia files. Visit <a href='https://docs.galaxyproject.org/en/master/
 releases/20.09_announce_user.html' target='_blank'>this page</a> for more information.",
     "color" : "green",
-    "show"  : true
+    "show"  : true,
+    "to" : "2020-12-22T13:00:00"
   }
 ]
 ```
@@ -26,10 +27,10 @@ releases/20.09_announce_user.html' target='_blank'>this page</a> for more inform
 Each server alert is defined with the following attributes
 * **title**: A concise alert message that will be used as the header (required)
 * **text**: A longer more descriptive message. This can include HTML tags, such as `<b> </b>` or `<i> </i>` to format text in bold or italics, or `<a href='url' target='_blank'> </a>` to link to other pages. 
-* **show**: Set this attribute to `true` to display the alert and `false` to hide it. This attribute is optional and defaults to `true` if missing
-* **color**: A background color for the alert. Available options are: `red`, `orange`, `yellow`, `green`, `blue` and `violet`. Defaults to "red" if missing.
+* **show**: Set this attribute to `true` to display the alert and `false` to hide it. This attribute is optional and defaults to `true`.
+* **color**: A background color for the alert. Available options are: `red`, `orange`, `yellow`, `green`, `blue` and `violet`. Defaults to "red".
 * **from**: An optional timestamp that controls the time that the alert should first be shown. If this attribute is defined, the alert will not be displayed before this time. 
-* **to**: An optional timestamp that controls the time that the alert should be taken down. . If this attribute is defined, the alert will not be displayed after this time. 
+* **to**: An optional timestamp that controls the time that the alert should be taken down. If this attribute is defined, the alert will not be displayed after this time. 
 
 ### Date Format
 
