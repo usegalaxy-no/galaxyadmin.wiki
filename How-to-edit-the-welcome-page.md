@@ -5,3 +5,5 @@ You can "hack" the welcome page if you login to the usegalaxy server as "sysadmi
 To make the changes permanent, you should update the following file in the playbook (note that this is a Jinja-template file and not just pure HTML).
 
 [https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/static/welcome.html.j2](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/static/welcome.html.j2)
+
+Note that we are currently planning to develop a new welcome page which should be easier to maintain for administrators.
