@@ -11,6 +11,7 @@ In order to run the playbook, you need a master password that can be obtained fr
 Before you upgrade Galaxy, it can be wise to make a backup of the database, just in case. 
 Log into the database node (for test or prod) as "sysadmin" [[Howto?]](How-to-ssh) and run:
 ```bash
+sudo su - postgres
 pg_dump usegalaxy > backupfile.sql
 ```
 Note that the database on the test node is called "usegalaxy-test" instead of "usegalaxy".
