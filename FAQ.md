@@ -7,6 +7,6 @@
 - [How to access the server with SSH](How-to-ssh)  `[Kjell]`
 - [How to restart Galaxy](How-to-restart-Galaxy)
 - How to make changes to the NeLS style `[Kjetil]`
-- How to get information from the logs
+- [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - How to debug a tool that has failed
 - How to restore the UseGalaxy.no server from backup
