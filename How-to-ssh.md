@@ -19,3 +19,8 @@
 * `test.usegalaxy.no`  (Galaxy server and NginX web proxy)
 * `data.test.usegalaxy.no`  (Postgres database and local CVMFS)
 * `slurm.test.usegalaxy.no`  (Compute node)
+
+## The users
+It is possible to login as one of the following OS users
+* `galaxyadmin` 
+* `sysadmin` 
