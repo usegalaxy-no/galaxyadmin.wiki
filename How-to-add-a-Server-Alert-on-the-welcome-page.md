@@ -25,4 +25,4 @@ releases/20.09_announce_user.html' target='_blank'>this page</a> for more inform
 **Date Format**
 Dates can be in one of the following two formats. Note that the "T" in the second line is a literal "T" whereas all the other letters are placeholders for integer numbers
 * YYYY-MM-DD
-* YYYY-MM-DD**T**HH:mm
+* YYYY-MM-DD`T`HH:mm
