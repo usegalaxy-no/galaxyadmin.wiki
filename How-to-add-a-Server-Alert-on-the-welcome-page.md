@@ -34,7 +34,7 @@ Each server alert is defined with the following attributes
 
 ### Date Format
 
-The "from" and "to" attributes can be in one of the following two date formats. Note that the "T" in the middle of the second line is a literal "T", whereas all the other letters are placeholders for integer numbers
+The "from" and "to" attributes can be in one of the following date formats. Note that the "T" in the middle of the second line is a literal "T", whereas all the other letters are placeholders for integer numbers
 * YYYY-MM-DD
 * YYYY-MM-DD`T`HH:mm
 
