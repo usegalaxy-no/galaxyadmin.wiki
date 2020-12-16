@@ -1,4 +1,4 @@
-Log in as "sysadmin" to the usegalaxy server with SSH [[Howto?]](How-to-ssh) and open the following file in a text editor (as _sudo_)
+Log in as "sysadmin" to the usegalaxy server with SSH [[Howto?]](How-to-ssh), and open the following file in a text editor (as _sudo_)
 `/srv/galaxy/server/static/server_alerts.json`
 
 This file defines the current Server Alerts as a list of JSON objects. You can modify one of the existing alerts of just add new ones to the list.
