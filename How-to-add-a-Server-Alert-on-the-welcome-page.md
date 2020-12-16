@@ -1,3 +1,5 @@
+The server alerts are not hardcoded on the welcome page itself but are downloaded from a URL, formatted and inserted into the page dynamically.
+
 Log in as "sysadmin" to the usegalaxy server with SSH [[Howto?]](How-to-ssh), and open the following file in a text editor (as _sudo_)
 
 `/srv/galaxy/server/static/server_alerts.json`
