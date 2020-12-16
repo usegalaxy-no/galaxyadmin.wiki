@@ -8,7 +8,7 @@
 - [How to restart Galaxy](How-to-restart-Galaxy)
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - How to edit the welcome page `[Kjetil]`
-- How to add a Server Alert on the welcome page `[Kjetil]`
+- [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page)
 - How to make changes to the NeLS style `[Kjetil]`
 - How to debug a tool that has failed
 - How to restore the UseGalaxy.no server from backup
