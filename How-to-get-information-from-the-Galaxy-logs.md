@@ -1,0 +1,16 @@
+The "galaxy.log" file is not longer used for logging. Instead, login to the server with SSH and become the galaxy user [[Howto?]](How-to-ssh), then run the following command to see the logs:
+
+```bash
+journalctl -u galaxy
+```
+You can navigate the log using space bar to show the next page, arrow keys to move up or down one line, and PageUp/PageDown to move a full page up or down. Press "Q" to exit the viewer.
+
+You can also show the last page of the log directly with the command
+```bash
+journalctl -u galaxy -e
+```
+
+"Follow mode" will display new lines dynamically as they are added to the log 
+```bash
+journalctl -u galaxy -f
+```
