@@ -1,4 +1,6 @@
-The "galaxy.log" file is not longer used for logging. Instead, login to the server with SSH and become the galaxy user [[Howto?]](How-to-ssh), then run the following command to see the logs:
+The "galaxy.log" file is not longer used for logging. Instead, Galaxy writes log entries directly to the **systemd journal**.
+
+To see the log, login to the server with SSH and become the galaxy user [[Howto?]](How-to-ssh), then run the following command:
 
 ```bash
 journalctl -u galaxy
