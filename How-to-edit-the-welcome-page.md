@@ -6,4 +6,4 @@ To make the changes permanent, you should update the following file in the playb
 
 [https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/static/welcome.html.j2](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/static/welcome.html.j2)
 
-Note that we are currently planning to develop a new welcome page which should be easier to maintain for administrators.
+We are currently planning to develop a new welcome page which should be easier to maintain for administrators.
