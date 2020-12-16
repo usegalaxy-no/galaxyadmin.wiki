@@ -21,6 +21,6 @@
 * `slurm.test.usegalaxy.no`  (Compute node)
 
 ## The users
-It is possible to login as one of the following OS users
+It is possible to login as one of the following OS users (if your SSH key has been added for that user)
 * `galaxyadmin` 
 * `sysadmin` 
