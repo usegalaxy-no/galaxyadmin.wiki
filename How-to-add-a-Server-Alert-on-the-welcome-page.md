@@ -26,7 +26,7 @@ releases/20.09_announce_user.html' target='_blank'>this page</a> for more inform
 ### Attributes 
 Each server alert is defined with the following attributes
 * **title**: A concise alert message that will be used as the header (required)
-* **text**: A longer more descriptive message. This can include HTML tags, such as `<b> </b>` or `<i> </i>` to format text in bold or italics, or `<a href='url' target='_blank'> </a>` to link to other pages. 
+* **text**: A longer more descriptive message. This can include HTML tags, such as `<b> </b>` or `<i> </i>` to format text in bold or italics, `<br>` to insert line breaks or `<a href='url' target='_blank'> </a>` to link to other pages. 
 * **show**: Set this attribute to `true` to display the alert and `false` to hide it. This attribute is optional and defaults to `true`.
 * **color**: A background color for the alert. Available options are: `red`, `orange`, `yellow`, `green`, `blue` and `violet`. Defaults to "red".
 * **from**: An optional timestamp that controls the time that the alert should first be shown. If this attribute is defined, the alert will not be displayed before this time. 
