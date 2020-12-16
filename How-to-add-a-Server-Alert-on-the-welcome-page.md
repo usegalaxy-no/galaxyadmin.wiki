@@ -38,5 +38,8 @@ The "from" and "to" attributes can be in one of the following two date formats. 
 * YYYY-MM-DD
 * YYYY-MM-DD`T`HH:mm
 
+
+***
+
 # Web-based Admin interface
 The old NeLS Galaxies had a web site that Admins could visit to add new server alerts via a web form rather than having to edit a JSON file on the server. In the future, we hope to create something similar for UseGalaxy.no
