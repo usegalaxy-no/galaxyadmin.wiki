@@ -4,7 +4,7 @@
 - How to update playbooks
 - How to update the playbooks to grant a new Galaxy Admin SSH access
 - How to add a new Galaxy Admin with access to the Admin page `[Torfinn]`
-- [How to access the server with SSH](How-to-ssh)  `[Kjell]`
+- [How to access the server with SSH](How-to-ssh)
 - [How to restart Galaxy](How-to-restart-Galaxy)
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - How to edit the welcome page `[Kjetil]`
