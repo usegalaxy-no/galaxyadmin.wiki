@@ -21,7 +21,7 @@ releases/20.09_announce_user.html' target='_blank'>this page</a> for more inform
   }
 ]
 ```
-### Attribtues 
+### Attributes 
 Each server alert is defined with the following attributes
 * **title**: A concise alert message that will be used as the header (required)
 * **text**: A longer more descriptive message. This can include HTML tags, such as `<b> </b>` or `<i> </i>` to format text in bold or italics, or `<a href='url' target='_blank'> </a>` to link to other pages. 
@@ -35,3 +35,6 @@ Each server alert is defined with the following attributes
 The "from" and "to" attributes can be in one of the following two date formats. Note that the "T" in the middle of the second line is a literal "T", whereas all the other letters are placeholders for integer numbers
 * YYYY-MM-DD
 * YYYY-MM-DD`T`HH:mm
+
+# Web-based Admin interface
+The old NeLS Galaxies had a web site that Admins could visit and add new server alerts via a web form rather than having to edit a JSON file on the server. In the future, we hope to create something similar for UseGalaxy.no
