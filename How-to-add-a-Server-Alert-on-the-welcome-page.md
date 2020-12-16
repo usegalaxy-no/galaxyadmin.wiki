@@ -19,7 +19,7 @@ ime should not be affected.",
 releases/20.09_announce_user.html' target='_blank'>this page</a> for more information.",
     "color" : "green",
     "show"  : true,
-    "to" : "2020-12-22T13:00:00"
+    "to"    : "2020-12-22T13:00:00"
   }
 ]
 ```
