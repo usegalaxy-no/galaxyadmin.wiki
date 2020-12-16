@@ -9,3 +9,4 @@
 - How to make changes to the NeLS style `[Kjetil]`
 - How to get information from the logs
 - How to debug a tool that has failed
+- How to restore the UseGalaxy.no server from backup
