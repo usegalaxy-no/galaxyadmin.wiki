@@ -1,6 +1,5 @@
-Log in to the usegalaxy server with SSH and open the following file in a text editor
-
-**/srv/galaxy/server/static/server_alerts.json**
+Log in as "sysadmin" to the usegalaxy server with SSH [[Howto?]](How-to-ssh) and open the following file in a text editor (as _sudo_)
+`/srv/galaxy/server/static/server_alerts.json`
 ```json
 [
   {
