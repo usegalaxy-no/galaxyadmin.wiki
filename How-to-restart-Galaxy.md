@@ -1,11 +1,11 @@
-Login to the usegalaxy server as "sysadmin" with SSH [[Howto?]](xxx) and run one of the following commands
+Login to the usegalaxy server as "sysadmin" with SSH [[Howto?]](How-to-ssh) and run one of the following commands
 
-### Restarting Galaxy (if it is running already)
+### Restarting Galaxy
 ```bash
 sudu systemctl restart galaxy
 ```
 
-### Starting Galaxy (if it is _not_ running already)
+### Starting Galaxy
 ```bash
 sudu systemctl start galaxy
 ```
