@@ -1,7 +1,7 @@
 - [How to access the server with SSH](How-to-ssh)
 - [How to restart Galaxy](How-to-restart-Galaxy)
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
-- How to add a new tool `[Torfinn]`
+- [How to add a new tool](How-to-add-a-new-tool) `[Torfinn]`
 - How to debug a tool that has failed
 - [How to add local reference data](Local-reference-datasets)
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Torfinn/Kjetil]`
