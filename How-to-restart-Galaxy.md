@@ -2,22 +2,22 @@ Login to the usegalaxy server as "sysadmin" with SSH [[Howto?]](How-to-ssh) and 
 
 ### Restarting Galaxy
 ```bash
-sudu systemctl restart galaxy
+sudo systemctl restart galaxy
 ```
 
 ### Starting Galaxy
 ```bash
-sudu systemctl start galaxy
+sudo systemctl start galaxy
 ```
 
 ### Stopping Galaxy
 ```bash
-sudu systemctl stop galaxy
+sudo systemctl stop galaxy
 ```
 
 ### Checking the status of Galaxy
 ```bash
-sudu systemctl status galaxy
+sudo systemctl status galaxy
 ```
 
 
