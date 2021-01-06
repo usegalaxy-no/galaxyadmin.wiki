@@ -4,7 +4,7 @@
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn]`
 - How to debug a tool that has failed
 - [How to add local reference data](Local-reference-datasets)
-- [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Torfinn/Kjetil]`
+- [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
 - How to update playbooks
 - How to grant a new Galaxy Admin SSH access to the servers `[Torfinn]`
 - How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy `[Torfinn]`
