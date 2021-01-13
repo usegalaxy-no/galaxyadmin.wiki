@@ -12,7 +12,9 @@ If you already have a clone of the repository, you can just `git pull` the lates
 ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
 ```
 
-- Decrypt the value, and add the Galaxy ID to the value.
+4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and encrypt the variable again.
+
+
 - Encrypt the value.
 - Run the galaxy.yml playbook from env/test: `ansible-playbook galaxy.yml`.
 - Commit your modified file(s) back to the git repo.
