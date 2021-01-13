@@ -12,7 +12,7 @@ If you already have a clone of the repository, you can just `git pull` the lates
 ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
 ```
 
-4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and encrypt the variable again. Run the following command . Replace the "XXXXXX" string with the list of user IDs. 
+4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and run the following command to encrypt the new value (replace the "XXXXXX" string with the list of user IDs). 
 ```bash
 ansible-vault encrypt_string --name "galaxy_admin" "XXXXXX"
 ```
