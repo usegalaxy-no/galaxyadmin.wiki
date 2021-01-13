@@ -6,7 +6,7 @@ git clone https://github.com/usegalaxy-no/infrastructure-playbook
 ```
 If you already have a clone of the repository, you can just `git pull` the latest changes.
 
-2.  Make sure you have added the Ansible vault password to `env/test/vault_password`.
+2.  Make sure you have added the Ansible vault password to the file `env/test/vault_password`.
 3.  Locate the variable `galaxy_admin` in the file `env/test/group_vars/global.yml` and find its decrypted value. This can for instance be done by executing the following command within the `env/test` directory:
 ```bash
 ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
