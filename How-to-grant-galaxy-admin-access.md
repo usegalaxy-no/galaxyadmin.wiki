@@ -12,11 +12,19 @@ If you already have a clone of the repository, you can just `git pull` the lates
 ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
 ```
 
-4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and encrypt the variable again.
+4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and encrypt the variable again. Run the following command . Replace the "XXXXXX" string with the list of user IDs. 
+```bash
+ansible-vault encrypt_string --name "galaxy_admin" "XXXXXX"
+```
+5. Open the file `env/test/group_vars/global.yml` in a text editor and replace the old encrypted value of `galaxy_admin` with the new encrypted value that you got from the previous step.
+6. Run the `galaxy.yml` playbook from inside the directory `env/test`. This will update the test stack.
+```bash
+ansible-playbook galaxy.yml
+```
+7. Commit your modified file(s) back to the git repo. **NB!**: DO NOT COMMIT THE "vault_password" FILE!
+```bash
+git commit -a -m "Added new admin user"
+git push origin master
+```
 
-
-- Encrypt the value.
-- Run the galaxy.yml playbook from env/test: `ansible-playbook galaxy.yml`.
-- Commit your modified file(s) back to the git repo.
-
-PS: Replace `test` with `main` for production site.
+**PS**: Replace `test` with `main` for production site.
