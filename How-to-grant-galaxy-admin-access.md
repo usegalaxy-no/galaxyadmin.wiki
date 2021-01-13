@@ -21,7 +21,8 @@ ansible-vault encrypt_string --name "galaxy_admin" "XXXXXX"
 ```bash
 ansible-playbook galaxy.yml
 ```
-7. Commit your modified file(s) back to the git repo. **NB!**: DO NOT COMMIT THE "vault_password" FILE!
+7. Commit your modified file(s) back to the git repo. 
+   **NB!**: DO NOT COMMIT THE "vault_password" FILE!
 ```bash
 git commit -a -m "Added new admin user"
 git push origin master
