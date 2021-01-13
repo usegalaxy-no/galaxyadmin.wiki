@@ -1,4 +1,4 @@
-Galaxy admin access is configured using the Galaxy Ansible playbook [https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml).
+Galaxy admin access is normally configured with the setting "galaxy_admin" in the "galaxy.yml" configuration file. In the Galaxy Ansible playbook, these settings are included in the file [https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/global.yml).
 
 - Clone https://github.com/usegalaxy-no/infrastructure-playbook to your local computer.
 - Make sure you have added the Ansible vault password to `env/test/vault_password`.
