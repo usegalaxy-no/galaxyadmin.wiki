@@ -7,7 +7,7 @@ git clone https://github.com/usegalaxy-no/infrastructure-playbook
 If you already have a clone of the repository, you can just `git pull` to get the latest changes.
 Also, if you have not done so before, you will need to download all the dependencies (roles) that the playbook uses:
 ```bash
-cd env/test
+cd infrastructure-playbook/env/test
 ansible-galaxy install -r requirements.yml
 ```
 
