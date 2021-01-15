@@ -9,8 +9,10 @@ Also, if you have not done so before, you will need to download all the dependen
 ```bash
 cd env/test
 ansible-galaxy install -r requirements.yml
-```bash
+```
+
 2.  Make sure you have added the Ansible vault password to the file `env/test/vault_password` (not included in the repo). You can get this password by asking Kim or Torfinn.
+
 3.  Locate the variable `galaxy_admin` in the file `env/test/group_vars/global.yml` and find its decrypted value. This can for instance be done by executing the following command within the `env/test` directory:
 ```bash
 ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
