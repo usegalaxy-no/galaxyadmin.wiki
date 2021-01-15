@@ -5,7 +5,11 @@ Galaxy admin access is normally configured with the setting "admin_users" in the
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
 ```
 If you already have a clone of the repository, you can just `git pull` to get the latest changes.
-
+Also, if you have not done so before, you will need to download all the dependencies (roles) that the playbook uses:
+```bash
+cd env/test
+ansible-galaxy install -r requirements.yml
+```bash
 2.  Make sure you have added the Ansible vault password to the file `env/test/vault_password` (not included in the repo). You can get this password by asking Kim or Torfinn.
 3.  Locate the variable `galaxy_admin` in the file `env/test/group_vars/global.yml` and find its decrypted value. This can for instance be done by executing the following command within the `env/test` directory:
 ```bash
