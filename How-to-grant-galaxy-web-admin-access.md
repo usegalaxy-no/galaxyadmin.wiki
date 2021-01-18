@@ -17,7 +17,7 @@ ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
 ```bash
 ansible-vault encrypt_string --name "galaxy_admin" "XXXXXX"
 ```
-5. Open the file `env/test/group_vars/global.yml` in a text editor and replace the old encrypted value of `galaxy_admin` with the new encrypted value that you got from the previous step.
+5. Open the file `env/test/group_vars/global.yml` in a text editor and replace the old encrypted value of `galaxy_admin` with the new encrypted value that you got from the previous step. (Repeat step 3 afterwards to check that the value in the playbook is now correct.)
 6. Run the `galaxy.yml` playbook from inside the directory `env/test`. This will update the test stack.
 ```bash
 ansible-playbook galaxy.yml
