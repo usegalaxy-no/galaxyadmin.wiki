@@ -20,4 +20,8 @@ sudo systemctl stop galaxy
 sudo systemctl status galaxy
 ```
 
-
+## Reports server
+The reports server can be restarted with 
+```bash
+sudo systemctl restart galaxy-reports
+```
