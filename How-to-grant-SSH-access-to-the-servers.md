@@ -1,0 +1,28 @@
+SSH access is provided by the Ansible playbook [https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml](system.yml).
+The following 
+
+1. Clone https://github.com/usegalaxy-no/infrastructure-playbook to your local computer.
+```bash
+git clone https://github.com/usegalaxy-no/infrastructure-playbook
+cd infrastructure-playbook/env/test
+```
+2. To access the vault, you need to have the password file named "vault_password" in your current directory (in this case `env/test`). If you don't have this password you can ask Kim or Torfinn.
+3. Decrypt the file `files/ssh/galaxyadmin/authorized_keys.vault` by running the following command. The file will be decrypted _in place_.
+```bash
+ansible-vault decrypt files/ssh/galaxyadmin/authorized_keys.vault
+```
+Note that this file is shared between "test" and "main" (both "`env/test/files`" and "`env/main/files`" are symlinks to "`env/common/files`").
+4. Open the file in a text editor and add the public SSH key for the new user.
+5. Encrypt the file again, and double-check afterwards to make sure it is really encrypted!!! 
+```bash
+ansible-vault encrypt files/ssh/galaxyadmin/authorized_keys.vault
+```
+6. Run the "system.yml" playbook from inside the env/test directory:
+```bash
+ansible-playbook system.yml --tags "users"
+``` 
+7. Commit your modified files back to the git repo.
+```bash
+git commit -a -m "Added SSH key for new galaxyadmin"
+git push
+``` 
