@@ -27,7 +27,7 @@ git commit -m "Added SSH key for new galaxyadmin"
 git push
 ``` 
 ### P.S.:
-If you get complaints about missing modules when running the playbook, you may have to install some additional Python stuff by running the following command (you can install them in a virtual environment if you want)
+If you get complaints about missing modules when running the playbook, you may have to install some additional Python stuff by running the following command in the `infrastructure-playbook` root directory. (You can create a virtual environment to install the modules in if you want.)
 ```bash
 pip install -r requirements.txt
 ```
