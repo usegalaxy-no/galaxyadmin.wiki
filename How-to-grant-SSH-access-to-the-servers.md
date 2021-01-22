@@ -2,7 +2,7 @@ SSH access is provided by the Ansible playbook [https://github.com/usegalaxy-no/
 
 The documentation below describes how to add a new "galaxyadmin" user to the test servers. If you want to add a "sysadmin" instead, just change any occurrence of "galaxyadmin" with "sysadmin". If you want to grant access on the production servers instead, change the directory `env/test` to `env/main`.
 
-1. Clone https://github.com/usegalaxy-no/infrastructure-playbook to your local computer.
+1. Clone the "infrastructure-playbook" GitHub repository to your local computer.
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook
 cd infrastructure-playbook/env/test
