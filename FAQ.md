@@ -6,7 +6,7 @@
 - [How to add local reference data](Local-reference-datasets) `[Kjetil, review: Espen]`
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
 - How to update playbooks
-- [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) `[Torfinn, review: Kjetil (_OK! Added Erik as Sysadmin_) + Kjell]`
+- [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) `[Torfinn, review: Kjetil (OK! Added Erik as Sysadmin) + Kjell]`
 - [How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy](How-to-grant-galaxy-web-admin-access) `[Torfinn, review: Kjetil + ]`
 - [How to edit the welcome page](How-to-edit-the-welcome-page) `[Kjetil, review: Erik]`
 - [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page) `[Kjetil, review: All]`
