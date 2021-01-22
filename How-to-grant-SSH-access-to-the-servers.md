@@ -1,4 +1,4 @@
-SSH access is provided by the Ansible playbook [system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml).
+SSH access is provided by the Ansible playbook [https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml).
 
 1. Clone https://github.com/usegalaxy-no/infrastructure-playbook to your local computer.
 ```bash
