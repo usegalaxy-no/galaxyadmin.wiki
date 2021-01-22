@@ -1,7 +1,9 @@
 This page gives a general introduction on how to run the Ansible playbooks for the UseGalaxy.no infrastructure. For information on how to solve specific tasks, please confer one of the other pages in the [FAQ](FAQ). To follow these instructions, you must have Ansible installed already (not covered here) and also Git.
 
 The playbooks will be executed on your own local machine and not directly on the UseGalaxy.no servers. Ansible will use SSH to login into the various servers, so in order to run the playbooks you will need to have "sysadmin" access to the servers [[How to add sysadmins?](How-to-grant-SSH-access-to-the-servers)]
+
 ---
+
 First, make a clone of the infrastructure playbook to your local computer.
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
@@ -22,6 +24,7 @@ To run a playbook, you simply run the command
 ```bash
 ansible-playbook <playbook_file.yml>
 ```
+There are several different playbooks, and which one to run will depend on which task you try to accomplish.
 
 ### Troubleshooting
 
