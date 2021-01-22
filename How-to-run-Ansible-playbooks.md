@@ -1,3 +1,36 @@
 This page gives a general introduction on how to run the Ansible playbooks for the UseGalaxy.no infrastructure. For information on how to solve specific tasks, please confer one of the other pages in the [FAQ](FAQ). To follow these instructions, you must have Ansible installed already (not covered here) and also Git.
 
 The playbooks will be executed on your own local machine and not directly on the UseGalaxy.no servers. Ansible will use SSH to login into the various servers, so in order to run the playbooks you will need to have "sysadmin" access to the servers [[How to add sysadmins?](How-to-grant-SSH-access-to-the-servers)]
+---
+First, make a clone of the infrastructure playbook to your local computer.
+```bash
+git clone https://github.com/usegalaxy-no/infrastructure-playbook 
+```
+If you already have a clone of the repository, you can just `git pull` to get the latest changes.
+
+Next, change into either the `infrastructure-playbook/env/test` or `infrastructure-playbook/env/main` directory depending on whether you want to run the playbooks on the test servers or the production servers. 
+
+```bash
+cd infrastructure-playbook/env/test
+```
+
+When you run a playbook, Ansible will target the servers described in the `hosts` file in the same directory. The entries in the `env/test/hosts` file point to the test servers and the ones in the `env/main/hosts` file point to the production servers.
+
+In order to run a playbook, you will also need to store the password to the Ansible vault in a file called `vault_password` in your current directory (e.g. `env/test/vault_password`). This is needed in order to decrypt secret values that are encrypted in the playbooks. If you don't have this vault password, you can obtain from either Kim or Torfinn.
+
+To run a playbook, you simply run the command
+```bash
+ansible-playbook <playbook_file.yml>
+```
+
+### Troubleshooting
+
+* All the _roles_ required by the playbooks should already be included, but if you get complaints about missing roles when running the playbook, you can try to reinstall them by running this command (assuming there is a file called `requirements.yml` in your current directory).
+```bash
+ansible-galaxy install -r requirements.yml
+```
+
+* If you get complaints about missing _modules_ when running a playbook, you may have to install some Python dependencies by running the following command in the `infrastructure-playbook` root directory. (You can create a virtual environment to install the modules in if you want.)
+```bash
+pip install -r requirements.txt
+```
