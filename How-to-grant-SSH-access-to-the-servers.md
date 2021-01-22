@@ -20,9 +20,10 @@ ansible-vault encrypt files/ssh/galaxyadmin/authorized_keys.vault
 ```bash
 ansible-playbook system.yml --tags "users"
 ``` 
-7. Commit your modified files back to the git repository.
+7. Commit the modified file back to the git repository.
 ```bash
-git commit -a -m "Added SSH key for new galaxyadmin"
+git add ../common/files/ssh/galaxyadmin/authorized_keys.vault
+git commit -m "Added SSH key for new galaxyadmin"
 git push
 ``` 
 ### P.S.:
