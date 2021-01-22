@@ -1,4 +1,4 @@
-- [How to run playbooks](How-to-run-playbooks) `[Kjetil, review: All]`
+- [How to run Ansible playbooks](How-to-run-Ansible-playbooks) `[Kjetil, review: All]`
 - [How to access the server with SSH](How-to-ssh) `[Kjetil, review: All]`
 - [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik]`
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs) `[Kjetil, review: All]`
