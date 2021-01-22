@@ -27,7 +27,7 @@ ansible-playbook galaxy.yml
 7. Commit your modified file(s) back to the git repo. **NB!**: Do _not_ commit the "vault_password" file! (This is included in `.gitignore` and will be ignored by default.) 
 ```bash
 git add ../common/group_vars/global.yml
-git commit -m "Added new admin user"
+git commit -m "Added new Galaxy web admin user"
 git push origin master
 ```
 
