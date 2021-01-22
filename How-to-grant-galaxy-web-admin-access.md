@@ -13,7 +13,8 @@ If you already have a clone of the repository, you can just `git pull` to get th
 ansible galaxyserver -m debug -a var='galaxy_admin' -e "@group_vars/global.yml"
 ```
 
-4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and run the following command to encrypt the new value again (replace the "XXXXXX" string with the list of user IDs). The result will be output to STDOUT where you can copy it. (Note, since the same configuration file is used by both test and production Galaxy, you should add separate IDs for both test and prod if they are not the same. In our setup, the production ID will usually be a FEIDE ID and the test ID will be a "test-NeLS" ID. If the new admin does not have a test-NeLS account, they can apply for one by going to [https://test.usegalaxy.no](https://test.usegalaxy.no), select "Login with NeLS Identity" and then "Apply for a NeLS Account".)
+4. The value of the `galaxy_admin` variable should be a comma-separated list of Galaxy user IDs (email addresses). Add the ID of the new admin user to this list and run the command below to encrypt the new value again (replace the "XXXXXX" string with the list of user IDs). The result will be output to STDOUT where you can copy it. 
+*(Note, since the same configuration file is used by both test and production Galaxy, you should add separate IDs for both test and prod if they are not the same. In our setup, the production ID will usually be a FEIDE ID and the test ID will be a "test-NeLS" ID. If the new admin does not have a test-NeLS account, they can apply for one by going to [https://test.usegalaxy.no](https://test.usegalaxy.no), select "Login with NeLS Identity" and then "Apply for a NeLS Account".)*
 ```bash
 ansible-vault encrypt_string --name "galaxy_admin" "XXXXXX"
 ```
