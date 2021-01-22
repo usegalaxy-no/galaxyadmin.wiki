@@ -6,7 +6,7 @@ git clone https://github.com/usegalaxy-no/infrastructure-playbook
 cd infrastructure-playbook/env/test
 ```
 2. To access the vault, you need to have the password file named "vault_password" in your current directory (in this case `env/test`). If you don't have this password you can ask Kim or Torfinn.
-3. Decrypt the file `files/ssh/galaxyadmin/authorized_keys.vault` by running the following command. The file will be decrypted _in place_.
+3. Decrypt the file `files/ssh/galaxyadmin/authorized_keys.vault` (in the `env/test` directory) by running the following command. The file will be decrypted _in place_.
 ```bash
 ansible-vault decrypt files/ssh/galaxyadmin/authorized_keys.vault
 ```
