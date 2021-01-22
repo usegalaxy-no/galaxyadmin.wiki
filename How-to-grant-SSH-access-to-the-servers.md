@@ -10,7 +10,7 @@ cd infrastructure-playbook/env/test
 ```bash
 ansible-vault decrypt files/ssh/galaxyadmin/authorized_keys.vault
 ```
-Note that this file is shared between "test" and "main" (both `env/test/files` and `env/main/files` are symlinks to `env/common/files`).
+Note that this file is shared between "test" and "main", as both `env/test/files` and `env/main/files` are symlinks to `env/common/files`.
 4. Open the file in a text editor and add the public SSH key for the new user.
 5. Encrypt the file again, and double-check afterwards to make sure it is really encrypted!!! 
 ```bash
