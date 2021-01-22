@@ -16,11 +16,11 @@ Note that this file is shared between "test" and "main", as both `env/test/files
 ```bash
 ansible-vault encrypt files/ssh/galaxyadmin/authorized_keys.vault
 ```
-6. Run the "system.yml" playbook from inside the env/test directory:
+6. Run the "system.yml" playbook from inside the `env/test` directory to update the test servers:
 ```bash
 ansible-playbook system.yml --tags "users"
 ``` 
-7. Commit your modified files back to the git repo.
+7. Commit your modified files back to the git repository.
 ```bash
 git commit -a -m "Added SSH key for new galaxyadmin"
 git push
