@@ -12,15 +12,15 @@ There are two ways to add new reference datasets to our local CVMFS repository
 
 ### Manually adding datasets and updating configuration files
 
-*Preparation*
+**Preparation**
 
 Before you start, you need to have the reference dataset itself and you need to know which data table it should be added to.
 
-P-1. Prepare the reference dataset in advance so that it is easily accessible. This could simply mean finding the URL for a reference dataset online or optionally downloading it. For tool-specific indexes, you will probably have to install the tool somewhere yourself and run a specific command in order to create the index file(s).
+Prepare the reference dataset in advance so that it is easily accessible. This could simply mean finding the URL for a reference dataset online or optionally downloading it. For tool-specific indexes, you will probably have to install the tool somewhere yourself and run a specific command in order to create the index file(s).
 
-P-2. If you don't know the name (and format) of the data table, you can find it from the wrapper of a tool that uses the table. Select the tool in Galaxy's tool panel, then click the "Options" button in the top-right corner of the tool execution form and select "See in Tool Shed". This will take you to the tool's repository in the toolshed it was installed from. Click the "Repository Actions" button in the top-right corner and select "Browse repository tip files". This will allow you to see the individual files included with the tool wrapper. Tools that use reference datasets should have a file called "tool_data_table_conf.xml.sample". Click on this to view the file. The name data table can be found here. (Note that some tools may use more than one table). The wrapper should also include a sample ".loc"-file in the "tool-data" subdirectory.
+If you don't know the name (and format) of the data table, you can find it from the wrapper of a tool that uses the table. Select the tool in Galaxy's tool panel, then click the "Options" button in the top-right corner of the tool execution form and select "See in Tool Shed". This will take you to the tool's repository in the toolshed it was installed from. Click the "Repository Actions" button in the top-right corner and select "Browse repository tip files". This will allow you to see the individual files included with the tool wrapper. Tools that use reference datasets should have a file called "tool_data_table_conf.xml.sample". Click on this to view the file. The name data table can be found here. (Note that some tools may use more than one table). The wrapper should also include a sample ".loc"-file in the "tool-data" subdirectory.
 
-*Adding the new reference dataset*
+**Adding the new reference dataset**
 
 1. Login as "sysadmin" to the VM containing the local reference CVMFS ([Howto?](How-to-ssh)). 
 The name of the VM is `data.usegalaxy.no` for the production server and `data.test.usegalaxy.no` for the test server.
