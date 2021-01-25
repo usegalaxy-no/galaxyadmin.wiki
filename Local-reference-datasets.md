@@ -12,18 +12,26 @@ There are two ways to add new reference datasets to our local CVMFS repository
 
 ### Manually adding datasets and updating configuration files
 
-1. Prepare the reference dataset in advance so that it is easily accessible. This could simply mean finding the URL for a reference dataset online or optionally downloading it. For tool-specific indexes, you will probably have to install the tool somewhere yourself and run a specific command in order to create the index file(s).
+*Preparation*
 
-2. Login as "sysadmin" to the VM containg the local reference CVMFS ([Howto?]()). 
+Before you start, you need to have the reference dataset itself and you need to know which data table it should be added to.
+
+P-1. Prepare the reference dataset in advance so that it is easily accessible. This could simply mean finding the URL for a reference dataset online or optionally downloading it. For tool-specific indexes, you will probably have to install the tool somewhere yourself and run a specific command in order to create the index file(s).
+
+P-2. If you don't know the name (and format) of the data table, you can find it from the wrapper of a tool that uses the table. Select the tool in Galaxy's tool panel, then click the "Options" button in the top-right corner of the tool execution form and select "See in Tool Shed". This will take you to the tool's repository in the toolshed it was installed from. Click the "Repository Actions" button in the top-right corner and select "Browse repository tip files". This will allow you to see the individual files included with the tool wrapper. Tools that use reference datasets should have a file called "tool_data_table_conf.xml.sample". Click on this to view the file. The name data table can be found here. (Note that some tools may use more than one table). The wrapper should also include a sample ".loc"-file in the "tool-data" subdirectory.
+
+*Adding the new reference dataset*
+
+1. Login as "sysadmin" to the VM containing the local reference CVMFS ([Howto?](How-to-ssh)). 
 The name of the VM is `data.usegalaxy.no` for the production server and `data.test.usegalaxy.no` for the test server.
 
-3. Become _root_ and make the CVMFS repository writable with the following commands
+2. Become _root_ and make the CVMFS repository writable with the following commands
 ```bash
 sudo -s  
 cvmfs_server transaction
 ```
 
-4. Create a new directory (if necessary) and add the data to the CVMFS in the right location
+3. Create a new directory (if necessary) and add the data to the CVMFS in the right location
 
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/
@@ -34,7 +42,7 @@ Reference datasets under the `"byhand"` directory are usually organized first by
 
 Create a new directory for the genomebuild and data table (and dataset), if needed, and download/copy the reference dataset file(s) into this directory. Make sure the files and directories are readable by all! Note that the data in the local CVMFS will not be version-controlled by Git, but we will make weekly backups of the repository.
 
-5. Next, you must add a new entry for the reference dataset in the _location file_ for the data table.
+4. Next, you must add a new entry for the reference dataset in the _location file_ for the data table.
 ```bash
 cd /cvmfs/data.usegalaxy.no/byhand/location/
 ```
@@ -64,7 +72,7 @@ If you know the name of the loc-file but the file does not exist in the director
 
 If you don't find it here, but you know the name of a tool that uses this table, you can search for the tool in a tool shed and "Browse [its] repository tip files" as explained above. The wrapper should contain a "tool-data" directory with a sample loc-file for the data table, and the top-level directory should also contain a sample "tool_data_table_conf.xml" file.
 
-6. If the `"/cvmfs/data.usegalaxy.no/byhand/location/"` directory did _not_ contain a loc-file for the data table and you had to create a new one in the step above, you must also add the table definition for the table to the file `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`. 
+5. If the `"/cvmfs/data.usegalaxy.no/byhand/location/"` directory did _not_ contain a loc-file for the data table and you had to create a new one in the step above, you must also add the table definition for the table to the file `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`. 
 
 A table definition consists of an outer `"<table>"` element with a "name" attribute specifying the name of the table. This element also has two child-elements. First, a `"<columns>"` element which should contain a comma-separated list of the names of the columns in the table, and also a `"<file>"` element with a "path" attribute that points to the location of the corresponding loc-file within the "/cvmfs/data.usegalaxy.no/byhand/location/" directory.
 
@@ -77,7 +85,7 @@ For example, here is the table definition for the local "all_fasta" data table.
 ```
 Again, the tools will expect the table to be defined in a certain way with certain column names, so you should check if you can find an existing table definition for the table and use that. You can SSH into the `"usegalaxy.no"` VM and the look at the two files `"/cvmfs/data.galaxyproject.org/byhand/location/tool_data_table_conf.xml"` and `"/cvmfs/data.galaxyproject.org/managed/location/tool_data_table_conf.xml"` to see if any of them contain a definition of the table in question, or find a sample "tool_data_table_conf.xml" file bundled with a tool wrapper that uses this table in a tool shed and copy/paste the table definition from there. Just remember to change the "path" attribute of the `"<file>"` element to point to the local loc-file under the "/cvmfs/data.usegalaxy.no/byhand/location/" directory when you add the table definition to `"/cvmfs/data.usegalaxy.no/byhand/location/tool_data_table_conf.xml"`.
 
-7. Finally, you must publish the changes to the CVMFS repository and make it read-only again. 
+6. Finally, you must publish the changes to the CVMFS repository and make it read-only again. 
 ```
 cd
 cvmfs_server publish
@@ -86,9 +94,9 @@ cvmfs_server publish
 
  Alternatively, you can discard the changes with the command: `cvmfs_server abort`.
 
-8. You can now logout from the DB server and log into "usegalaxy.no" instead to check that the CVMFS is updated there. Note that it will take some time for the changes to be distributed across the nodes, so be patient if it does not happen right away. 
+7. You can now logout from the DB server and log into "usegalaxy.no" instead to check that the CVMFS is updated there. Note that it will take some time for the changes to be distributed across the nodes, so be patient if it does not happen right away. 
 
-9. Once the CVMFS has been updated, go to the Admin page in Galaxy and select "Data Tables" from the panel on the left. Search for the data table on the page and click on it (there could be multiple entries, so just select one of them). 
+8. Once the CVMFS has been updated, go to the Admin page in Galaxy and select "Data Tables" from the panel on the left. Search for the data table on the page and click on it (there could be multiple entries, so just select one of them). 
 Click the refresh button to update the table and verify that your new reference dataset now appears. A restart of the Galaxy server should not be necessary, unless you have added a new table definition to the `"tool_data_table_conf.xml"` file. Note that the table does not always update right away. Just keep trying or come back later and try again. (If it still doesn't work, you can consider a restart of Galaxy. ([Howto?]()) )
 
 ### Adding new genome build keys
