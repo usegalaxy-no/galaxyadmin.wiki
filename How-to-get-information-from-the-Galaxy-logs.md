@@ -16,3 +16,10 @@ journalctl -u galaxy -e
 ```bash
 journalctl -u galaxy -f
 ```
+
+## NGINX
+
+The logs for the NGINX web proxy are written to the following files (older logs can be found in the same directory)
+
+* /var/log/nginx/access.log
+* /var/log/nginx/error.log
