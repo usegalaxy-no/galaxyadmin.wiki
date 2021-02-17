@@ -1,0 +1,1 @@
+[UseGalaxy.no maintenance log](https://docs.google.com/spreadsheets/d/18gfFYYuxfm572PcXfyz81BC4w3gyFhSij2OevTC2cWg)
