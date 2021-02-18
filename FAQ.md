@@ -1,6 +1,6 @@
 - [How to run Ansible playbooks](How-to-run-Ansible-playbooks) `[Kjetil, review: All]`
 - [How to access the server with SSH](How-to-ssh) `[Kjell, review: All]`
-- [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik]`
+- [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik - ok both on test and prod]`
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs) `[Kjetil, review: All]`
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
 - How to debug a tool that has failed
