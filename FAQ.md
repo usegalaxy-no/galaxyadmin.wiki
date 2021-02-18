@@ -1,10 +1,10 @@
 - [How to run Ansible playbooks](How-to-run-Ansible-playbooks) `[Kjetil, review: All]`
-- [How to access the server with SSH](How-to-ssh) `[Kjell, review: All]`
+- [How to access the server with SSH](How-to-ssh) `[Kjell, review: All /Erik - ok test.usegalaxy.no, data.test.usegalaxy.no and usegalaxy.no, data.usegalaxy.no]`
 - [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik - ok both on test and prod]`
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs) `[Kjetil, review: All]`
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
 - How to debug a tool that has failed
-- [How to add local reference data](Local-reference-datasets) `[Kjetil, review: Espen]`
+- [How to add local reference data](Local-reference-datasets) `[Kjetil, review: Espen /Erik - ok both on test and prod]`
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
 - How to update playbooks
 - [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) `[Torfinn, review: Kjetil (OK! Added Erik as Sysadmin) + Kjell]`
