@@ -13,3 +13,4 @@
 - [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page) `[Kjetil, review: All]`
 - How to make changes to the NeLS style `[Kjetil]`
 - How to restore the UseGalaxy.no server from backup
+- How to fix "504 Gateway time-out" error from the server
