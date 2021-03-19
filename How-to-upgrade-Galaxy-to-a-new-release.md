@@ -75,3 +75,7 @@ Run the playbook inside the "`env/main`" directory. This will run it against the
    cd env/main
    ansible-playbook -v galaxy.yml
 ```
+
+# Testing
+For upgrade testing, a new issue with a testing checklist should be created in our issue tracker. The following list can serve as a template:
+[https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md)
