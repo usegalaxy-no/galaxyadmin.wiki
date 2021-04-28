@@ -3,7 +3,7 @@
 - [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik - ok both on test and prod]`
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs) `[Kjetil, review: All]`
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
-- [How to force a tool to use conda, and not container](How-to-force-conda)
+- [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
 - How to debug a tool that has failed
 - [How to add local reference data](Local-reference-datasets) `[Kjetil, review: Espen /Erik - ok both on test and prod]`
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
