@@ -38,3 +38,7 @@ Here is an example:
 - After approval, a GitHub Actions job will first try to install the tool on test.usegalaxy.no. If successful, the tool will also be installed on usegalaxy.no. 
 
 This means random users can request tools (a good thing!), by submitting a pull request.
+
+# Adding tools that are not in a tool shed
+
+If the tool you want to add can not be found in either the [Main Tool Shed](https://toolshed.g2.bx.psu.edu/) or [NeLS Tool Shed](https://galaxy-ntnu.bioinfo.no/toolshed_nels/), you must create a new tool wrapper yourself (or obtain it from a different tool shed). Then you can [add that tool to the NeLS Tool Shed]() and install it from there. Alternatively, if the tool is already available from a third-party tool shed, you can add that tool shed to the [`tool_sheds_conf.xml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/config/tool_sheds_conf.xml) configuration file and rerun the playbook.
