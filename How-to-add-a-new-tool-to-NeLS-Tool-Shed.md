@@ -1,6 +1,6 @@
 If you want to install a tool in UseGalaxy.no that is not available from the Main Tool Shed, you can add it to the [NeLS Tool Shed](https://galaxy-ntnu.bioinfo.no/toolshed_nels) and install it from there. This assumes that you already have the tool wrapper itself available.
 
-## Login in to NeLS Tool Shed
+## Login to NeLS Tool Shed
 To make it easier for other Galaxy Admins to maintain the tool later if necessary, we recommend that you log in to the NeLS Tool Shed as the "Norwegian Utilities Commission (NUC)" user. Log in using either the name "nuc" or email "usegalaxy-adm@ifi.uio.no". The password for the NUC user can be found in the file "README_secret.txt", which is located in the home directory of the "galaxyadmin" user on UseGalaxy.no. (Use SSH to log in to the server as "galaxyadmin":  `ssh galaxyadmin@usegalaxy.no`). Alternatively, you can ask another admin for the NUC password.
 
 ## Adding new tools
