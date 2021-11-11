@@ -1,9 +1,9 @@
 If you want to install a tool in UseGalaxy.no that is not available from the Main Tool Shed, you can add it to the [NeLS Tool Shed](https://galaxy-ntnu.bioinfo.no/toolshed_nels) and install it from there. This assumes that you already have the tool wrapper itself available.
 
-##Login in to NeLS Tool Shed
+## Login in to NeLS Tool Shed
 To make it easier for other Galaxy Admins to maintain the tool later if necessary, we recommend that you log in to the NeLS Tool Shed as the "Norwegian Utilities Commission" user ("nuc"). Use the email address "usegalaxy-adm@ifi.uio.no" as the login name. The password for the NUC user can be found in the file "README_secret.txt", which is located in the home directory of the "galaxyadmin" user on UseGalaxy.no. (Use SSH to log in to the server as "galaxyadmin":  `ssh galaxyadmin@usegalaxy.no`). Alternatively, you can ask another admin for the password.
 
-##Adding new tools
+## Adding new tools
 Click on "Create new repository" at the bottom of the menu panel on the left. In the form that appears, enter a _name_ for the tool repository and select a _category_ from the list at the bottom. (If you need to add a new category, you can do so under "Manage categories" on the "Admin" page.) You must also write a short (one line) description of the tool in the _synopsis_ field. The rest is optional. The _repository type_ should be "Unrestricted" (which is the default). Press the "Save" button at the bottom of the page to create the new repository.
 
 After the repository has been created, you will be taken to a somewhat similar looking page where you can edit some of the information you just entered and also set some new properties. Press the "Upload files to repository" button in the top-right corner of this page. Press the "Choose File" button to select a file from your local computer to upload. Alternatively, you can use the URL field to specify a remote file. You can upload any file to the repository. If you only have the XML-wrapper for the tool, you can upload that. If the tool consists of multiple files, you can upload a tarball file (optionally compressed) that contains all the files. These will be uncompressed automatically if the "Uncompress files?" option is selected.
