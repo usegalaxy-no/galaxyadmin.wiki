@@ -3,6 +3,7 @@
 - [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik - ok both on test and prod]`
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs) `[Kjetil, review: All]`
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
+- [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil]`
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
 - How to debug a tool that has failed
 - [How to add local reference data](Local-reference-datasets) `[Kjetil, review: Espen /Erik - ok both on test and prod]`
@@ -15,3 +16,4 @@
 - How to make changes to the NeLS style `[Kjetil]`
 - How to restore the UseGalaxy.no server from backup
 - How to fix "504 Gateway time-out" error from the server
+- What to do if jobs are not starting `[Torfinn]`
