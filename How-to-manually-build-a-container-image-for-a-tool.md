@@ -34,7 +34,7 @@ docker save <imageID> -o dockerimagefile.tar
 Then you can run the following Singularity command (assuming you have Singularity installed also)
 
 ```bash
-singularity build singularityImageName.sif docker-archive://dockerimagefile.tar
+singularity build <singularityImageName> docker-archive://dockerimagefile.tar
 ```
 
-Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site) and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember also the change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands).
+Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site) and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember to also the change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands).
