@@ -11,7 +11,7 @@ ssh sysadmin@test.usegalaxy.no
 cd planemo
 source .venv/bin/activate
 ```
-Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. Note thay you may need to run this command, and other Docker commands below, as `sudo` (at least if you are sysadmin on test.usegalaxy.no).
+Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. Note thay you may need to run this command (and other Docker commands below) as `sudo`, at least if you are sysadmin on test.usegalaxy.no.
 
 ```bash
 planemo mull <toolwrapper.xml>
