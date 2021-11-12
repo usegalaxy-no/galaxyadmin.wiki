@@ -1,4 +1,4 @@
-Tools that specify `<requirements>` in their tool wrappers will be executed in custom-build Singularity containers on UseGalaxy.no. (Tools without explicit requirements will run in a _default_ container which includes the [following packages](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/mulled/default-container/requirements.txt)).
+Tools that specify `<requirements>` in their tool wrappers will be executed in custom-built Singularity containers on UseGalaxy.no. (Tools without explicit requirements will run in a _default_ container which includes the [following packages](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/mulled/default-container/requirements.txt)).
 
 The Singularity image for a tool is created the first time the tool is executed and placed in directory: `/srv/galaxy/containers/singularity/mulled/`
 
