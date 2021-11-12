@@ -1,6 +1,6 @@
 Tools that specify `<requirements>` in their tool wrappers will be executed in custom-built Singularity containers on UseGalaxy.no. (Tools without explicit requirements will run in a _default_ container which includes the [following packages](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/mulled/default-container/requirements.txt)).
 
-The Singularity image for a tool is created the first time the tool is executed and placed in directory: `/srv/galaxy/containers/singularity/mulled/`
+The Singularity image for a tool is created the first time the tool is executed and will be placed in the directory: `/srv/galaxy/containers/singularity/mulled/`
 
 For tools that only have a single requirement, the Singularity image will be named after the tool _name_ and _version_ (and possibly also _build_), as specified in the tool wrapper, e.g. "gnuplot:5.2.3" or "krona:2.7.1--pl526_4". If the tool has multiple requirements, Galaxy will build a _mulled container_ that contains all the required packages. In this case, the name of the image will just be an uninformative hash string, and it will be difficult to find the image that corresponds to a particular tool. (If you have just installed to tool and run it for the first time, you can list the contents of the container directory sorted by time to find the most recent one.)
 
