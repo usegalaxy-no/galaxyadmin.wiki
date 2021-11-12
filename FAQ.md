@@ -17,3 +17,4 @@
 - How to restore the UseGalaxy.no server from backup
 - How to fix "504 Gateway time-out" error from the server
 - What to do if jobs are not starting `[Torfinn]`
+- [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
