@@ -13,6 +13,6 @@ source .venv/bin/activate
 Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. 
 
 ```bash
-planemo mull _toolwrapper_.xml
+planemo mull _toolwrapper_ xml
 ```
 
