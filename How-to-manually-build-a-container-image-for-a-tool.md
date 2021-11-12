@@ -10,7 +10,7 @@ ssh sysadmin@test.usegalaxy.no
 cd planemo
 source .venv/bin/activate
 ```
-Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. Note thay you may need to run this command, and other Docker commands below, as `sudo` (at least if you are sysadmin at test.usegalaxy.no).
+Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. Note thay you may need to run this command, and other Docker commands below, as `sudo` (at least if you are sysadmin on test.usegalaxy.no).
 
 ```bash
 planemo mull <toolwrapper.xml>
@@ -21,3 +21,18 @@ If some of the required packages are in non-standard Conda channels, such as e.g
 planemo mull --conda_channels "HCC,iuc,conda-forge,bioconda,defaults" <toolwrapper.xml>
 ```
 
+The `planemo mull` command will create the Docker image and place it somewhere on your machine. You can find the name ("IMAGE ID") of the image by running:
+
+```bash
+docker image ls
+```
+To convert the Docker image to a Singularity image, you first have to export the Docker image to a tarball file:
+
+```bash
+docker save <imageID> -o dockerimagefile.tar
+```
+Then you can run the following Singularity command (assuming you have Singularity installed also)
+
+```bash
+singularity build singularityImageName.sif docker-archive://dockerimagefile.tar
+```
