@@ -24,7 +24,7 @@ planemo mull --conda_channels "HCC,iuc,conda-forge,bioconda,defaults" <toolwrapp
 The `planemo mull` command will create the Docker image and place it somewhere on your machine. You can find the name ("IMAGE ID") of the image by running:
 
 ```bash
-docker image ls
+docker image list
 ```
 To convert the Docker image to a Singularity image, you first have to export the Docker image to a tarball file:
 
@@ -36,3 +36,5 @@ Then you can run the following Singularity command (assuming you have Singularit
 ```bash
 singularity build singularityImageName.sif docker-archive://dockerimagefile.tar
 ```
+
+Give the Singularity image file the [proper name expected by Galaxy]() and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember also the change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands).
