@@ -32,7 +32,7 @@ To convert the Docker image to a Singularity image, you first have to export the
 ```bash
 docker save <imageID> -o dockerimagefile.tar
 ```
-Then you can run the following Singularity command to convert it to a Singularity image file (assuming you have Singularity installed also)
+Then you can run the following command to convert it to a Singularity image file (assuming you have Singularity installed also)
 
 ```bash
 singularity build <singularityImageName> docker-archive://dockerimagefile.tar
