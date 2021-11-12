@@ -40,7 +40,7 @@ singularity build <singularityImageName> docker-archive://dockerimagefile.tar
 
 Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site) and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember to also the change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands).
 
-You can manually check that the container works by running to tool command inside it. You can find the tool command from the tool wrapper. 
+You can manually check that the container works by running the tool command inside it. You can find the tool command from the tool wrapper. 
 ```bash
 singularity exec /path/to/container/image <command>
 ```
