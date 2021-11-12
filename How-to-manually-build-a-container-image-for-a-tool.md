@@ -2,7 +2,7 @@
 
 
 # Building a container image with Planemo
-If the approach above fails, you can try to build the container from scratch. The most convenient way to do this is with the help of [Planemo](https://planemo.readthedocs.io/en/latest/). If you have Docker (and Docker access) on your own machine, you can install Planemo there. But Planemo has also been installed in the home directory of the SysAdmin user on `test.usegalaxy.no`:
+If the approach above fails, you can try to build the container from scratch. The most convenient way to do this is with the help of [Planemo](https://planemo.readthedocs.io/en/latest/). If you have Docker (and Docker access) on your own machine, you can install Planemo there, but Planemo has also been installed in the home directory of the SysAdmin user on `test.usegalaxy.no`:
 
 ```bash
 ssh sysadmin@test.usegalaxy.no
@@ -10,3 +10,9 @@ ssh sysadmin@test.usegalaxy.no
 cd planemo
 source .venv/bin/activate
 ```
+Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. 
+
+```bash
+planemo mull _toolwrapper_.xml
+```
+
