@@ -1,1 +1,3 @@
-- Check if one of the disc partitions may be full (`du -sh`)
+Problem: The Galaxy page is blank
+- There could be problems loading the static resources (javascript and CSS). Check the network log in your browser
+- One of the disc partitions on the server may be full (`du -sh`)
