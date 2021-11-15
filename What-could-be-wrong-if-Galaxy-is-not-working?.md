@@ -1,0 +1,1 @@
+- Check if one of the disc partitions may be full (`du -sh`)
