@@ -19,4 +19,4 @@
 - What to do if jobs are not starting `[Torfinn]`
 - [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool)
-- [What could be wrong if Galaxy is not working](What-could-be-wrong-if-Galaxy-is-not-working)
+- [Troubleshooting guide](What-could-be-wrong-if-Galaxy-is-not-working)
