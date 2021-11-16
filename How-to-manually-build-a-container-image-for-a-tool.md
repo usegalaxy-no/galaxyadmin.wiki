@@ -1,4 +1,4 @@
-**Note**: Before you start building your own container for a tool, it could be wise to check if suitable container already exists in some public repository, such as [BioContainers](https://biocontainers.pro)
+**Note**: Before you start building your own container for a tool, it could be wise to check if a suitable container already exists in some public repository, such as [BioContainers](https://biocontainers.pro)
 
 # Building a container image with Planemo
 If the container building step fails in Galaxy, you can try to build the container manually from scratch. The most convenient way to do this is with the help of [Planemo](https://planemo.readthedocs.io/en/latest/). If you have Docker (and Docker access) on your own machine, you can install Planemo there, but Planemo has also been installed in the home directory of the SysAdmin user on `test.usegalaxy.no`:
