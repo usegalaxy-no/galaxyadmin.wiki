@@ -6,7 +6,6 @@
 - [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil, review: XX]`
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
 - How to debug a tool that has failed
-
 - [How to add local reference data](Local-reference-datasets)
 - [How to update playbooks](How-to-update-playbooks)
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
