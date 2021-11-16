@@ -7,11 +7,14 @@ ssh sysadmin@test.usegalaxy.no
 cd planemo
 source .venv/bin/activate
 ```
-Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. Note thay you may have to run this command (and other Docker commands below) as `sudo`, at least if you are sysadmin on test.usegalaxy.no. (E.g. `sudo /home/sysadmin/planemo/planemo mull <toolwrapper.xml>`
+Obtain the XML tool wrapper file for the tool and execute the following command to create a docker image based on the `<requirements>` listed in the wrapper. 
 
 ```bash
 planemo mull <toolwrapper.xml>
 ```
+
+Note thay you may have to run this command (and other Docker commands below) as `sudo`, at least if you are sysadmin on test.usegalaxy.no. (E.g. `sudo /home/sysadmin/planemo/planemo mull <toolwrapper.xml>`
+
 If some of the required packages are in non-standard Conda channels, such as e.g. HCC, you can use the `--conda_channels` option to explicitly list them:
 
 ```bash
