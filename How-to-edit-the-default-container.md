@@ -4,7 +4,8 @@ The default container is built by the Ansible playbook. The build command can be
 
 So, to install more (python) packages in the default container, just [add](How-to-update-playbooks) them to the [`requirements.txt`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/mulled/default-container/requirements.txt) file in the playbook and run the playbook again. If you want to install stuff in the container that is not available in PIP or wheels.galaxyproject.org, you can install these "manually" by adding code to the `%post` block of the [`galaxy-python.def`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/mulled/default-container/galaxy-python.def) file.
 
-The relevant files from the playbook are also available in the home directory of sysadmin on usegalaxy.no (although not necessarily the same versions as in the playbook), so you can play around with the “requirements.txt” file and “build.sh” script there to create the container image file in the same directory. Then you can run commands inside this container with
+### Testing first
+The relevant files from the playbook are also available in the home directory of the "sysadmin" user on UseGalaxy.no (although not necessarily the exact same versions as in the current playbook), so you can play around with the “requirements.txt” file and “build.sh” script there to create the container image file in the same directory. Then you can try to run commands inside this container with
 
 ```bash
 singularity exec galaxy-python.sif <command> 
