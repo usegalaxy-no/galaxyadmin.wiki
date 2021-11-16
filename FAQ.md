@@ -19,5 +19,5 @@
 - What to do if jobs are not starting `[Torfinn]`
 - [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool) `[Kjetil, review: Torfinn++]`
-- [How to update the default container](How-to-edit-the-default-container)
+- [How to update the default container](How-to-edit-the-default-container) `[Kjetil, review: Torfinn++]`
 - [Troubleshooting guide](Troubleshooting-guide)
