@@ -47,4 +47,4 @@ singularity exec /path/to/container/image <command>
 ```
 
 ### Tips
-* If the container is not built properly, try specifying the `--conda_channels` in a different order. Sometimes, a package may be broken in one channel but work in another. For instance, the GnuPlot package from the "conda-forge" does not include the needed "libGL.so.1" file, but the GnuPlot package from BioConda works.
+* If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes, a package may be broken in one channel but work in another.
