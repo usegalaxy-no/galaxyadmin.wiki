@@ -43,3 +43,6 @@ You can manually check that the container works by running the tool command insi
 ```bash
 singularity exec /path/to/container/image <command>
 ```
+
+### Tips
+* If the container is not built properly, try specifying the `--conda_channels` in a different order. Sometimes, a package may be broken in one channel but work in another.
