@@ -6,9 +6,10 @@
 - [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil, review: XX]`
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
 - How to debug a tool that has failed
+
 - [How to add local reference data](Local-reference-datasets)
+- [How to update playbooks](How-to-update-playbooks)
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
-- How to update playbooks
 - [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) 
 - [How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy](How-to-grant-galaxy-web-admin-access)
 - [How to edit the welcome page](How-to-edit-the-welcome-page) `[Kjetil, review: Erik]`
