@@ -18,7 +18,7 @@ Note thay you may have to run this command (and other Docker commands below) as 
 If some of the required packages are in non-standard Conda channels, such as e.g. HCC, you can use the `--conda_channels` option to explicitly list them:
 
 ```bash
-planemo mull --conda_channels "HCC,iuc,conda-forge,bioconda,defaults" <toolwrapper.xml>
+planemo mull --conda_channels "HCC,iuc,bioconda,conda-forge,defaults" <toolwrapper.xml>
 ```
 
 The `planemo mull` command will create the Docker image and place it somewhere on your machine. You can find the name ("IMAGE ID") of the image by running:
