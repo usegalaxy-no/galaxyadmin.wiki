@@ -1,18 +1,18 @@
 - [How to run Ansible playbooks](How-to-run-Ansible-playbooks) `[Kjetil, review: All]`
-- [How to access the server with SSH](How-to-ssh) `[Kjell, review: All /Erik - ok test.usegalaxy.no, data.test.usegalaxy.no and usegalaxy.no, data.usegalaxy.no]`
-- [How to restart Galaxy](How-to-restart-Galaxy) `[Kjetil, review: Erik - ok both on test and prod]`
-- [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs) `[Kjetil, review: All]`
+- [How to access the server with SSH](How-to-ssh) 
+- [How to restart Galaxy](How-to-restart-Galaxy) 
+- [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
-- [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil]`
+- [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil, review: XX]`
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
 - How to debug a tool that has failed
-- [How to add local reference data](Local-reference-datasets) `[Kjetil, review: Espen /Erik - ok both on test and prod]`
+- [How to add local reference data](Local-reference-datasets)
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release) `[Kjetil, review: Torfinn]`
 - How to update playbooks
-- [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) `[Torfinn, review: Kjetil (OK! Added Erik as Sysadmin) + Kjell]`
-- [How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy](How-to-grant-galaxy-web-admin-access) `[Torfinn, review: Kjetil + ]`
+- [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) 
+- [How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy](How-to-grant-galaxy-web-admin-access)
 - [How to edit the welcome page](How-to-edit-the-welcome-page) `[Kjetil, review: Erik]`
-- [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page) `[Kjetil, review: All]`
+- [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page)
 - How to make changes to the NeLS style `[Kjetil]`
 - How to restore the UseGalaxy.no server from backup
 - How to fix "504 Gateway time-out" error from the server
@@ -20,4 +20,4 @@
 - [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool) `[Kjetil, review: Torfinn++]`
 - [How to update the default container](How-to-edit-the-default-container) `[Kjetil, review: Torfinn++]`
-- [Troubleshooting guide](Troubleshooting-guide)
+- [Troubleshooting guide](Troubleshooting-guide) `[All]`
