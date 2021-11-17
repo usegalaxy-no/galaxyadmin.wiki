@@ -110,3 +110,17 @@ Then build the container by running
 ```bash
 sudo singularity build ContainerName.sif image.def
 ```
+
+## Troubleshooting
+Sometimes a container will work perfectly on one machine but still fail on another. This will commonly occur when the tool relies on some dependencies (typically shared libraries) that happen to be installed already outside of the container on the first machine but are not available on the second. The advantage of building the container by packing existing files (see above) is that you can make direct changes to the filesystem in the environment to fix such problems, either before packing it or after unpacking it.
+
+For instance, when building the container for "gnuplot-py", Gnuplot worked fine one one machine, but another complained about `gnuplot: error while loading shared libraries: libjpeg.so.8`. The container already included the `libjpeg.so.9` library, which worked just as well, so the problem was simply solved by making a symlink named `libjpeg.so.8` that pointed to `libjpeg.so.9` after the environment was unpacked in the container. This was achieved by adding an extra line at the end of the `%post` block in the definition file:
+
+```
+%post
+    tar xvzf /packed_environment.tar.gz -C /opt/conda
+    conda-unpack
+    rm /packed_environment.tar.gz
+    ln -s /opt/conda/lib/libjpeg.so.9 /opt/conda/lib/libjpeg.so.8
+```
+ 
