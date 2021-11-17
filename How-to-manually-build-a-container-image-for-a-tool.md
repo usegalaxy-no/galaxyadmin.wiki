@@ -112,7 +112,7 @@ sudo singularity build ContainerName.sif image.def
 ```
 
 ## Troubleshooting
-Sometimes a tool can fail because it relies on some dependencies (typically shared libraries) that are not available in the container. The advantage of building the container by packing existing files (see above) is that you can make direct changes to the filesystem in the environment to fix such problems, either before packing it or after unpacking it.
+Sometimes a tool can fail because it relies on some dependencies (typically shared libraries) that are not included in the container after all. The advantage of building the container by packing existing files (see above) is that you can make direct changes to the filesystem in the environment to fix such problems, either before packing it or after unpacking it.
 
 For instance, when building the container for "gnuplot-py" by packing an existing Conda installation of this tool, it complained about `gnuplot: error while loading shared libraries: libjpeg.so.8`. The container already included the `libjpeg.so.9` library, which worked just as well, so the problem was simply solved by making a symlink named `libjpeg.so.8` that pointed to `libjpeg.so.9` after the environment was unpacked in the container. This was achieved by adding an extra line at the end of the `%post` block in the definition file:
 
