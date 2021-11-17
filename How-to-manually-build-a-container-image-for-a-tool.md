@@ -83,7 +83,7 @@ Then build the container by running
 sudo singularity build ContainerName.sif image.def
 ```
 
-### Building the container directly 
+### Building the container from existing files
 You can use the tool `conda-pack` (available from the "conda-forge" Conda channel) to containerize existing Conda environments without re-creating them from environment.yml. This is particularly useful when the environment doesn't resolve anymore, or when packages have been installed into the environment without Conda, e.g. using R's `install.packages`.
 
 First pack the environment (here named "your_env")
