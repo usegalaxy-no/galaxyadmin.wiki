@@ -47,7 +47,7 @@ singularity exec /path/to/container/image <command>
 ```
 
 ### Tips
-* If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes, a package may be broken in one channel but work in another.
+* If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes a package may be broken in one channel but work in another.
 
 # Building a container from a Conda environment
 If you are able to create a functioning Conda environment to run the tool on one machine, you can create a Singularity container from that environment.
