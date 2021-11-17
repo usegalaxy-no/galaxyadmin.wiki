@@ -123,4 +123,4 @@ For instance, when building the container for "gnuplot-py" by packing an existin
     rm /packed_environment.tar.gz
     ln -s /opt/conda/lib/libjpeg.so.9 /opt/conda/lib/libjpeg.so.8
 ```
-Note that this symlink could just as well have been created in the filesystem of the original Conda environment before packing it into a tarball, and the extra post-processing line in the definition file would then not have been needed. But in this example the environment had already been packed, so the symlink was created after unpacking it in the container instead.
+Note that this symlink could just as well have been created in the filesystem of the original Conda environment before packing it into a tarball, and the extra post-processing line in the definition file would then not be needed. But in this example the environment had already been packed, so the symlink was created after unpacking it in the container instead.
