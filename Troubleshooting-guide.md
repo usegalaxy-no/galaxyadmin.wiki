@@ -3,7 +3,8 @@
 - One of the disc partitions on the server may be full (check with `du -sh`)
 
 **Problem: Jobs are queued but not starting**
-- Check that the compute nodes are not drained (`sinfo`). You can _undrain_ nodes with the command: `scontrol update nodename=XXX state=resume`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
+- Check that the compute nodes are not drained (`sinfo`). 
+You can _undrain_ nodes with the command: `scontrol update nodename=XXX state=resume`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 - Check that the directory "/srv/galaxy/server/dependencies" has file rights `drwxr-xr-x` (755). If not you will have to change it with `chmod 755 /srv/galaxy/server/dependencies`
 - Sometimes a job needs to pre-process a dataset before running (for instance to convert it to another format). This can potentially take a long time and the job will not be shown as "running" until this step is finished. If this is the reason the job is still "queued", you just have to wait until the pre-processing is done.
 
