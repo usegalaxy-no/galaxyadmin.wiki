@@ -61,7 +61,7 @@ conda activate your_env
 conda env export > environment.yml
 ```
 
-Next, create a file named e.g. "image.def" in the same directory as "environment.yml" with the following contents: 
+Next, create a Singularity definition file named e.g. "image.def" in the same directory as "environment.yml" with the following contents: 
 ```
 Bootstrap: docker
 
@@ -77,6 +77,34 @@ From: continuumio/miniconda3
     exec /opt/conda/envs/$(head -n 1 environment.yml | cut -f 2 -d ' ')/bin/"$@"
 ```
 **Note**: depending on the version of Singularity you're using, you may need to replace `$(head -n 1 environment.yml | cut -f 2 -d ' ')` in the last line with the actual name of your environment, e,g: `exec /opt/conda/envs/your_env/bin/"$@"`
+
+Then build the container by running
+```bash
+sudo singularity build ContainerName.sif image.def
+```
+
+### Building the container directly 
+You can use the tool `conda-pack` (available from the "conda-forge" Conda channel) to containerize existing Conda environments without re-creating them from environment.yml. This is particularly useful when the environment doesn't resolve anymore, or when packages have been installed into the environment without Conda, e.g. using R's `install.packages`.
+
+First pack the environment (here named "your_env")
+```
+conda-pack -n your_env -o packed_environment.tar.gz
+```
+
+Next, create a Singularity definition file named e.g. "image.def" in the same directory as the "packed_enviromnent.tar.gz" file with the following contents: 
+```
+Bootstrap: docker
+
+From: continuumio/miniconda3
+
+%files
+    packed_environment.tar.gz /packed_environment.tar.gz
+
+%post
+    tar xvzf /packed_environment.tar.gz -C /opt/conda
+    conda-unpack
+    rm /packed_environment.tar.gz
+```
 
 Then build the container by running
 ```bash
