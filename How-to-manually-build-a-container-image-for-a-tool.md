@@ -76,6 +76,8 @@ From: continuumio/miniconda3
 %runscript
     exec /opt/conda/envs/$(head -n 1 environment.yml | cut -f 2 -d ' ')/bin/"$@"
 ```
+**Note**: depending on the version of Singularity you're using, you may need to replace `$(head -n 1 environment.yml | cut -f 2 -d ' ')` in the last line with the actual name of your environment.
+
 Then build the container by running
 ```bash
 sudo singularity build ContainerName.sif image.def
