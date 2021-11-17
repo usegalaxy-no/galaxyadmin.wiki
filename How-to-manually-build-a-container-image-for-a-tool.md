@@ -76,7 +76,7 @@ From: continuumio/miniconda3
 %runscript
     exec /opt/conda/envs/$(head -n 1 environment.yml | cut -f 2 -d ' ')/bin/"$@"
 ```
-Then build the image by running
+Then build the container by running
 ```bash
 sudo singularity build ContainerName.sif image.def
 ```
