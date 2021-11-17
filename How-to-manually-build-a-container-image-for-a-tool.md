@@ -84,14 +84,14 @@ sudo singularity build ContainerName.sif image.def
 ```
 
 ### Building the container from existing files
-You can use the tool `conda-pack` (available from the "conda-forge" Conda channel) to containerize existing Conda environments without re-creating them from environment.yml. This is particularly useful when the environment doesn't resolve anymore, or when packages have been installed into the environment without Conda, e.g. using R's `install.packages`.
+You can use the tool `conda-pack` (available from the "conda-forge" Conda channel) to containerize existing Conda environments without re-creating them from a "environment.yml" file. This is particularly useful when the environment doesn't resolve anymore, or when packages have been installed into the environment without Conda, e.g. using R's `install.packages`.
 
 First pack the environment (here named "your_env")
 ```
 conda-pack -n your_env -o packed_environment.tar.gz
 ```
 
-Next, create a Singularity definition file named e.g. "image.def" in the same directory as the "packed_enviromnent.tar.gz" file with the following contents: 
+Next, create a Singularity definition file named e.g. "image.def" in the same directory as the "packed_environment.tar.gz" file with the following contents: 
 ```
 Bootstrap: docker
 
