@@ -76,7 +76,7 @@ From: continuumio/miniconda3
 %runscript
     exec /opt/conda/envs/$(head -n 1 environment.yml | cut -f 2 -d ' ')/bin/"$@"
 ```
-**Note**: depending on the version of Singularity you're using, you may need to replace `$(head -n 1 environment.yml | cut -f 2 -d ' ')` in the last line with the actual name of your environment.
+**Note**: depending on the version of Singularity you're using, you may need to replace `$(head -n 1 environment.yml | cut -f 2 -d ' ')` in the last line with the actual name of your environment, e,g: `exec /opt/conda/envs/your_env/bin/"$@"`
 
 Then build the container by running
 ```bash
