@@ -48,3 +48,31 @@ singularity exec /path/to/container/image <command>
 
 ### Tips
 * If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes, a package may be broken in one channel but work in another.
+
+# Building a container from a Conda environment
+If you are able to create a functioning Conda environment to run the tool on one machine, you can create a Singularity container from that environment.
+There are two ways to do this: either you can make a list of all the packages in the environment and re-create that with Conda when building the container, or you can wrap up all your existing files installed by Conda in a tar-file and unpack those inside the container.
+
+### Building the container from a list of Conda packages
+Assuming you have a Conda environment called "your_env" with all the necessary packages installed, you can activate this and export a specification of this environment to a YAML file.
+
+```bash
+conda activate your_env
+conda env export > environment.yml
+```
+
+Next, create a file named e.g. "image.def" in the same directory as "environment.yml" with the following contents: 
+```
+Bootstrap: docker
+
+From: continuumio/miniconda3
+
+%files
+    environment.yml
+
+%post
+    /opt/conda/bin/conda env create -f environment.yml
+
+%runscript
+    exec /opt/conda/envs/$(head -n 1 environment.yml | cut -f 2 -d ' ')/bin/"$@"
+```
