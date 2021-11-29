@@ -1,5 +1,5 @@
 This page describes how to make changes to the Ansible playbooks for the UseGalaxy.no infrastructure. A separate page describes how to [run the playbooks](How-to-run-Ansible-playbooks)
-See the last part of this page for concrete examples.
+See the [last part of this page](How-to-update-playbooks#examples) for concrete examples.
 
 
 ---
