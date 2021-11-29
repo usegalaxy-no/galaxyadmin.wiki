@@ -29,6 +29,19 @@ There are several different playbooks, and which one to run will depend on which
 
 If you run the `galaxy.yml` playbook (not to be confused with the `group_vars/galaxy.yml` configuration file), Ansible will restart the Galaxy server afterwards. This should not affect running jobs, but the Galaxy front-end will be unaccessible for a short time. Therefore you should only execute these playbooks at times when few or no users are using the service (at least if you target the production servers).
 
+It is possible to run only specific parts of the playbook by adding _tags_ to the command, e.g.:
+```bash
+ansible-playbook system.yml --tags "users"
+``` 
+Some recognized tags are:
+* apache = 
+* auth = 
+* branding =
+* create_users = 
+* firewall-setup =
+* users = 
+
+
 ### Troubleshooting
 
 * All the _roles_ required by the playbooks should already be included in the repository, but if you get complaints about missing roles when running the playbook, you can try to reinstall them by running this command (assuming there is a file called `requirements.yml` in your current directory).
