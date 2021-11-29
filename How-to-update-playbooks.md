@@ -83,11 +83,12 @@ Galaxy relies on several XML and YAML-formatted configuration files normally loc
 
 You can find these files in the playbook directory [`env/common/files/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config). They will be copied verbatim into the "/srv/galaxy/config/" directory on the Galaxy server when the playbook is executed.
 
-## Adding new web content
+## Adding new web content ("static" files)
 
-## Adding new web content
+Image files can be added to the directory env/common/templates/galaxy/static/images 
+## Other
 
-To learn how to update the playbooks, have a look at some practical examples here: 
+Some common administration tasks involving playbooks have been documented in separate FAQ pages
 
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release)
 - [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) 
