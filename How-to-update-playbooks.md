@@ -1,7 +1,7 @@
 This page describes how to make changes to the Ansible playbooks for the UseGalaxy.no infrastructure. A separate page describes how to [run the playbooks](How-to-run-Ansible-playbooks). The last part of this page also includes some concrete [examples](How-to-update-playbooks#examples) you can consult to solve specific tasks.
 
 ---
-The playbooks are stored in a public [GitHub repository](https://github.com/usegalaxy-no/infrastructure-playbook). You should clone this repo to your _local computer_ and make the changes there. You don't have to login to UseGalaxy.no to follow the documentation here.
+The playbooks are stored in a public [GitHub repository](https://github.com/usegalaxy-no/infrastructure-playbook). You should clone this repo to your _local computer_ and make the changes there. (You don't have to login to UseGalaxy.no to follow the documentation here.)
 
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
