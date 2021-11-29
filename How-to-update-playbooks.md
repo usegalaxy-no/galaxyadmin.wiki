@@ -81,7 +81,7 @@ Galaxy relies on several XML and YAML-formatted configuration files normally loc
 * tool_sheds_conf.xml
 * user_preferences_extra_conf.yml
 
-You can find these files in the playbook directory [env/common/files/galaxy/config](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config). They will be copied verbatim into the "/srv/galaxy/config/" directory on the Galaxy server when the playbook is executed.
+You can find these files in the playbook directory [`env/common/files/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config). They will be copied verbatim into the "/srv/galaxy/config/" directory on the Galaxy server when the playbook is executed.
 
 ## Adding new web content
 
