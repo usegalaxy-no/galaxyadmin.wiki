@@ -112,7 +112,7 @@ You can add a new file to the Galaxy server by placing it somewhere under [`env/
     group: root
     mode: "0644"
 ```
-If the file is a template file containing references to Ansible variables that should be replaced with their definitions when the file is copied onto the server, you should use the `template` module instead of `copy` when adding the file. Template files should preferably be placed in the playbook directory [`env/common/templates/galaxy/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy). 
+If the file is a template file containing references to Ansible variables that should be replaced with their definitions when the file is copied onto the server, you should use the `template` module instead of `copy` to add the file. Template files should preferably be placed in the playbook directory [`env/common/templates/galaxy/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy). 
 ```yaml
 - name: config file for nels history export
   template:
