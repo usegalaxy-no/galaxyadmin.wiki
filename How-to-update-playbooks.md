@@ -1,20 +1,30 @@
-This page describes how to make changes to the Ansible playbooks for the UseGalaxy.no infrastructure. A separate page describes how to [run the playbooks](How-to-run-Ansible-playbooks)
-See the [last part of this page](How-to-update-playbooks#examples) for concrete examples.
-
-
+This page describes how to make changes to the Ansible playbooks for the UseGalaxy.no infrastructure. A separate page describes how to [run the playbooks](How-to-run-Ansible-playbooks). The last part of this page also includes some concrete [examples](How-to-update-playbooks#examples) you can consult to solve specific tasks.
 
 ---
-The playbooks are stored in a [GitHub repository](https://github.com/usegalaxy-no/infrastructure-playbook). You should clone this repo to your _local computer_ and make the changes there. (You don't have to login to UseGalaxy.no).
+The playbooks are stored in a public [GitHub repository](https://github.com/usegalaxy-no/infrastructure-playbook). You should clone this repo to your _local computer_ and make the changes there. (You don't have to login to UseGalaxy.no).
 
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
 ```
 If you already have a clone of the repository, you can just run `git pull` to get the latest changes.
 
-Next, change into either the `infrastructure-playbook/env/test` or `infrastructure-playbook/env/main` directory depending on whether you want to run the playbooks on the test servers or the production servers. 
+Ansible code and files that are common to both the test and production setup can be found under `env/common/`. Code specific to the production setup is stored in `env/main` and code specific to the test setup is stored under `env/test`.
+
+If you want to make changes to the playbook, you should first create a new _feature branch_ to avoid making direct changes to the main branch.  
 
 ```bash
-cd infrastructure-playbook/env/test
+git checkout -b <name_of_feature_branch>
+```
+You can then commit changes to this feature branch as you wish. Remember to add informative [message](https://chris.beams.io/posts/git-commit/).
+```bash
+git commit -a -m "made some changes to the playbook"
+```
+After you have tested the new version of the playbook and confirmed that it works, you can  merge your feature branch into the master branch and push it back to GitHub. (You can also push your feature branch directly if you want to.)
+
+```bash
+git checkout master
+git merge <name_of_feature_branch>
+git push origin
 ```
 
 ### Adding secret content
