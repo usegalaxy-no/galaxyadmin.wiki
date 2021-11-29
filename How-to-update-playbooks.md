@@ -19,7 +19,7 @@ You can then commit changes to this feature branch as you wish. Remember to incl
 ```bash
 git commit -a -m "made some changes to the playbook"
 ```
-After you have tested the new version of the playbook and confirmed that it works, you can  merge your feature branch into the master branch and push it back to GitHub. (You can also push your feature branch directly if you want to.)
+After you have tested the new version of the playbook and confirmed that it works, you can  merge your feature branch into the master branch and push it back to GitHub. You can also push your feature branch directly if you want to store it in the repo.
 
 ```bash
 git checkout master
