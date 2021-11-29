@@ -8,7 +8,7 @@
 - Sometimes a job needs to pre-process a dataset before running (for instance to uncompress it or convert it to another format). This can potentially take a long time and the job will not be shown as "running" until this step is finished. If this is the reason the job is still "queued", you just have to wait until it is done. (You should be able to see the hidden pre-processing job in the "Jobs" list on the Admin page.)
 
 **Problem: A tool that has worked previously suddenly does not work anymore**
-- If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the tool is running on. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update nodename=XXX state=drain reason=issues`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
+- If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the job was assigned to. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update nodename=XXX state=drain reason=issues`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 
 **Problem: The Galaxy server returns a "504 Gateway time-out" error**
 - ... solution coming ...
