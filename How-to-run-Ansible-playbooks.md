@@ -22,7 +22,7 @@ When you run a playbook, Ansible will target the servers described in the `hosts
 
 In order to run a playbook, you will also need to store the password to the Ansible vault in a file called `vault_password` in your current directory (e.g. `env/test/vault_password`). This is needed in order to decrypt secret values that are encrypted in the playbooks. If you don't have this vault password, you can obtain it from another administrator.
 
-To run a playbook, you simply run the command
+To run a playbook, you simply execute the command
 ```bash
 ansible-playbook <playbook_file.yml>
 ```
