@@ -112,8 +112,18 @@ You can add a new file to the Galaxy server by placing it somewhere under [`env/
     group: root
     mode: "0644"
 ```
+If the file is a template file containing references to Ansible variables that should be replaced with their definitions when the file is copied onto the server, you should use the `template` module instead of `copy` when adding the file. Template files should preferably be placed in the playbook directory [`env/common/templates/galaxy/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy). 
+```yaml
+- name: config file for nels history export
+  template:
+    src: templates/galaxy/webhooks/nels_export_history_config.yml.j2
+    dest: "{{ galaxy_root }}/server/config/plugins/webhooks/nels/nels_export_history/config.yml"
+    owner: root
+    group: root
+    mode: "0644"
+```
 
-**Note:** If you want to add a new web content file that should be served under "[https:usegalaxy.no/static/](https:usegalaxy.no/static)", you can just add it to the playbook directory [`env/common/templates/galaxy/static/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static). All the files in this directory will be copied over to "/src/galaxy/server/static/" on the Galaxy server. Image files can be placed in the [`static/images`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static/images) subdirectory.
+**Note:** If you want to add new web content files that should be served under "[https:usegalaxy.no/static/](https:usegalaxy.no/static)", you can just add them to the playbook directory [`env/common/templates/galaxy/static/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static). All the files in this directory will be copied into "/src/galaxy/server/static/" on the Galaxy server. Image files can be placed in the subdirectory [`static/images`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static/images).
 
 
 ## Other tasks
