@@ -35,7 +35,9 @@ You can decrypt an encrypted file with the following command:
 ```bash
 ansible-vault decrypt <path_to_encrypted_file>
 ```
-Afterward decrypting the file, you can edit its contents in a regular text editor. Just remember to always encrypt the file again before you commit it back to the GitHub repository! Use the following command to encrypt a file:
+Afterward decrypting the file, you can edit its contents in a regular text editor. Just remember to always encrypt the file again before you commit it back to the GitHub repository! 
+
+Use the following command to encrypt a file:
 ```bash
 ansible-vault encrypt <file_to_encrypt>
 ```
