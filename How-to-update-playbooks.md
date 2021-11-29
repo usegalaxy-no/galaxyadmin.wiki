@@ -1,3 +1,12 @@
+
+
+# Examples
+## Changing configurations in "config/galaxy.yml"
+
+## Adding new web content
+
+## Adding new web content
+
 To learn how to update the playbooks, have a look at some practical examples here: 
 
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release)
