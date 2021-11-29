@@ -1,5 +1,5 @@
 This page gives a general introduction on how to run the Ansible playbooks for the UseGalaxy.no infrastructure. 
-For information on how to [edit the playbook](How-to-update-playbooks) or solve specific tasks, please confer one of the other pages in the [FAQ](FAQ). To follow these instructions, you must have Ansible installed already (not covered here) and also Git.
+For information on how to [edit the playbooks](How-to-update-playbooks) or solve specific tasks, please confer one of the other pages in the [FAQ](FAQ). To follow these instructions, you must have Ansible installed already (not covered here) and also Git.
 
 The playbooks should be executed on your own local machine and not directly on the UseGalaxy.no servers. Ansible will use SSH to login into the various servers, so in order to run the playbooks you will need to have "sysadmin" access to the servers [[How to add sysadmins?](How-to-grant-SSH-access-to-the-servers)]
 
