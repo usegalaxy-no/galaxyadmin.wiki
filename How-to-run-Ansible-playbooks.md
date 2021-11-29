@@ -5,16 +5,17 @@ The playbooks should be executed on your own local machine and not directly on t
 
 ---
 
-First, make a clone of the infrastructure playbook to your local computer.
+First, make a clone of the infrastructure playbook to your local computer and change into this directory
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
+cd infrastructure-playbook
 ```
 If you already have a clone of the repository, you can just `git pull` to get the latest changes.
 
-Next, change into either the `infrastructure-playbook/env/test` or `infrastructure-playbook/env/main` directory depending on whether you want to run the playbooks on the test servers or the production servers. 
+Next, change into either the `env/test` or `env/main` directory depending on whether you want to run the playbooks on the test servers or the production servers. 
 
 ```bash
-cd infrastructure-playbook/env/test
+cd env/test
 ```
 
 When you run a playbook, Ansible will target the servers described in the `hosts` file in the same directory. The entries in the `env/test/hosts` file point to the test servers and the ones in the `env/main/hosts` file point to the production servers.
