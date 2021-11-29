@@ -44,10 +44,26 @@ ansible-vault encrypt <file_to_encrypt>
 
 # Examples
 ## Changing configurations in "config/galaxy.yml"
-Most of the main configurations in Galaxy are set in the file "config/galaxy.yml".
+Most of the main configurations in Galaxy are set in the file "config/galaxy.yml". To add or edit configurations in this file, open the playbook file [`env/common/group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml) in a text editor and add the configurations to the `galaxy_config` block. Note that this block has two sub-blocks, `galaxy` and `uwsgi`, similar to the original file. The settings included here will be copied over to the file "/srv/galaxy/config/galaxy.yml" on the Galaxy server. 
 
-The file [`env/common/group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml)
+```
+galaxy_config:
+  galaxy:
+    brand: "Norway"
+    admin_users: "{{ galaxy_admin }}"
+    master_api: "{{ galaxy_master_api_key }}"
+    enable_beta_gdpr: true
+    enable_quotas: true
+    database_connection: "{{ db_connection }}"
+    file_path: "{{ galaxy_file_path }}"
+    ...
 
+  uwsgi:
+    socket: 127.0.0.1:8080
+    buffer-size: 16384
+    processes: 4
+    ...
+```
 ## Adding new web content
 
 ## Adding new web content
