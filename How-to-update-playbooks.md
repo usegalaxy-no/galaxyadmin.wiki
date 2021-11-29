@@ -15,7 +15,7 @@ If you want to make changes to the playbook, you should first create a new _feat
 ```bash
 git checkout -b <name_of_feature_branch>
 ```
-You can then commit changes to this feature branch as you wish. Remember to add informative [message](https://chris.beams.io/posts/git-commit/).
+You can then commit changes to this feature branch as you wish. Remember to include an informative [commit message](https://chris.beams.io/posts/git-commit/).
 ```bash
 git commit -a -m "made some changes to the playbook"
 ```
