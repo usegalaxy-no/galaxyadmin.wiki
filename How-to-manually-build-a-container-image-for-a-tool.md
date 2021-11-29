@@ -39,7 +39,7 @@ Then you can run the following command to convert it to a Singularity image file
 singularity build <singularityImageName> docker-archive://dockerimagefile.tar
 ```
 
-Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site) and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember to also the change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands) and also the file access rights, if necessary.
+Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site) and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember to also change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands) and also the file access rights, if necessary.
 
 You can manually check that the container works by running the tool command inside it. You can find the tool command from the tool wrapper. 
 ```bash
