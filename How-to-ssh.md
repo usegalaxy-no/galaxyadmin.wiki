@@ -6,8 +6,8 @@
   * For now Kim and Torfinn will need to update the playbooks for this, contact them directly to have your key added.
 
 ## How to connect example
-* First do 'ssh galaxyadmin@test.usegalaxy.no' (or alternatively use the -i option to specify the exact private key you should connect with. Can also be configured in your .ssh/config file so you don't have to specify it each time).
-* then 'sudo -su galaxy' to become the galaxy user the services are running as (the galaxyadmin user is just used to connect, not to maintain/operate the services themselves).
+* First do `ssh galaxyadmin@test.usegalaxy.no` (or alternatively use the -i option to specify the exact private key you should connect with. Can also be configured in your .ssh/config file so you don't have to specify it each time).
+* then `sudo -su galaxy` to become the galaxy user the services are running as (the galaxyadmin user is just used to connect, not to maintain/operate the services themselves).
 
 ## The servers
 ### Production stack 
