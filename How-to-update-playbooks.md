@@ -49,7 +49,7 @@ ansible-vault encrypt <file_to_encrypt>
 Most of the main configurations in Galaxy are set in the file "[config/galaxy.yml](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/config/sample/galaxy.yml.sample)". To add or edit configurations in this file, open the playbook file [`env/common/group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml) in a text editor and add the configurations to the `galaxy_config` block. Note that this block has two sub-blocks, `galaxy` and `uwsgi`, similar to the original file. The settings included here will be copied over to the file "/srv/galaxy/config/galaxy.yml" on the Galaxy server.  
 Text in double-braces, e.g. `{{ galaxy_file_path }}`, refers to Ansible variables that are defined elsewhere in the same file or in other files (for instance in "[env/common/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/global.yml)").
 
-```
+```yaml
 ...
 ...
 
@@ -85,7 +85,21 @@ Galaxy relies on several XML and YAML-formatted configuration files normally loc
 
 You can find these files in the playbook directory [`env/common/files/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config). They will be copied verbatim into the "/srv/galaxy/config/" directory on the Galaxy server when the playbook is executed.
 
-## Adding new web content ("static" files)
+## Adding new files and directories to the Galaxy server
+
+If you need to create new directories or copy files onto the Galaxy server, you can add tasks to do that in the [`env/common/tasks/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/galaxy.yml) playbook file.
+
+### Creating a new directory
+You can create a new directory with the "file" module by specifying the option "state=directory". The task below creates a subdirectory beneath the galaxy root directory ("/srv/galaxy/") owned by the "root" user with file access rights 755.
+```yaml
+- name: directory creation for nels_export_history webhook
+  file:
+    path: "{{ galaxy_root }}/server/config/plugins/webhooks/nels/"
+    owner: root
+    group: root
+    mode: "0755"
+    state: directory
+```
 
 Image files can be added to the directory env/common/templates/galaxy/static/images 
 ## Other
