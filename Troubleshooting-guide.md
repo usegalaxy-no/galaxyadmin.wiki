@@ -7,5 +7,8 @@
 - Check that the directory "/srv/galaxy/server/dependencies" has file rights `drwxr-xr-x` (755). If this is not the case, you will have to change it with `chmod 755 /srv/galaxy/server/dependencies`
 - Sometimes a job needs to pre-process a dataset before running (for instance to uncompress it or convert it to another format). This can potentially take a long time and the job will not be shown as "running" until this step is finished. If this is the reason the job is still "queued", you just have to wait until it is done. (You should be able to see the hidden pre-processing job in the "Jobs" list on the Admin page.)
 
+**Problem: A tool that has worked previously suddenly does not work anymore**
+- If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the tool is running on. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update node=<nodename> state=drain reason=issues`
+
 **Problem: The Galaxy server returns a "504 Gateway time-out" error**
 - ... solution coming ...
