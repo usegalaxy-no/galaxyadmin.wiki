@@ -2,6 +2,7 @@ This page describes how to make changes to the Ansible playbooks for the UseGala
 See the [last part of this page](How-to-update-playbooks#examples) for concrete examples.
 
 
+
 ---
 The playbooks are stored in a [GitHub repository](https://github.com/usegalaxy-no/infrastructure-playbook). You should clone this repo to your _local computer_ and make the changes there. (You don't have to login to UseGalaxy.no).
 
@@ -16,7 +17,9 @@ Next, change into either the `infrastructure-playbook/env/test` or `infrastructu
 cd infrastructure-playbook/env/test
 ```
 
+### Adding secret content
 
+Lorem ipsum
 
 # Examples
 ## Changing configurations in "config/galaxy.yml"
