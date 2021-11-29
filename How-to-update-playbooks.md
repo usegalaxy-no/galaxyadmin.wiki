@@ -1,3 +1,22 @@
+This page describes how to make changes to the Ansible playbooks for the UseGalaxy.no infrastructure. A separate page describes how to [run the playbooks](How-to-run-Ansible-playbooks)
+See the last part of this page for concrete examples.
+
+The playbooks should be executed on your own local machine and not directly on the UseGalaxy.no servers.
+
+---
+
+First, make a clone of the infrastructure playbook to your local computer.
+```bash
+git clone https://github.com/usegalaxy-no/infrastructure-playbook 
+```
+If you already have a clone of the repository, you can just `git pull` to get the latest changes.
+
+Next, change into either the `infrastructure-playbook/env/test` or `infrastructure-playbook/env/main` directory depending on whether you want to run the playbooks on the test servers or the production servers. 
+
+```bash
+cd infrastructure-playbook/env/test
+```
+
 
 
 # Examples
