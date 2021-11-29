@@ -10,7 +10,7 @@ First, make a clone of the infrastructure playbook to your local computer and ch
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
 cd infrastructure-playbook
 ```
-If you already have a clone of the repository, you can just `git pull` to get the latest changes.
+If you already have a clone of the repository, you can just run `git pull` in `infrastructure-playbook` directory the to get the latest changes.
 
 Next, change into either the `env/test` or `env/main` directory depending on whether you want to run the playbooks on the test servers or the production servers. 
 
