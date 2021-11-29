@@ -87,10 +87,10 @@ You can find these files in the playbook directory [`env/common/files/galaxy/con
 
 ## Adding new files and directories to the Galaxy server
 
-If you need to create new directories or copy files onto the Galaxy server, you can add tasks to do that in the [`env/common/tasks/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/galaxy.yml) playbook file.
+If you need to create new directories or copy files onto the Galaxy server, you can add tasks to do that in the playbook file [`env/common/tasks/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/galaxy.yml).
 
 ### Creating a new directory
-You can create a new directory with the "file" module by specifying the option "state=directory". The task below creates a subdirectory beneath the galaxy root directory ("/srv/galaxy/") owned by the "root" user with file access rights 755.
+You can create a new directory with the Ansible `file` module by specifying the option "state: directory". The task below creates a subdirectory beneath the galaxy root directory ("/srv/galaxy/") owned by the "root" user with file access rights 755.
 ```yaml
 - name: directory creation for nels_export_history webhook
   file:
@@ -101,8 +101,22 @@ You can create a new directory with the "file" module by specifying the option "
     state: directory
 ```
 
-Image files can be added to the directory env/common/templates/galaxy/static/images 
-## Other
+### Adding files
+You can add a new file to the Galaxy server by placing it somewhere under [`env/common/files/galaxy/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy) (in a new subdirectory if relevant) and then use the Ansible `copy` module to add it to the Galaxy server in the specified destination.
+```yaml
+- name: add client webhook patch file.
+  copy:
+    src: files/galaxy/client/options-menu.js
+    dest: "{{ galaxy_root }}/server/client/src/mvc/history/options-menu.js"
+    owner: root
+    group: root
+    mode: "0644"
+```
+
+**Note:** If you want to add a new web content file that should be served under "[https:usegalaxy.no/static/](https:usegalaxy.no/static)", you can just add it to the playbook directory [`env/common/templates/galaxy/static/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static). All the files in this directory will be copied over to "/src/galaxy/server/static/" on the Galaxy server. Image files can be placed in the [`static/images`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static/images) subdirectory.
+
+
+## Other tasks
 
 Some common administration tasks involving playbooks have been documented in separate FAQ pages
 
