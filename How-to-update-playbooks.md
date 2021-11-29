@@ -44,6 +44,9 @@ ansible-vault encrypt <file_to_encrypt>
 
 # Examples
 ## Changing configurations in "config/galaxy.yml"
+Most of the main configurations in Galaxy are set in the file "config/galaxy.yml".
+
+The file `[env/common/group_vars/galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml)`
 
 ## Adding new web content
 
