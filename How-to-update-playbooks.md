@@ -9,7 +9,7 @@ cd infrastructure-playbook
 ```
 If you already have a clone of the repository, you can just run `git pull` to get the latest changes.
 
-Ansible code and files that are common to both the test and production setup can be found under `env/common/`. Code specific to the production setup is stored in `env/main` and code specific to the test setup is stored under `env/test`.
+Ansible code and files that are common to both the test and production setup can be found in the directory `env/common`. Code specific to the production setup is stored in `env/main` and code specific to the test setup is stored under `env/test`.
 
 If you want to make changes to the playbook, you should first create a new _feature branch_ to avoid making direct changes to the main branch.  
 
