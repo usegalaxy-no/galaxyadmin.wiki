@@ -123,7 +123,7 @@ If the file is a template file containing references to Ansible variables that s
     mode: "0644"
 ```
 
-**Note:** If you want to add new web content files that should be served under "[https://usegalaxy.no/static/](https://usegalaxy.no/static)", you can just add them to the playbook directory [`env/common/templates/galaxy/static/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static). All the files in this directory will be copied into "/src/galaxy/server/static/" on the Galaxy server by the "[Add Branding](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/galaxy.yml#L2)" task. Image files can be placed in the subdirectory [`static/images`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static/images).
+**Note:** If you want to add new web content files that should be served under "[https://usegalaxy.no/static/](https://usegalaxy.no/static)", you can just add them to the playbook directory [`env/common/templates/galaxy/static/`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static). All the files in this directory will be copied into "/src/galaxy/server/static/" on the Galaxy server by the "[Add branding](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/galaxy.yml#L2)" task. Image files can be placed in the subdirectory [`static/images`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/static/images).
 
 
 ## Other tasks
