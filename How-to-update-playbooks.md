@@ -31,11 +31,11 @@ git push origin
 
 Some information, like passwords and other secret content, should not be included in the playbooks withouth first encrypting them in the [Ansible vault](https://docs.ansible.com/ansible/latest/user_guide/vault.html). To access the vault, you need to have the password file named `vault_password` in your current directory. If you don't have this password you can ask another administrator.
 
-You can decrypt and encrypted file with the following command. 
+You can decrypt an encrypted file with the following command:
 ```bash
 ansible-vault decrypt <path_to_encrypted_file>
 ```
-Afterward decrypting the file, you can edit its contents in a regular text editor. Just remember to always encrypt the file again before you commit it back to the GitHub repository! Use the following command to encrypt a file.
+Afterward decrypting the file, you can edit its contents in a regular text editor. Just remember to always encrypt the file again before you commit it back to the GitHub repository! Use the following command to encrypt a file:
 ```bash
 ansible-vault encrypt <file_to_encrypt>
 ```
