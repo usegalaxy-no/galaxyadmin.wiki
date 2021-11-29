@@ -11,7 +11,7 @@
 - How to debug a tool that has failed
 - [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool) `[Kjetil, review: Torfinn]`
-- [How to update the default container](How-to-edit-the-default-container) `[Kjetil, review: Torfinn]`
+- [How to update the default container](How-to-edit-the-default-container)
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
 
 ## Reference data and CVMFS
