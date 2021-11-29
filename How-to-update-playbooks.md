@@ -5,6 +5,7 @@ The playbooks are stored in a public [GitHub repository](https://github.com/useg
 
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook 
+cd infrastructure-playbook
 ```
 If you already have a clone of the repository, you can just run `git pull` to get the latest changes.
 
