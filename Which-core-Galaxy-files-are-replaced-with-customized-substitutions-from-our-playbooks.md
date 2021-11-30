@@ -2,7 +2,8 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 
 These files are:
 * [`client/src/style/scss/theme/blue.scss`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/client/blue.scss)
-  This file defines the _NeLS style_ applied to the user interface, such as colors and fonts.
+
+  This file defines the _NeLS style_ applied to the user interface, such as colors, fonts, drop-shadows on menus, _etc._
 
 * [`client/src/mvc/history/options-menu.js`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js)
 
@@ -11,3 +12,5 @@ These files are:
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
 * [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2)
+
+  This file is added to the  
