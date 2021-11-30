@@ -1,9 +1,10 @@
-For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to incorporate our custom NeLS-specific modifications. This meant that it was a hassle to upgrade to new versions, since we had to merge our own code with the new release on GitHub every time. To make things easier with UseGalaxy.no, we now use the standard repository directly so we don't have to maintain our own fork. However, we still need to make a few customizations, and this is done by using Ansible to replace some code files on the server with versions we have in our playbooks.
+For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to incorporate our custom NeLS-specific modifications. This meant that it was a hassle to upgrade to new Galaxy versions, since we had to merge our own code with the new release on GitHub every time. To make things easier with UseGalaxy.no, we now use the standard repository directly so we don't have to maintain our own fork. However, we still need to make a few customizations, and this is done by using Ansible to replace some code files on the server with versions we have in our playbooks after Galaxy is installed/upgraded.
 
 These files are:
 * [`client/src/style/scss/theme/blue.scss`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/client/blue.scss)
+  This file defines the _NeLS style_ applied to the user interface, such as colors and fonts.
 
-* [`client/src/mvc/history/options-menu.js`]()
+* [`client/src/mvc/history/options-menu.js`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js)
 
 * [`client/src/components/login/Login.vue`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/Login.vue)
 
