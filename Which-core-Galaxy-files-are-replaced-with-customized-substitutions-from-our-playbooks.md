@@ -3,7 +3,7 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 These files are:
 * [`client/src/style/scss/theme/blue.scss`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/client/blue.scss)
 
-  This file defines the _NeLS style_ applied to the user interface, such as colors, fonts, drop-shadows on menus, _etc._
+  This file defines the CSS style applied to the user interface, such as colors and fonts, _etc._ We have modified this file to fit our own _NeLS style_.
 
 * [`client/src/mvc/history/options-menu.js`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js)
 
