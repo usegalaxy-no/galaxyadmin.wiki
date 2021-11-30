@@ -3,7 +3,7 @@
 - One of the disc partitions on the server may be full (check with `du -sh`)
 
 **Problem: Jobs are queued but not starting**
-- Go to the [Jobs](https://usegalaxy.no/admin/jobs) admin page in Galaxy and check that the job dispatchin is not _locked_ under Job Control.
+- Go to the [Jobs](https://usegalaxy.no/admin/jobs) admin page in Galaxy and check that the job dispatching is not _locked_ under Job Control.
 - Check the status of the compute nodes with `sinfo`. If a node is in the _drained_ state, it will not start any new jobs. You can undrain a node with the command: `sudo` `scontrol update nodename=XXX state=resume`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 - Check that the directory "/srv/galaxy/server/dependencies" has file rights `drwxr-xr-x` (755). If this is not the case, you will have to change it with `chmod 755 /srv/galaxy/server/dependencies`
 - Sometimes a job needs to pre-process a dataset before running (for instance to uncompress it or convert it to another format). This can potentially take a long time and the job will not be shown as "running" until this step is finished. If this is the reason the job is still "queued", you just have to wait until it is done. (You should be able to see the hidden pre-processing job in the "Jobs" list on the Admin page.)
