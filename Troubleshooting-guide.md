@@ -9,7 +9,7 @@
 
 **Problem: The whole Galaxy page is blank** (but it seems to have been loaded)
 - There could be problems loading the static resources (javascript and CSS) that are needed to dynamically generate the page contents after it has been loaded. Check the network log in your browser to see if some files return HTTP errors
-- One of the disc partitions on the server may be full (check with `du -sh`)
+- One of the disc partitions on the server may be full (check with `df -h`)
 
 **Problem: The Galaxy server returns a "504 Gateway time-out" error**
 - ... solution coming ...
