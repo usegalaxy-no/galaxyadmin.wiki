@@ -11,7 +11,7 @@ These files are:
 
 * [`client/src/components/login/Login.vue`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/Login.vue)
 
-  This [Vue](https://vuejs.org/) template defines the login page (although some of the functionality has since been moved to other files). We have modified this file in order to disable the login interface for "regular Galaxy users" (registered in the internal database) and to force everyone to log in with FEIDE or NeLS ID instead. Some informative welcome text and images have also been added to the page.
+  This [Vue](https://vuejs.org/) template defines the login page (although some of the functionality has since been moved to other files). We have modified this file in order to disable the login form for "regular Galaxy users" (registered in Galaxy's internal database) and to force everyone to log in with FEIDE or NeLS ID instead. Some informative welcome text and images have also been added to the page.
 
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
