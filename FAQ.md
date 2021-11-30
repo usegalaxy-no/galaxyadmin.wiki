@@ -25,7 +25,7 @@
 - [How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy](How-to-grant-galaxy-web-admin-access)
 - [How to edit the welcome page](How-to-edit-the-welcome-page) `[Kjetil, review: Erik]`
 - How to make changes to the NeLS style `[Kjetil]`
-- [Which core Galaxy files are replaced with customized substitutions in our playbooks](Which-core-Galaxy-files-are-replaced-with-customized-substitutions-in-our-playbooks)
+- [Which core Galaxy files are replaced with customized substitutions from our playbooks](Which-core-Galaxy-files-are-replaced-with-customized-substitutions-from -our-playbooks)
 
 ## Fixing problems
 - [Troubleshooting guide](Troubleshooting-guide) `[All]`
