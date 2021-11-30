@@ -7,10 +7,12 @@ These files are:
 
 * [`client/src/mvc/history/options-menu.js`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js)
 
+  The original purpose of this file was to 
+
 * [`client/src/components/login/Login.vue`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/Login.vue)
 
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
 * [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2)
 
-  This file is not part of Galaxy itself but is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) package which is installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend.
+  This file is not part of Galaxy itself but is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) required package which is installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend.
