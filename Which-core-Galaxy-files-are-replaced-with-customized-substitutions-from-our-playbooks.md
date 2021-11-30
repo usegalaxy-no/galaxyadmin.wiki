@@ -7,9 +7,11 @@ These files are:
 
 * [`client/src/mvc/history/options-menu.js`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js)
 
-  The original purpose of this file was to fix a faulty implementation of "history options menu" webooks, which originally did not work at all in Galaxy. We use these webhooks to add options for importing and exporting histories between Galaxy and NeLS Storage to the history options menu. The fix has since been [incorporated in the standard repository](https://github.com/galaxyproject/galaxy/pull/10949), so this file is not strictly needed anymore. However, we still keep it around just to be able to change the "Webhooks" section header on [line 196](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js#L196) to "NeLS Storage", which is a bit more informative for our usage.
+  The original purpose of this file was to fix a faulty implementation of "history options menu" webooks, which originally did not work at all in Galaxy. We use these webhooks to add options for importing and exporting histories between Galaxy and NeLS Storage to the history options menu. The fix has since been [incorporated in the standard repository](https://github.com/galaxyproject/galaxy/pull/10949), so this file is not strictly needed anymore. However, we still keep it around just to be able to change the "Webhooks" section header on [line 196](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js#L196) to "NeLS Storage", which is a bit more informative for our use.
 
 * [`client/src/components/login/Login.vue`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/Login.vue)
+  This page defines the login page (although some of the functionality has since been moved to other files). We have modified this file in order to disable the login interface for "regular Galaxy users" (registered in the internal database) and force everyone to log in with FEIDE or NeLS ID instead.
+Some informative welcome text and images have also been added to the page.
 
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
