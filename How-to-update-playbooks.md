@@ -83,7 +83,7 @@ Galaxy relies on several XML and YAML-formatted configuration files normally loc
 * tool_sheds_conf.xml
 * user_preferences_extra_conf.yml
 
-You can find these files in the playbook either in the directory [`env/common/files/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config) or in [`env/common/templates/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/config) (if they include Ansible variables that should be substituted). These files are copied over into the "/srv/galaxy/config/" directory on the Galaxy server by actions in the [`env/common/group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/group_vars/galaxy.yml) file.
+You can find these files in the playbook either in the directory [`env/common/files/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config) or in [`env/common/templates/galaxy/config`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/config) (if they include Ansible variables that should be substituted). These files are copied over into the "/srv/galaxy/config/" directory on the Galaxy server by actions in the [`env/common/group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml#L118) file.
 
 ## Adding new files and directories to the Galaxy server
 
