@@ -15,6 +15,8 @@ These files are:
 
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
+This file defines various OIDC authorization backends that are supported by Galaxy. We have modified this file with two additional lines to include support for our NeLS OIDC backend.
+
 * [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2)
 
   This file is not part of Galaxy itself but is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) Python package which is required by Galaxy and installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend. It is an Ansible template file where the OIDC backend URL is defined with a variable, which allows us to use different backends for test and production setups.
