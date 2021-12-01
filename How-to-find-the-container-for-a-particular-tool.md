@@ -21,7 +21,7 @@ cd /srv/galaxy/server/lib/galaxy/tool_util/deps/mulled
 python -c "from util import *; print(v2_image_name(XXXX))"
 ```
 
-The XXXX parameter on the second line should be replaced with a Python list of packages, where each package is specified with a call to "build_target()" by supplying the name and (optionally) version of the tool. E.g.:
+The XXXX parameter on the last line should be replaced with a Python list of packages, where each package is specified with a call to "build_target()" by supplying the name and (optionally) version of the tool. E.g.:
 
 `[ build_target('samtools', version='1.3.1'), build_target('bwa', version='0.7.15') ]`
 
