@@ -16,8 +16,9 @@ Note also that the name of the container in Galaxy's container directory will st
 An alternative way to find the container name is to [log into UseGalaxy.no with SSH](How-to-ssh) and manually run a function to generate the container name. This is the only available option if the dependencies cannot be found in the "best practice" Conda channels.
 
 ```bash
+source /srv/galaxy/venv/bin/activate
 cd /srv/galaxy/server/lib/galaxy/tool_util/deps/mulled
-python -c "from util import *; print v2_image_name(XXXX)"
+python -c "from util import *; print(v2_image_name(XXXX))"
 ```
 
 The XXXX parameter on the second line should be replaced with a Python list of packages, where each package is specified with a call to "build_target()" by supplying the name and (optionally) version of the tool. E.g.:
