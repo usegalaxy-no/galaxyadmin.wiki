@@ -1,4 +1,4 @@
-**Problem: Jobs are queued but not starting**
+### Problem: Jobs are queued but not starting
 - Go to the [Jobs](https://usegalaxy.no/admin/jobs) admin page in Galaxy and check that the job dispatching is not _locked_ under Job Control.
 - Check the status of the compute nodes with `sinfo`. If a node is in the _drained_ state, it will not start any new jobs. You can undrain a node with the command: `sudo` `scontrol update nodename=XXX state=resume`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 - Check that the directory "/srv/galaxy/server/dependencies" has file rights `drwxr-xr-x` (755). If this is not the case, you will have to change it with `chmod 755 /srv/galaxy/server/dependencies`
@@ -6,12 +6,12 @@
 - Sometimes a job needs to pre-process a dataset before running (for instance to uncompress the file or convert it to another format). This can potentially take a long time and the job will not be shown as "running" until this step is finished. If this is the reason the job is still "queued", you just have to wait until it is done. (You should be able to see the hidden pre-processing job in the "Jobs" list on the Admin page.)
 - If a tool has specified that it needs a lot of resources to run (e.g. [CPU cores or memory](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/tool_destinations.yaml)) the job will be stuck in the queue until those resources are available. If no compute node is able to meet the requirements, the job will never start. You can force Slurm to run a job anyway with the command: `scontrol update job=<JobID> numcpus=<CORES> minmemorynode=<MB>`. 
 
-**Problem: A tool that has worked previously suddenly does not work anymore**
+### Problem: A tool that has worked previously suddenly does not work anymore
 - If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the job was assigned to. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update nodename=XXX state=drain reason=issues`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 
-**Problem: The whole Galaxy page is blank** (but it seems to have been loaded)
+### Problem: The whole Galaxy page is blank (but it seems to have been loaded)
 - There could be problems loading the static resources (javascript and CSS) that are needed to dynamically generate the page contents after it has been loaded. Check the network log in your browser to see if some files return HTTP errors
 - One of the disc partitions on the server may be full (check with `df -h`)
 
-**Problem: The Galaxy server returns a "504 Gateway time-out" error**
+### Problem: The Galaxy server returns a "504 Gateway time-out" error
 - ... solution coming ...
