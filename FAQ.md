@@ -8,7 +8,7 @@
 ## Tools
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
 - [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil, review: XX]`
-- [How to debug a tool that has failed](https://docs.google.com/document/d/1MztcGyVTw8hD7Cn5jmXb8CN6tv1zX85CWhy-RwNUUTY) DRAFT DOCUMENT :link:
+- [How to debug a tool that has failed](https://docs.google.com/document/d/1MztcGyVTw8hD7Cn5jmXb8CN6tv1zX85CWhy-RwNUUTY) (DRAFT DOCUMENT) :link:
 - [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool)
 - [How to update the default container](How-to-edit-the-default-container)
