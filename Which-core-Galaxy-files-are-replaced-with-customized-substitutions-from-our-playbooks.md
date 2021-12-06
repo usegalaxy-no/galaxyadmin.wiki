@@ -20,3 +20,7 @@ These files are:
 * [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2)
 
   This file is not part of Galaxy itself but is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) Python package which is required by Galaxy and installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend. It is an Ansible template file where the OIDC endpoint URL is defined with a variable, which allows us to use different endpoints for test and production setups.
+
+* [`lib/galaxy/files/sources/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/dev/env/common/files/galaxy/nels_storage/nels.py)
+
+  This file does not replace an existing Galaxy file but is added as an extra _remote data source plugin_ to support connecting Galaxy to the NeLS Storage.
