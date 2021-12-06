@@ -17,7 +17,7 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
-  This file defines various OIDC authorization backends that are supported by Galaxy. We have added two extra lines to include support for our NeLS OIDC backend. The Python file implementing this class is added to the "social-auth-core" package in the virtual environment.
+  This file defines various OIDC authorization backends that are supported by Galaxy. We have added two extra lines to include support for our NeLS OIDC backend. The Python file implementing this class is added to the "social-auth-core" package in the virtual environment (see below).
 
 ### Extra files that don't replace existing files but are added alongside
 
