@@ -17,14 +17,14 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 
 * [`lib/galaxy/authnz/psa_authnz.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/psa_authnz.py)
 
-  This file defines various OIDC authorization backends that are supported by Galaxy. We have added two extra lines to include support for our NeLS OIDC backend.
+  This file defines various OIDC authorization backends that are supported by Galaxy. We have added two extra lines to include support for our NeLS OIDC backend. The NeLS OIDC class is added to the "social-auth-core" package in the virtual environment.
 
 ### Extra files that don't replace existing files but are added alongside
 
 * [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2)
 
-  This file is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) Python package which is required by Galaxy and installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend. It is an Ansible template file where the OIDC endpoint URL is defined with a variable, which allows us to use different endpoints for test and production setups.
+  This file is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) Python package which is required by Galaxy and installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend, which is referenced by the file "lib/galaxy/authnz/psa_authnz.py". It is an Ansible template file where the OIDC endpoint URL is defined with a variable, which allows us to use different endpoints for test and production setups.
 
 * [`lib/galaxy/files/sources/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/dev/env/common/files/galaxy/nels_storage/nels.py)
 
-  This file implements support for connecting Galaxy to NeLS Storage with a _remote data source plugin_.
+  This "plugin" file implements support for connecting NeLS Storage to Galaxy as _remote data source_.
