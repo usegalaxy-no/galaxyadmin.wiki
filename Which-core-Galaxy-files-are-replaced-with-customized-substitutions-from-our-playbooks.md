@@ -27,4 +27,4 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 
 * [`lib/galaxy/files/sources/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/dev/env/common/files/galaxy/nels_storage/nels.py)
 
-  This "plugin" file implements support for connecting NeLS Storage to Galaxy as _remote data source_.
+  This "plugin" file implements support for connecting NeLS Storage to Galaxy as a _remote data source_.
