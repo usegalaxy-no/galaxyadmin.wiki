@@ -3,7 +3,7 @@
 - [How to restart Galaxy](How-to-restart-Galaxy) 
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page)
-- [Job management]
+- [Job management with Slurm](Job-management-with-Slurm)
 
 ## Tools
 - [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
