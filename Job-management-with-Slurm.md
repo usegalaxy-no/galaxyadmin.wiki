@@ -19,6 +19,17 @@ usegalaxy_production*    up   infinite      1  down* ecc3.usegalaxy.no
 usegalaxy_production*    up   infinite      1    mix slurm.usegalaxy.no
 usegalaxy_production*    up   infinite      3   idle ecc1.usegalaxy.no,ecc2.usegalaxy.no,nrec2.usegalaxy.no
 ```
+```bash
+sysadmin@usegalaxy ~ $ sinfo --long --Node
+Fri Dec 10 15:02:10 2021
+NODELIST            NODES             PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
+ecc1.usegalaxy.no       1 usegalaxy_production*        idle 32     32:1:1 257785        0      1   (null) none
+ecc2.usegalaxy.no       1 usegalaxy_production*        idle 32     32:1:1 257785        0      1   (null) none
+ecc3.usegalaxy.no       1 usegalaxy_production*       down* 32     32:1:1 257785        0      1   (null) Not responding
+nrec2.usegalaxy.no      1 usegalaxy_production*        idle 32     32:1:1 128769        0      1   (null) none
+slurm.usegalaxy.no      1 usegalaxy_production*       mixed 20     20:1:1 201342        0      1   (null) none
+```
+
 **Some common node states** ([exhaustive list](https://slurm.schedmd.com/sinfo.html#SECTION_NODE-STATE-CODES))
 
   * **idle** : No jobs are currently running on the node
