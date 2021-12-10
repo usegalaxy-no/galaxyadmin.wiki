@@ -9,6 +9,7 @@ Most of the jobs on UseGalaxy.no will be
 
 ### sinfo
 View information about Slurm nodes and partitions
+
 `sysadmin@usegalaxy ~ $ sinfo`
 ```bash
 PARTITION             AVAIL  TIMELIMIT  NODES  STATE NODELIST
