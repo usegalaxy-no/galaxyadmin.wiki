@@ -40,4 +40,15 @@ slurm.usegalaxy.no      1 usegalaxy_production*       mixed 20     20:1:1 201342
 
 An asterisk `*` after the state means that the node is not responding.
 
+### squeue
+The `squeue` command shows information about jobs located in the Slurm scheduling queue, including both running jobs and jobs still waiting to be run.
+
+```bash
+sysadmin@usegalaxy ~ $ squeue
+
+  JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+ 130806 usegalaxy g139875_   galaxy  R       6:32      1 slurm.usegalaxy.no
+```
+([list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES))
+
 ## Slurm configuration
