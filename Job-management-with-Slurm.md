@@ -1,14 +1,17 @@
-Most of the jobs on UseGalaxy.no will be managed by Slurm and run inside a Singularity container containing the dependencies required by the tool.   
+Most of the jobs on UseGalaxy.no will be managed by Slurm and run inside a Singularity container with the dependencies required by the tool. Our compute backend consist of 2 permanent compute nodes and 
  
-  * slurm.usegalaxy.no ➤
-  * nrec2.usegalaxy.no ==>
-  * ecc_1_.usegalaxy.no ==> 
+  * slurm.usegalaxy.no ➤ Our main compute node running on a VM on our physical hardware (20 cores, 200GB memory)
+  * nrec2.usegalaxy.no ➤ A "static" compute node from NREC (32 cores, 128GB memory)
+  * ecc<i>N</i>.usegalaxy.no ➤ Extra compute nodes from NREC that are dynamically added and removed on demand (32 cores, 257GB memory)
 
+
+
+In addition, some special tools will run outside of Slurm on the _local_ node, which is the VM that also runs Galaxy itself (`usegalaxy.no`). The reason for this is that they depend on some unstated requirements which we have so far not been able to include in the default container. 
 
 ## Some useful Slurm commands
 
 ### sinfo
-The `sinfo` command will display information about Slurm nodes and partitions, including the _state of each node_
+The `sinfo` command will display information about nodes and partitions, including the _state_ of each node.
 
 ```bash
 sysadmin@usegalaxy ~ $ sinfo
@@ -22,9 +25,8 @@ usegalaxy_production*    up   infinite      3   idle ecc1.usegalaxy.no,ecc2.useg
 
   * idle : No jobs are currently running on the node
   * mix : The node is currently running jobs, but it has capacity to run more
-  * drain : The node will not accept new jobs but will complete the jobs currently running on the node
-  * down : The node is down and will not run any jobs
-
+  * drain : The node will not accept new jobs but will complete the jobs currently running
+  * down : The node is unavailable for use and no jobs can run on it
 
 
 
