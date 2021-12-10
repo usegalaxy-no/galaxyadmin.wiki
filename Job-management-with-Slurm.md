@@ -21,11 +21,11 @@ usegalaxy_production*    up   infinite      3   idle ecc1.usegalaxy.no,ecc2.useg
 ```
 **Some common node states** ([exhaustive list](https://slurm.schedmd.com/sinfo.html#SECTION_NODE-STATE-CODES))
 
-  * **idle **: No jobs are currently running on the node
-  * **mix **: The node is currently running jobs, but it has capacity to run more
-  * **drain **: The node will not accept new jobs but will complete the jobs currently running
-  * **down **: The node is unavailable for use and no jobs can run on it
+  * **idle** : No jobs are currently running on the node
+  * **mix** : The node is currently running jobs, but it has capacity to run more
+  * **drain** : The node will not accept new jobs but will complete the jobs currently running
+  * **down** : The node is unavailable for use and no jobs can run on it
 
-
+An asterisk `*` after the state means that the node is not responding.
 
 ## Slurm configuration
