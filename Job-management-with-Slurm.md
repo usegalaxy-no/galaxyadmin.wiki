@@ -57,7 +57,7 @@ The `scancel` command is can be used to cancel running jobs (or send other signa
 ```bash
 sysadmin@usegalaxy ~ $ squeue
    JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-  130807 usegalaxy g139876_   galaxy  R       0:01      1 slurm.usegalaxy.no
+  130807 usegalaxy g139876_   galaxy  R      49:11      1 slurm.usegalaxy.no
 
 sysadmin@usegalaxy ~ $ scancel 130807
 scancel: error: Kill job error on job id 130807: Access/permission denied
