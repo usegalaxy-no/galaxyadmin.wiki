@@ -1,6 +1,6 @@
 Most of the jobs on UseGalaxy.no will be 
  
-  * slurm.usegalaxy.no ==> 
+  * slurm.usegalaxy.no ➤
   * nrec2.usegalaxy.no ==>
   * ecc_1_.usegalaxy.no ==> 
 
