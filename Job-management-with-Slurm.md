@@ -9,9 +9,7 @@ Most of the jobs on UseGalaxy.no will be
 
 ### sinfo
 View information about Slurm nodes and partitions
-```bash
-sysadmin@usegalaxy ~ $ sinfo
-```
+`sysadmin@usegalaxy ~ $ sinfo`
 ```bash
 PARTITION             AVAIL  TIMELIMIT  NODES  STATE NODELIST
 usegalaxy_production*    up   infinite      1  down* ecc3.usegalaxy.no
