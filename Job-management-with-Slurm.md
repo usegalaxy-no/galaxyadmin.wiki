@@ -4,7 +4,7 @@ Most of the jobs on UseGalaxy.no will be managed by Slurm and run inside a Singu
   * nrec2.usegalaxy.no ➤ A permanent compute node from NREC (32 cores, 128GB memory)
   * ecc<i>N</i>.usegalaxy.no ➤ Extra dynamic nodes managed by ECC (32 cores, 257GB memory)
 
-In addition, some special tools will run outside of Slurm on the _local_ node, which is the VM that also runs Galaxy itself (`usegalaxy.no`). The reason for this is that they depend on some unstated requirements which we have so far not been able to include in the default container but are available in the virtual environment that Galaxy runs in.
+In addition, some special tools will run outside of Slurm on the _local_ node, which is the VM that also runs Galaxy itself (usegalaxy.no). The reason for this is that they depend on some unstated requirements which we have so far not been able to include in the default container but are available in the virtual environment that Galaxy runs in.
 
 ## Useful Slurm commands
 
