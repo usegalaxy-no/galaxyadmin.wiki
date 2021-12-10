@@ -33,7 +33,7 @@ slurm.usegalaxy.no      1 usegalaxy_production*       mixed 20     20:1:1 201342
 **Some common node states** ([exhaustive list](https://slurm.schedmd.com/sinfo.html#SECTION_NODE-STATE-CODES))
 
   * **idle** : No jobs are currently running on the node
-  * **alloc** : All the CPUs on the node are allocated and it cannot run more until some jobs have completed
+  * **alloc** : All the CPUs on the node are allocated to jobs and it cannot run more until some have completed
   * **mix** : The node is currently running jobs but it still has capacity to run more
   * **drain** : The node will not accept new jobs but will complete the jobs currently running
   * **down** : The node is unavailable for use and no jobs can run on it
