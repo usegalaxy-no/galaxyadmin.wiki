@@ -52,7 +52,7 @@ sysadmin@usegalaxy ~ $ squeue
 ([list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES))
 
 ### scancel
-The `scancel` command is can be used to cancel running jobs (or send other signals to them). The command must be run as `sudo`.
+The `scancel <jobID>` command is can be used to cancel running jobs (or send other signals to them). The command must be run as `sudo`.
 
 ```bash
 sysadmin@usegalaxy ~ $ squeue
