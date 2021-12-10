@@ -22,6 +22,7 @@ usegalaxy_production*    up   infinite      3   idle ecc1.usegalaxy.no,ecc2.useg
 **Some common node states** ([exhaustive list](https://slurm.schedmd.com/sinfo.html#SECTION_NODE-STATE-CODES))
 
   * **idle** : No jobs are currently running on the node
+  * **alloc** : All the CPUs on the node are currently allocated to running jobs and it cannot run more until some jobs have completed
   * **mix** : The node is currently running jobs, but it has capacity to run more
   * **drain** : The node will not accept new jobs but will complete the jobs currently running
   * **down** : The node is unavailable for use and no jobs can run on it
