@@ -51,4 +51,18 @@ sysadmin@usegalaxy ~ $ squeue
 ```
 ([list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES))
 
+### scancel
+The `scancel` command is can be used to cancel running jobs (or send other signals to them). The command must be run as `sudo`.
+
+```bash
+sysadmin@usegalaxy ~ $ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+            130807 usegalaxy g139876_   galaxy  R       0:01      1 slurm.usegalaxy.no
+sysadmin@usegalaxy ~ $ scancel 130807
+scancel: error: Kill job error on job id 130807: Access/permission denied
+sysadmin@usegalaxy ~ $ sudo scancel 130807
+```
+
 ## Slurm configuration
+
+
