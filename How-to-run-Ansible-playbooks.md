@@ -60,7 +60,7 @@ Some recognized tags are:
 
 ### Troubleshooting
 
-* All the _roles_ required by the playbooks should already be included in the repository, but if you get complaints about missing roles when running the playbook, you can try to reinstall them by running this command (assuming there is a file called `requirements.yml` in your current directory).
+* All the _roles_ required by the playbooks should already be included in the repository, but if you get complaints about missing roles or undefined variables when running the playbook, you can try to reinstall them by running this command (assuming there is a file called `requirements.yml` in your current directory).
 ```bash
 ansible-galaxy install -r requirements.yml
 ```
