@@ -31,7 +31,7 @@ There are several different playbooks, and which one to run will depend on which
 * cvmfs-server.yml = Sets up the /cvmfs/data.usegalaxy.no repository service.
 * cvmfsproxy.yml = Sets up a cvmfs proxy service, and configures compute nodes to use this service.
 * database.yml = Sets up services (postgresql, mysql, rabbitmq, apache and postfix) on the database server.
-* ecc.yml =
+* ecc.yml = Sets up the eccd service on the head node (Galaxy web server).
 * galaxy.yml = Sets up Galaxy, and related services, on the main node.
 * jenkins.yml = Sets up Jenkins (not in use).
 * nga.yml = Sets up the nels-galaxy-api service.
