@@ -28,20 +28,20 @@ ansible-playbook <playbook_file.yml>
 ```
 There are several different playbooks, and which one to run will depend on which task you try to accomplish. Most playbooks are the same for prod and test, and the files in `env/main` and `env/test` are just symlinks to common files in `env/common`.
 
-* cvmfs-server.yml = 
-* cvmfsproxy.yml =
-* database.yml =
+* cvmfs-server.yml = Sets up the /cvmfs/data.usegalaxy.no repository service.
+* cvmfsproxy.yml = Sets up a cvmfs proxy service, and configures compute nodes to use this service.
+* database.yml = Sets up services (postgresql, mysql, rabbitmq, apache and postfix) on the database server.
 * ecc.yml =
-* galaxy.yml =
-* jenkins.yml =
-* nga.yml =
-* pulsar.yml = 
-* system.yml =
-* workflows.yml =
+* galaxy.yml = Sets up Galaxy, and related services, on the main node.
+* jenkins.yml = Sets up Jenkins (not in use).
+* nga.yml = Sets up the nels-galaxy-api service.
+* pulsar.yml = Sets up Pulsar service (currently for testing, NVI).
+* system.yml = Configure linux system settings (i.e. time zone, fail2ban, disable ipv6) on all hosts.
+* workflows.yml = Install workflows from files/galaxy/workflows/ to Galaxy server.
 
 However, some playbooks have separate copies for prod and test, or they are only available for one of the two:
-* slurm.yml = 
-* dns.yml = 
+* slurm.yml = Sets up the Slurm queue system (differences between test and main should be merged, probably).
+* dns.yml = (This might not be needed anymore?)
 
 If you run the `galaxy.yml` playbook (not to be confused with the `group_vars/galaxy.yml` configuration file), Ansible will restart the Galaxy server afterwards. This should not affect running jobs, but the Galaxy front-end will be unaccessible for a short time. Therefore you should only execute these playbooks at times when few or no users are using the service (at least if you target the production servers).
 
@@ -50,12 +50,9 @@ It is possible to run only specific parts of the playbook by adding _tags_ to th
 ansible-playbook system.yml --tags "users"
 ``` 
 Some recognized tags are:
-* apache = 
-* auth = 
-* branding =
-* create_users = 
-* firewall-setup =
-* users = 
+* firewall-setup = Only open firewall ports.
+* users = Only add users and groups.
+* telegraf = Only configure telegraf.
 
 
 ### Troubleshooting
