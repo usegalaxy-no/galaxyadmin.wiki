@@ -41,10 +41,17 @@ slurm.usegalaxy.no      1 usegalaxy_production*       mixed 20     20:1:1 201342
 An asterisk `*` after the state means that the node is not responding.
 
 ### scontrol
-The `scontrol [command]` command ...
+The `scontrol [command]` command is used to view or modify Slurm configuration, including job, job step, node, partition, reservation, and overall system configuration. This must be run as `sudo`.
+
+If you need to take down a node, you can use the `scontrol update` command to set the _state_ of the node to _down_ or _drain_. The former will immediately take down the node and kill all currently running jobs, while the latter will allow running jobs to finnish but new jobs will not be assigned to this node.
 
 ```bash
-sysadmin@usegalaxy ~ $ scontrol [command]
+sysadmin@usegalaxy ~ $ sudo scontrol update nodename=<node> state=drain reason='problems with this node'
+```
+If a node is currently in a _drain_ or _down_ state, you can bring it up again by setting the state to _resume_.
+
+```bash
+sysadmin@usegalaxy ~ $ sudo scontrol update nodename=<node> state=resume
 ```
 
 ### squeue
@@ -56,7 +63,7 @@ sysadmin@usegalaxy ~ $ squeue
   JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
  130806 usegalaxy g139875_   galaxy  R       6:32      1 slurm.usegalaxy.no
 ```
-([list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES))
+The "R" in the fifth column (STATE) means the job is currently running. If the job is still waiting for resources to become available, the state will be "PD" (pending). For the meaning of other states, see to this [list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES).
 
 ### scancel
 Running jobs can be cancelled with the `scancel <jobID>` command. This must be run as `sudo`.
