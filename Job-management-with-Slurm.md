@@ -54,6 +54,13 @@ If a node is currently in a _drain_ or _down_ state, you can bring it up again b
 sysadmin@usegalaxy ~ $ sudo scontrol update nodename=<node> state=resume
 ```
 
+If a job has been queued but is not starting because the required resources are not available (it is in _pending_ state), you can force the job to start with a new set of requirements with the following command:
+
+```bash
+sysadmin@usegalaxy ~ $ sudo scontrol update job=<jobID> numcpus=<cores> minmemorynode=<MB>
+```
+This can be especially useful on the test server, where each compute node only has 4 cores and 15 GB memory. The same "tool_destinations.yaml" configuration file is used on both test and production, and many of the tools are configured to require more resources than this and will thus fail to run on the test server. Specifying a lower number of CPUs and less memory will allow the job to be run on the test server anyway. 
+
 ### squeue
 The `squeue` command shows information about jobs located in the Slurm scheduling queue, including currently running jobs and jobs still waiting to be run.
 
