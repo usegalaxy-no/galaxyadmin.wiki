@@ -29,5 +29,5 @@
 - [Which core Galaxy files are replaced with customized substitutions from our playbooks](Which-core-Galaxy-files-are-replaced-with-customized-substitutions-from-our-playbooks)
 
 ## Fixing problems
-- [Troubleshooting guide](Troubleshooting-guide) `[All]`
+- [Troubleshooting guide](Troubleshooting-guide) 
 - How to restore the UseGalaxy.no server from backup
