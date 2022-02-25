@@ -6,10 +6,10 @@
 - [Job management with Slurm](Job-management-with-Slurm)
 
 ## Tools
-- [How to add a new tool](How-to-add-a-new-tool) `[Torfinn, review: Kjetil + Erik]`
-- [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed) `[Kjetil, review: XX]`
+- [How to add a new tool](How-to-add-a-new-tool)
+- [How to add a new tool to NeLS Tool Shed](How-to-add-a-new-tool-to-NeLS-Tool-Shed)
 - [How to debug a tool that has failed](https://docs.google.com/document/d/1MztcGyVTw8hD7Cn5jmXb8CN6tv1zX85CWhy-RwNUUTY) (DRAFT DOCUMENT) :link:
-- [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) `[Kjetil, review: Torfinn++]`
+- [How to find the container for a particular tool](How-to-find-the-container-for-a-particular-tool) 
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool)
 - [How to update the default container](How-to-edit-the-default-container)
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
@@ -24,7 +24,7 @@
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release)
 - [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) 
 - [How to update the playbooks to grant a Galaxy user access to the Admin page in Galaxy](How-to-grant-galaxy-web-admin-access)
-- [How to edit the welcome page](How-to-edit-the-welcome-page) `[Kjetil, review: Erik]`
+- [How to edit the welcome page](How-to-edit-the-welcome-page) 
 - How to make changes to the NeLS style `[Kjetil]`
 - [Which core Galaxy files are replaced with customized substitutions from our playbooks](Which-core-Galaxy-files-are-replaced-with-customized-substitutions-from-our-playbooks)
 
