@@ -19,7 +19,7 @@
 - [How to add local reference data](Local-reference-datasets)
 
 ## Infrastructure playbooks
-- [How to run Ansible playbooks](How-to-run-Ansible-playbooks) `ToDo: add short description of each playbook and tag`
+- [How to run Ansible playbooks](How-to-run-Ansible-playbooks)
 - [How to update playbooks](How-to-update-playbooks)
 - [How to upgrade Galaxy to a new release](How-to-upgrade-Galaxy-to-a-new-release)
 - [How to grant a new Galaxy Admin SSH access to the servers](How-to-grant-SSH-access-to-the-servers) 
