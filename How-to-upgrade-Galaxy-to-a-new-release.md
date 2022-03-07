@@ -79,3 +79,21 @@ Run the playbook inside the "`env/main`" directory. This will run it against the
 # Testing
 For upgrade testing, a new issue with a testing checklist should be created in our issue tracker. The following list can serve as a template:
 [https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md)
+
+# Troubleshooting
+- If Ansible complains about undefined variables when executing a playbook (for instance the variable `galaxy_mutable_data_dir`), the reason is probably that you are missing the required _roles_. If it complains about missing modules, you are missing some required Python packages. If you have already installed the required dependencies in a virtual environment, remember to activate this before you run the playbook!
+
+To install Python requirements: (You should probably create a virtual environment for this)
+```bash
+cd <playbook_dir>
+pip install -r requirements.txt
+```
+
+To install Ansible roles required by the playbook:
+```bash
+cd <playbook_dir>/env/common/
+ansible-galaxy install -r requirements.yml -p roles
+```
+
+- If Ansible complains about incompatible package versions during execution of the playbook, especially related to _node_ and _yarn_ packages during the "client build" step, you can try to delete (or rename) the `/srv/galaxy/venv` directory on the Galaxy node (`usegalaxy.no` or `test.usegalaxy.no`) and run the playbook again. This will force the playbook to create the virtual environment used by Galaxy from scratch, hopefully with correct package versions. 
+  
