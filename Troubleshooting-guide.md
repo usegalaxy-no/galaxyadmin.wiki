@@ -15,3 +15,6 @@
 
 ### Problem: The Galaxy server returns a "504 Gateway time-out" error
 - ... solution coming ...
+
+### Problem: The Galaxy Reports server just shows a blank page when you click on a Job ID number to show more information about a job
+- This will typically happen after upgrading Galaxy. A simple restart of the Reports server with `sudo systemctl restart galaxy-reports` should fix it.
