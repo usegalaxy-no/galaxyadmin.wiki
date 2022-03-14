@@ -61,13 +61,13 @@ sysadmin@usegalaxy ~ $ sudo scontrol update job=<jobID> numcpus=<cores> minmemor
 ```
 This can be especially useful on the test server, where each compute node only has 4 cores and 15 GB memory. The same "tool_destinations.yaml" configuration file is used on both test and production, and many of the tools are configured to require more resources than this and will thus fail to run on the test server. Specifying a lower number of CPUs and less memory will allow the job to be run on the test server anyway. 
 
-If a job fails on a node, it can be "held" by Slurm rather than being queued on a different node ("launch failed requeued held"). In this case, you can use the _release_ command to start the job again. (Likewise, you can intentially _hold_ a pending job to prevent it from running with the `hold` command)
+If a job fails on a node, it can be "held" by Slurm rather than being queued on a different node ("launch failed requeued held"). In this case, you can use the `release` command to start the job again. (Likewise, you can intentially _hold_ a pending job to prevent it from running with the `hold` command)
 
 ```bash
 sysadmin@usegalaxy ~ $ sudo scontrol release <jobID>
 ```
 
-The _requeue_ command will put a running, suspended or finished job back into _pending_ state, so it will execute again when resources become available.
+The `requeue` command will put a running, suspended or finished job back into _pending_ state, so it will execute again when resources become available.
 
 ```bash
 sysadmin@usegalaxy ~ $ sudo scontrol requeue <jobID>
