@@ -90,7 +90,7 @@ sysadmin@usegalaxy ~ $ squeue
    143801 usegalaxy g155154_   galaxy  R       1:43      1 slurm.usegalaxy.no
    143906 usegalaxy g155476_   galaxy  R       2:24      1 slurm.usegalaxy.no
 ```
-An "R" in the fifth column (STATE) means the job is currently _running_. If the job is still waiting for resources to become available, the state will be _pending_ (PD). For the meaning of other states, see this [list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES).
+An "R" in the fifth column (STATE) means the job is currently _running_. If a job is still waiting for resources to become available, the state will be _pending_ (PD). For the meaning of other states, see this [list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES).
 
 ### scancel
 Running jobs can be cancelled with the `scancel <jobID>` command. This must be run as `sudo`.
