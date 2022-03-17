@@ -78,11 +78,19 @@ The `squeue` command shows information about jobs located in the Slurm schedulin
 
 ```bash
 sysadmin@usegalaxy ~ $ squeue
-
-  JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
- 130806 usegalaxy g139875_   galaxy  R       6:32      1 slurm.usegalaxy.no
+   JOBID  PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+   143925 usegalaxy g155494_   galaxy PD       0:00      1 (Priority)
+   143926 usegalaxy g155495_   galaxy PD       0:00      1 (Priority)
+   143927 usegalaxy g155496_   galaxy PD       0:00      1 (Priority)
+   143928 usegalaxy g155277_   galaxy PD       0:00      1 (Priority)
+   143233 usegalaxy g154704_   galaxy  R    4:54:37      1 slurm.usegalaxy.no
+   143268 usegalaxy g154737_   galaxy  R    4:39:10      1 ecc1.usegalaxy.no
+   143561 usegalaxy g155184_   galaxy  R    3:16:55      1 ecc1.usegalaxy.no
+   143759 usegalaxy g155376_   galaxy  R      33:54      1 slurm.usegalaxy.no
+   143801 usegalaxy g155154_   galaxy  R       1:43      1 slurm.usegalaxy.no
+   143906 usegalaxy g155476_   galaxy  R       2:24      1 slurm.usegalaxy.no
 ```
-The "R" in the fifth column (STATE) means the job is currently running. If the job is still waiting for resources to become available, the state will be "PD" (pending). For the meaning of other states, see this [list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES).
+The "R" in the fifth column (STATE) means the job is currently _running_. If the job is still waiting for resources to become available, the state will be _pending_ (PD). For the meaning of other states, see this [list of job state codes](https://slurm.schedmd.com/squeue.html#SECTION_JOB-STATE-CODES).
 
 ### scancel
 Running jobs can be cancelled with the `scancel <jobID>` command. This must be run as `sudo`.
@@ -102,12 +110,35 @@ sysadmin@usegalaxy ~ $ squeue
 ```
 
 ### sacct
-The `sacct` command ...
+The `sacct` command can be used to display information (accounting data) about completed or running Slurm jobs.
+
+The following command will list all Slurm jobs executed by Galaxy on the current day:
+```bash
+sysadmin@usegalaxy ~ $ sacct -u galaxy
+```
+To display jobs from other days, use the `--starttime <time>` (`-S time`) option to show jobs in any state after this time and/or `--endtime <time>` (`-E time`) to show jobs before this time. Note that the results may include jobs that were started before the specified start time if they ended before the specified end time, and also jobs ending after the specified end time if they were started before this time. If unspecified, the default start time will be at midnight (today) and the default end time will be "now".
 
 ```bash
-sysadmin@usegalaxy ~ $ sacct
+sysadmin@usegalaxy ~ $ sacct -u galaxy -S 2022-03-10T00:00:00 -E 2022-03-10T23:59:59
+```
+
+You can use the `--format` option to specify what information to display. Run `sacct --helpformat` to see the names of all the fields you can add to the _format_ list.
+```bash
+sysadmin@usegalaxy ~ $ sacct -u galaxy -X --format=JobID,JobName%30,Start,End,Elapsed,AllocCPUS,State,NodeList%20
+```
+
+Use the `-j <jobID>` option to see information about a specific job
+```bash
+sysadmin@usegalaxy ~ $ sacct -j <jobID>
 ```
 
 ## Slurm configuration
 
+The Slurm configuration files can be found in the directory `/etc/slurm/`:
+* /etc/slurm/slurm.conf
+* /etc/slurm/slurmdb.conf
+* /etc/slurm/cgroup.conf
 
+Do not modify these files directly! They are created by our Ansible [infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/slurm.yml).
+
+Logs can be found in `/var/log/slurm/`.
