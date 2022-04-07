@@ -9,6 +9,7 @@ The [default configuration](https://github.com/galaxyproject/galaxy/blob/master/
 
 On UseGalaxy.no, the `job_conf.xml` file is created by our Ansible playbook according to the [`job_conf.xml.j2`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/config/job_conf.xml.j2) template, which is filled in with settings defined in [`group_vars/env.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/37cebb0a2283b67a1d944b25cae2b2aa94575988/env/main/group_vars/env.yml#L31-L108).
 
+**/srv/galaxy/config/job_conf.xml**
 ```xml
 <?xml version="1.0"?>
 <!--
@@ -95,3 +96,22 @@ On UseGalaxy.no, the `job_conf.xml` file is created by our Ansible playbook acco
         </limits>
 </job_conf>
 ```
+Note that only the "local" and "slurm" runners are actually used on the production server. The pulsar runners have previously been used for testing.
+
+## Mapping jobs to destinations
+
+Sometimes it will be necessary to send different jobs to different destinations to make adjustments to the run-time environment. For instance, if you know that a tool requires a lot of memory, you can send it to a destination that asks for more memory from the cluster scheduler, or if the tool is written in JAVA, you can send it to a destinations that sets up the necessary JAVA environment variables before running the job.
+
+### Static destinations
+The easiest way to send jobs to different destinations is to _statically_ map tools to specific destinations with `<tool>` elements in the `job_conf.xml` file
+
+```xml
+<tools>
+    <tool id="xxx" destination="yyy" handler="zzz"/>
+</tools>
+```
+
+The tool ID can either be the internal ID of the tool (as found in its XML-wrapper) or a full Tool Shed GUID (with or without version number). Every execution of this tool will then be sent to the configured destination. The mapping can optionally also assign the job to a specific _handler_. A job handler is the process that manages the life cycle of the job, including setting up the job, running the job locally or submitting it to a cluster, monitoring the job, setting metadata (if necessary) and also cleaning up after the job.
+
+### Dynamic destinations
+Coming...
