@@ -100,7 +100,7 @@ Note that only the "local" and "slurm" runners are actually used on the producti
 
 ## Mapping jobs to destinations
 
-Sometimes it will be necessary to send different jobs to different destinations to make adjustments to the run-time environment. For instance, if you know that a tool requires a lot of memory, you can send it to a destination that asks for more memory from the cluster scheduler, or if the tool is written in JAVA, you can send it to a destination that sets up the necessary JAVA environment variables before running the job.
+Sometimes it is necessary to send different jobs to different destinations to make adjustments to the run-time environment. For instance, if you know that a tool requires a lot of memory, you can send it to a destination that asks for more memory from the cluster scheduler. Or, if the tool is written in JAVA, you can send it to a destination that sets up the necessary JAVA environment variables before running the job.
 
 ### Static destinations
 The easiest way to send jobs to different destinations is to _statically_ map tools to specific destinations with `<tool>` elements in the `job_conf.xml` file
@@ -114,4 +114,23 @@ The easiest way to send jobs to different destinations is to _statically_ map to
 The tool ID can either be the internal ID of the tool (as found in its XML-wrapper) or a full Tool Shed GUID (with or without version number). Every execution of this tool will then be sent to the configured destination. The mapping can optionally also assign the job to a specific _handler_. A job handler is the process that manages the life cycle of the job, including setting up the job, running the job locally or submitting it to a cluster, monitoring the job, setting metadata (if necessary) and also cleaning up after the job.
 
 ### Dynamic destinations
-Coming...
+If you want to map jobs to destinations based on other information than the tool name, for instance the size of the input dataset or the name of the user running the tool, you have to use _dynamic destinations_. A dynamic destination sends jobs to the `dynamic` job runner (note that the name of this runner is hardcoded in Galaxy). The dynamic runner is not a separate class that has to be loaded explicitly, but you still have to include the plugin in the configuration.  
+ 
+```xml
+    <plugins>
+        <plugin id="dynamic" type="runner" />
+    </plugins>
+    <destinations default="xxx">
+        <destination id="xxx" runner="dynamic">
+            <param id="type">*</param>
+        </destination>
+    </destinations>
+```
+
+There are two types of dynamic destinations. The first one is called _dynamic tool destinations_ or **DTD**. This can be configured by setting the value of the _type_ parameter of the dynamic destination to "DTD".
+
+```xml
+        <destination id="dtd_destination" runner="dynamic">
+            <param id="type">DTD</param>
+        </destination>
+```
