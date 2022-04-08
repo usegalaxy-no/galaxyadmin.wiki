@@ -156,3 +156,46 @@ Since Python must be able to find the function in order to call it, it is custom
             <param id="rules_module">xxxxxx</param>
         </plugin>
 ```
+
+## Sorting Hat
+
+The [sorting hat](https://github.com/usegalaxy-eu/sorting-hat) is a dynamic job destination mapping utility written by Helena Rasche for UseGalaxy.eu. We have included an older version of the sorting hat in our own infrastructure playbook for UseGalaxy.no. The code is located in a package called "[usegalaxy](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/dynamic_rules/usegalaxy)".
+
+The [following configuration](https://github.com/usegalaxy-no/infrastructure-playbook/blob/cea24447bce6a3f70620419d035e3b3593a5d262/env/common/group_vars/galaxy.yml#L157-L164) in our playbook will instruct the [Ansible Galaxy role](https://github.com/galaxyproject/ansible-galaxy) to [copy the sorting hat files](https://github.com/galaxyproject/ansible-galaxy/blob/2b89a7c8759d417198d65d74ab6aaeade08b744f/tasks/static_setup.yml#L56-L91) into the directory specified with the `galaxy_dynamic_job_rules_dir` variable and then [add this directory to the `PYTHONPATH` environment variable](https://github.com/galaxyproject/ansible-galaxy/blob/615946b0a5da2247df88f55981851c75982ac0cf/templates/systemd/galaxy.service.j2#L19) for the Galaxy service. The value of this directory variable [defaults](https://github.com/galaxyproject/ansible-galaxy/blob/746f80417a20f4a71525ee758a9068167ade7366/defaults/main.yml#L118) to `/srv/galaxy/server/lib/galaxy/jobs/rules`, but we have [set it](https://github.com/usegalaxy-no/infrastructure-playbook/blob/cea24447bce6a3f70620419d035e3b3593a5d262/env/common/group_vars/galaxy.yml#L158) to `/srv/galaxy/dynamic_rules`.
+
+The sorting hat’s "usegalaxy" package is then loaded into the dynamic job runner plugin with its "rules_module" parameter in `job_conf.xml`.
+
+```xml
+        <plugins workers="8">
+                <plugin id="dynamic" type="runner" >
+                        <param id="rules_module">usegalaxy</param>
+                </plugin>
+        </plugins>
+```
+
+The sorting hat configuration in `job_conf.xml` defines a default destination named "gateway_1x" which calls a python function in "[sorting_hat.py](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py") that also happens to be named "[gateway_1x](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L410-L411)". This function takes the tool ID and the name of the user as arguments and returns a [JobDestination](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/jobs/__init__.py#L99-L122) object. 
+
+```xml
+        <destinations default="gateway_1x">
+                <destination id="gateway_1x" runner="dynamic">
+                        <param id="function">gateway_1x</param>
+                        <param id="type">python</param>
+                </destination>
+        </destinations>
+```
+
+The `job_conf.xml` configuration has two additional destinations called "gateway_1_5x" and "gateway_2x" that also call similarly named functions. These three functions are really just wrappers around the basic "[gateway](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L369)" function and sets different values for that function’s two addition arguments: _memory_scale_ and _next_dest_. On UseGalaxy.eu, these destinations are linked, so that if a job fails on the default destination (gateway_1x), it will be automatically resubmitted to the next destination, "gateway_1_5x", which is a similar destination that just asks for 50% more memory from the runner. And, if the job fails with 50% more memory, it is resubmitted to "gateway_2x" which asks for twice as much memory. This automatic job resubmission has been disabled (commented out) in our sorting hat (compare [UseGalaxy.eu’s version](https://github.com/usegalaxy-eu/infrastructure-playbook/blob/master/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L475-L476) with [our version](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L410-L411)).
+
+The sorting hat bases its dynamic destinations on a few template-destinations defined in the configuration file [`destination_specifications.yaml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml). It will then modify these destinations with extra settings on a per-tool basis to create the final JobDestination object.   
+
+The most import destinations for the sorting hat on Usegalaxy.no are "[slurm_singularity](https://github.com/usegalaxy-no/infrastructure-playbook/blob/6a008fe95ff392b73f0bf8f2e993be2490333280/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml#L28-L51)" (the default), which runs tools inside Singularity containers via the Slurm runner, and the "[local](https://github.com/usegalaxy-no/infrastructure-playbook/blob/6a008fe95ff392b73f0bf8f2e993be2490333280/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml#L2-L8)" destination, which runs a few select tools directly on the "usegalaxy.no" node outside of Slurm. The "[slurm](https://github.com/usegalaxy-no/infrastructure-playbook/blob/6a008fe95ff392b73f0bf8f2e993be2490333280/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml#L10-L26)" destination is similar to "slurm_singularity" except that it will _not_ run the tools in containers. (This destination should probably not be used!). The "[slurm_node](https://github.com/usegalaxy-no/infrastructure-playbook/blob/6a008fe95ff392b73f0bf8f2e993be2490333280/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml#L53-L77)" destination is a specialized version of "slurm_singularity" which specifically forces Slurm to run tools on the "slurm.usegalaxy.no" compute node.
+
+The per-tool modifications to the dynamic destination are configured in the file [`tool_destinations.yaml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/tool_destinations.yaml), which is located in the same directory as the sorting hat. (Note that the syntax of this file is different from the similarly named "[tool_destinations.yaml](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/config/sample/tool_destinations.yml.sample)" file used by DTD!) In this configuration file you can specify the number of cores and amount of memory (in GB) that each tool should request from the Slurm scheduler, and also set various environment variables and other parameters that should be submitted to the compute resource. You can also select a different "runner" for the tool if you don’t want to use the default "slurm_singularity" destination (the "runner" must be one of the destinations from the [`destination_specifications.yaml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml) file).
+
+
+**Note**: Compared to the original sorting hat code, we have made a [small addition](https://github.com/usegalaxy-no/infrastructure-playbook/blob/f8fd32860b75113dc606a3d00b497f104e53a26a/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L118-L123) to the "get_tool_id" function in order to support tools that have been installed from Tool Sheds that are served from a subdirectory (such as the NeLS Tool Shed). This addition was necessary to get the proper ID for the tool.
+
+## Read more
+* [Galaxy job configuration](https://docs.galaxyproject.org/en/latest/admin/jobs.html)  (documentation)
+* [Galaxy job configuration](https://galaxyproject.github.io/admin-training/2018-gccbosc/15-job-conf/job_conf.html#1)   (slides) 
+* [Mapping jobs to destinations](https://training.galaxyproject.org/training-material/topics/admin/tutorials/job-destinations/tutorial.html)   (tutorial)
