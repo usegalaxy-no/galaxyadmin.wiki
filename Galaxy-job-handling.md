@@ -134,3 +134,25 @@ There are two types of dynamic destinations. The first one is called _dynamic to
             <param id="type">DTD</param>
         </destination>
 ```
+
+DTD selects which destinations to send jobs to based on rules configured in the file
+[`config/tool_destinations.yml`](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/config/sample/tool_destinations.yml.sample) (or another file specified by the [`tool_destinations_config_file`](https://github.com/galaxyproject/galaxy/blob/release_22.01/lib/galaxy/config/sample/galaxy.yml.sample#L2469) setting in "config/galaxy.yml`).
+
+The other alternative is to call an arbitrary Python function that returns a [JobDestination](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/jobs/__init__.py#L99-L122) object. To configure such a dynamic destination, you must set the "type" parameter of the destination to "python" and specify the name of the function to call with the "function" parameter.
+
+```xml
+        <destination id="dynamic_destination" runner="dynamic">
+            <param id="type">python</param>
+            <param id="function">xxxxxx</param>
+        </destination>
+```
+
+The function can ask for any or all of the following arguments (by name), and Galaxy will pass these resources to the function when called so that it can make an informed decision about where to send the job:  _app, user_email, user, job, job_wrapper, job_id, tool, tool_id, rule_helper, resource_params_ and _workflow_invocation_uuid_.
+
+Since Python must be able to find the function in order to call it, it is customary to place it in a python source file located under `lib/galaxy/jobs/rules/`. The name of the file is not important. Alternatively, you can use the "rules_module" parameter of the dynamic runner to name a different package containing the necessary code.
+
+```xml
+        <plugin id="dynamic" type="runner">
+            <param id="rules_module">xxxxxx</param>
+        </plugin>
+```
