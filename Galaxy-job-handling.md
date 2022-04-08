@@ -9,7 +9,7 @@ The [default configuration](https://github.com/galaxyproject/galaxy/blob/master/
 
 On UseGalaxy.no, the `job_conf.xml` file is created by our Ansible playbook according to the [`job_conf.xml.j2`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/config/job_conf.xml.j2) template, which is filled in with settings defined in [`group_vars/env.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/37cebb0a2283b67a1d944b25cae2b2aa94575988/env/main/group_vars/env.yml#L31-L108). The result is shown below.
 
-**/srv/galaxy/config/job_conf.xml**
+### /srv/galaxy/config/job_conf.xml
 ```xml
 <?xml version="1.0"?>
 <!--
