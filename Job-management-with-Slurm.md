@@ -8,6 +8,8 @@ In addition, some special tools will run outside of Slurm on the _local_ node, w
 
 ## Useful Slurm commands
 
+Here is a [cheat sheet](https://slurm.schedmd.com/pdfs/summary.pdf) of the most commonly used Slurm commands.
+
 ### sinfo
 The `sinfo` command will display information about nodes and partitions, including the _state_ of each node.
 
