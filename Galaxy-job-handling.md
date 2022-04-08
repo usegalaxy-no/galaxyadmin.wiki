@@ -127,7 +127,7 @@ If you want to map jobs to destinations based on other information than the tool
     </destinations>
 ```
 
-There are two types of dynamic destinations. The first one is called _dynamic tool destinations_ or **DTD**. This can be configured by setting the value of the _type_ parameter of the dynamic destination to "DTD".
+There are two ways to define dynamic destinations. The first one is called _dynamic tool destinations_ or **DTD**. This can be configured by setting the value of the _type_ parameter of the dynamic destination to "DTD".
 
 ```xml
         <destination id="dtd_destination" runner="dynamic">
