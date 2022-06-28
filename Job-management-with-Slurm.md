@@ -111,6 +111,21 @@ sysadmin@usegalaxy ~ $ squeue
    JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
 ```
 
+### sstat
+The `sstat` command can be used to display information about currently running Slurm jobs. The jobID below can be a single slurm job ID or a comma-separated list of numbers.
+
+```bash
+sysadmin@usegalaxy ~ $  sudo sstat --allsteps -j <jobID>  | less -S
+```
+You can also get information about the processes (PID numbers) associated with each job step using the `--pidformat` option (or `-i` for short).
+```bash
+sysadmin@usegalaxy ~ $  sudo sstat -i --allsteps -j <jobID>
+```
+Use the `--format option` to just include a few selected fields in the output. Run `sstat --helpformat` to see which fields are available.
+```bash
+sysadmin@usegalaxy ~ $ sudo sstat --format=JobID,NTasks,AveCPU,AvePages,AveRSS,AveVMSize,MinCPUNode,MaxDiskRead,MaxDiskWrite,MinCPU --allstep -j <jobID> 
+```
+
 ### sacct
 The `sacct` command can be used to display information (accounting data) about completed or running Slurm jobs.
 
