@@ -171,11 +171,21 @@ Use the `-j <jobID>` option to see information about a specific job
 sysadmin@usegalaxy ~ $ sacct -j <jobID>
 ```
 
+## Slurm services
+The main node "usegalaxy.no" runs the Slurm controller daemon (_slurmctld_) and the Slurm database (_slurmdbd_). Each compute node runs a Slurm daemon (_slurmd_). You can check the status of these services and start/restart/stop them, if necessary, with the following commands:
+
+```bash
+sudo systemctl status <service>
+sudo systemctl start <service>
+sudo systemctl restart <service>
+sudo systemctl stop <service>
+```
+
 ## Slurm configuration
 
 The Slurm configuration files can be found in the directory `/etc/slurm/`:
 * /etc/slurm/slurm.conf
-* /etc/slurm/slurmdb.conf
+* /etc/slurm/slurmdb.conf    (only on the main node)
 * /etc/slurm/cgroup.conf
 
 Do not modify these files directly! They are created by our Ansible [infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/slurm.yml).
