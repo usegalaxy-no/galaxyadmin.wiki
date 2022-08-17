@@ -59,9 +59,14 @@ sysadmin@usegalaxy ~ $ sudo scontrol update nodename=<node> state=resume
 If a job has been queued but is not starting because the required resources are not available (it is in _pending_ state), you can force the job to start with a new set of requirements with the following command:
 
 ```bash
+sysadmin@usegalaxy ~ $ sudo scontrol update job=<jobID> <LIST OF NEW SPECIFICATIONS>
+```
+For instance, to change the number of CPUs and memory requested by the job, run:
+
+```bash
 sysadmin@usegalaxy ~ $ sudo scontrol update job=<jobID> numcpus=<cores> minmemorynode=<MB>
 ```
-This can be especially useful on the test server, where each compute node only has 4 cores and 15 GB memory. The same "tool_destinations.yaml" configuration file is used on both test and production, and many of the tools are configured to require more resources than this and will thus fail to run on the test server. Specifying a lower number of CPUs and less memory will allow the job to be run on the test server anyway. 
+This command can be especially useful on the test server, where each compute node only has 4 cores and 15 GB memory. The same "tool_destinations.yaml" configuration file is used on both test and production, and many of the tools are configured to require more resources than this and will thus fail to run on the test server. Specifying a lower number of CPUs and less memory will allow the job to be run on the test server anyway. You can see a full list of specifications that you can change [here](https://slurm.schedmd.com/scontrol.html#SECTION_JOBS---SPECIFICATIONS-FOR-UPDATE-COMMAND). To see a jobs current specifications, run `scontrol show jobid <jobID>`.
 
 If a job fails on a node, it can be "held" by Slurm rather than being queued on a different node ("launch failed requeued held"). In this case, you can use the `release` command to start the job again. (Likewise, you can intentially _hold_ a pending job to prevent it from running with the `hold` command)
 
