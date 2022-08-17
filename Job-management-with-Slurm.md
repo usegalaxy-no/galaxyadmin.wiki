@@ -185,9 +185,9 @@ sudo systemctl stop <service>
 
 The Slurm configuration files can be found in the directory `/etc/slurm/`:
 * /etc/slurm/slurm.conf
-* /etc/slurm/slurmdb.conf    (only on the main node)
+* /etc/slurm/slurmdb.conf
 * /etc/slurm/cgroup.conf
 
-Do not modify these files directly! They are created by our Ansible [infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/slurm.yml).
+Do not modify these files directly! They are created by our Ansible [infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/slurm.yml). (Note that the "slurmdb.conf" file is only on the main node)
 
 Logs can be found in `/var/log/slurm/`.
