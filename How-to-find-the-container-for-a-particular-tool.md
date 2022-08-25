@@ -13,7 +13,7 @@ Note also that the name of the container in Galaxy's container directory will st
 
 ## 2. Finding the container name by running Galaxy code manually
 
-An alternative way to find the container name is to [log into UseGalaxy.no with SSH](How-to-ssh) and manually run a function to generate the container name. This is the only available option if the dependencies cannot be found in the "best practice" Conda channels.
+An alternative way to find the container name is to [log into UseGalaxy.no with SSH](How-to-ssh) and manually run a function to generate the container name. This is the only available option if the dependencies cannot be found in the "best practice" Conda channels. (Update: this has now been simplified with a new script. See section 3 below.)
 
 ```bash
 source /srv/galaxy/venv/bin/activate
