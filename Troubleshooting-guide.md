@@ -16,6 +16,10 @@
 - If a job has been running suspiciously long on Slurm without completing, inspect the jobs via the Galaxy Admin page to check that the job in question is still in a "running" state in Galaxy. (If the job was started long ago, you may have to check the jobs via the [reports server](https://usegalaxy.no/reports/) instead, since the Admin page may not list all jobs even if the cutoff time is set to a high value). If the job is listed as being in an "OK", "Error" or "Deleted" state instead of "Running", you should cancel the Slurm job manually with `sudo scancel <jobID>`.
 - If something terrible has happened to Slurm services during job execution, you may end up with _runaway jobs_. You can check this with the command `sudo sacctmgr show runaway` (which also gives you the option of fixing these jobs).
 
+### Problem: Jobs are stuck in a COMPLETING state (CG) in the Slurm queue
+- First make absolutely sure that the job/process is not running at all, and that it's not just taking a long time to complete. 
+- If no other jobs are running on the same compute node, you should take down the node with `sudo scontrol update nodename=XXX state=down reason=hang_proc` and then bring it back up again with `sudo scontrol update nodename=XXX state=resume`. If there are other jobs still running on the same node, you should _drain_ the node first and wait for these jobs to complete before you take down the node. [[Ref](https://slurm.schedmd.com/troubleshoot.html#completing)]
+
 ### Problem: A tool that has worked previously suddenly does not work anymore
 - If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the job was assigned to. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update nodename=XXX state=drain reason=issues`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 
