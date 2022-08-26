@@ -24,7 +24,7 @@
 If you run the `sinfo` command and a node has a star behind its state, e.g. `idle*`, it means that the node is not responding and will not be assigned jobs.
 - Try `ping`ing the node to see if it responds, or log in to the node with SSH. If that does not work, there is something wrong with the node itself or the network. If the node can be accessed normally, there is something wrong with Slurm or the Slurm configuration.
 - Log into the compute node and make sure the Slurm Daemon is running with `systemctl status slurmd`. If this service is not active, start it with `sudo systemctl start slurmd`. A restart of the service might also be beneficial sometimes. (Will that affect running jobs?)
-- Restarting the Slurm Controller or even the Slurm Database services on the main node (`usegalaxy.no`) can sometimes help: `sudo systemctl start slurmctl` and `sudo systemctl start slurmdbd`. This should not affect running jobs.
+- Restarting the Slurm Controller (or even the Slurm Database) service on the main node (`usegalaxy.no`) can sometimes help: `sudo systemctl start slurmctl` (and `sudo systemctl start slurmdbd`). This should not affect running jobs.
 - Look into the logs to see if that can point you in the right direction. The logs can be found in `/var/log/slurm/`. Check both on the main node and the compute node.
 - Make sure the IP-address for the compute node is correct in `etc/slurm/slurm.conf` 
 - Make sure that both the main node, which is running the Slurm controller (`usegalaxy.no`), and the compute node have identical copies of the `etc/slurm/slurm.conf` file. If these differ it could cause problems. 
