@@ -1,4 +1,4 @@
-Galaxy admin access is normally configured with the setting "admin_users" in the "galaxy.yml" configuration file. In the Galaxy Ansible playbook, these settings are included in the file [env/common/group_vars/galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml), but the "admin_users" setting here refers to a variable which is defined in [env/common/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/global.yml) (which is symlinked from both [env/test/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/group_vars/global.yml) and [env/main/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/main/group_vars/global.yml).)
+Galaxy admin access is normally configured with the setting "admin_users" in the "galaxy.yml" configuration file. In the Galaxy Ansible playbook, these settings are included in the file [env/common/group_vars/galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml), but the "admin_users" setting here refers to a variable which is defined in the file [env/common/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/global.yml). Note that this same file is used for both test and production, since it is symlinked from both [env/test/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/group_vars/global.yml) and [env/main/group_vars/global.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/main/group_vars/global.yml). The recipe below describes how to update the test server. To update the production server instead, just replace every instance of `test` in path-names with `main`. 
 
 1. Clone the infrastructure playbook to your local computer.
 ```bash
@@ -30,5 +30,3 @@ git add ../common/group_vars/global.yml
 git commit -m "Added new Galaxy web admin user"
 git push origin master
 ```
-
-**PS**: Replace `test` with `main` for production site.
