@@ -28,7 +28,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - Look into the logs to see if that can point you in the right direction. The logs can be found in `/var/log/slurm/`. Check both on the main node and the compute node.
 - Make sure the IP-address for the compute node is correct in `etc/slurm/slurm.conf` 
 - Make sure that both the main node, which is running the Slurm controller (`usegalaxy.no`), and the compute node have identical copies of the `etc/slurm/slurm.conf` file. If these differ it could cause problems. 
-- Have a look at the [Slurm troubleshooting guide](https://slurm.schedmd.com/troubleshoot.html)]
+- Have a look at the [Slurm troubleshooting guide](https://slurm.schedmd.com/troubleshoot.html).
 
 ### Problem: A tool that has worked previously suddenly does not work anymore
 - If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the job was assigned to. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update nodename=XXX state=drain reason=issues`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
