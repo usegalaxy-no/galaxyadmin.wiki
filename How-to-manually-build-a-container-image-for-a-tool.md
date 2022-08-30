@@ -127,3 +127,5 @@ Note that this symlink could just as well have been created in the filesystem of
 
 # Building a container for requirements not available in Conda
 Coming...
+
+[https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html)
