@@ -125,4 +125,4 @@ For instance, when building the container for "gnuplot-py" by packing an existin
 ```
 Note that this symlink could just as well have been created in the filesystem of the original Conda environment before packing it into a tarball, and the extra post-processing line in the definition file would then not be needed. But in this example the environment had already been packed by the time the error was discovered, so the symlink was created after unpacking the files in the container instead.
 
-# Building a container image for requirements not available in Conda
+# Building a container for requirements not available in Conda
