@@ -15,7 +15,7 @@ Obtain the XML tool wrapper file for the tool, and execute the following command
 planemo mull <toolwrapper.xml>
 ```
 
-Note thay you may have to run this command (and other Docker commands below) as "sudo", at least if you are sysadmin on test.usegalaxy.no. (E.g. `sudo /home/sysadmin/planemo/.venv/bin/planemo mull <toolwrapper.xml>`)
+**Note**: You may have to run this command (and other Docker commands below) as "sudo". If you are sysadmin on "test.usegalaxy.no", you also need to specify the full path when referring to planemo since it will not be in your PATH variable: `sudo /home/sysadmin/planemo/.venv/bin/planemo mull <toolwrapper.xml>`.
 
 If some of the required packages are in non-standard Conda channels, such as e.g. HCC, you can use the `--conda_channels` option to explicitly list them:
 
