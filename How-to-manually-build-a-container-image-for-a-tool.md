@@ -1,7 +1,7 @@
 > :warning: Before you start building your own container for a tool, it could be wise to check if a suitable container already exists in some public repository, such as [BioContainers](https://biocontainers.pro) (mirrored in the [singularity.galaxyproject.org](http://datacache.galaxyproject.org/singularity/) CVMFS repository)
 
 # Building a container image with Planemo
-If the container building step fails in Galaxy, you can try to build the container manually. The most convenient way to do this is with the help of [Planemo](https://planemo.readthedocs.io/en/latest/). If you have access to Docker on your own machine, you can install Planemo there, but Planemo has also been installed in the home directory of the SysAdmin user on `test.usegalaxy.no`:
+If the tool's requirements are available in Conda but the container building step fails in Galaxy, you can try to build the container manually. The most convenient way to do this is with the help of [Planemo](https://planemo.readthedocs.io/en/latest/). If you have access to Docker on your own machine, you can install Planemo there, but Planemo has also been installed in the home directory of the SysAdmin user on `test.usegalaxy.no` (note that it may fail here if you run out of disk space):
 
 ```bash
 ssh sysadmin@test.usegalaxy.no
