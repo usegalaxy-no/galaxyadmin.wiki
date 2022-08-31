@@ -125,7 +125,7 @@ For instance, when building the container for "gnuplot-py" by packing an existin
 ```
 Note that this symlink could just as well have been created in the filesystem of the original Conda environment before packing it into a tarball, and the extra post-processing line in the definition file would then not be needed. But in this example the environment had already been packed by the time the error was discovered, so the symlink was created after unpacking the files in the container instead.
 
-# Building a container for requirements not available in Conda
+# Building a container from scratch
 If the required packages cannot be found in any Conda channel, you will have to manually build a Singularity container from scratch. This is actually fairly simple. All you need to do is to write a _definition file_, which describes how the container image is to be built, and then run the following command to build the image based on this file: 
 
 ```bash
