@@ -142,7 +142,7 @@ singularity exec <image_name.sif> <command>
 
 ## Singularity definition files
 
-A singularity image [definition file](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html) consists of a HEADER followed by several SECTIONS. (Here you can find many [examples](https://github.com/sylabs/examples) to look at.)
+A singularity image [definition file](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html) consists of a HEADER followed by several SECTIONS. Here are some [examples](https://github.com/sylabs/examples).
 
 ### Header
 The HEADER describes the core operating system to build within the container, such as which Linux distribution to use.
@@ -208,6 +208,5 @@ The file is only sourced when the container is run.
 This section runs `/bin/sh` commands that you can use to verify that the container has been built properly, for instance by calling the name of the tool that you just installed into the container to see if it runs correctly. This section is executed at the end of the build phase, but it can also be run after the container has been built with the command `singularity test <image_name.sif>`.
 ```
 %test
-    hmmbuild -F --amino ~/OPT.HMM hmmer-2.3.2/testsuite/Optiontests.sto
-    hmmsearch -A 0 ~/OPT.HMM hmmer-2.3.2/testsuite/Optiontests.fa
+    hmmsearch -h
 ```
