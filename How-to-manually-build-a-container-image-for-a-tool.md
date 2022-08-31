@@ -205,7 +205,7 @@ The file is only sourced when the container is run.
 ```
 
 #### %test
-This section runs `/bin/sh` commands that you can use to verify that the container has been built properly, for instance by calling the name of the tool that you just installed into the container to see if it runs correctly. This section is executed at the end of the build phase, but it can also be run after the container has been built with the command `singularity test <image_name.sif>`.
+This section runs `/bin/sh` commands that you can use to verify that the container has been built properly, for instance by calling the name of the tool that you just installed into the container to see if it runs correctly (and can be found on the PATH). This section is executed at the end of the build phase, but it can also be run after the container has been built with the command `singularity test <image_name.sif>`.
 ```
 %test
     hmmsearch -h
