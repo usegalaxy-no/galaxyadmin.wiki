@@ -203,3 +203,11 @@ The file is only sourced when the container is run.
     export LISTEN_PORT=12345
     export LC_ALL=C  
 ```
+
+#### %test
+This section runs `/bin/sh` commands that you can use to verify that the container has been built properly, for instance by calling the name of the tool that you just installed into the container to see if it runs correctly. This section is executed at the end of the build phase, but it can also be run after the container has been built with the command `singularity test <image_name.sif>`.
+```
+%test
+    hmmbuild -F --amino ~/OPT.HMM testsuite/Optiontests.sto
+    hmmsearch -A 0 ~/OPT.HMM testsuite/Optiontests.fa
+```
