@@ -126,6 +126,51 @@ For instance, when building the container for "gnuplot-py" by packing an existin
 Note that this symlink could just as well have been created in the filesystem of the original Conda environment before packing it into a tarball, and the extra post-processing line in the definition file would then not be needed. But in this example the environment had already been packed by the time the error was discovered, so the symlink was created after unpacking the files in the container instead.
 
 # Building a container for requirements not available in Conda
-Coming...
+If the required packages cannot be found in any Conda channel, you will have to manually build a Singularity container from scratch. This is actually fairly simple. All you need to do is to write a _definition file_, which describes how the container image is to be built, and then run the following command to build the image based on this file: 
 
-[https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html)
+```bash
+sudo singularity build <image_name.sif> <definition_file.def>
+```
+After you have built the container, you can either execute a pre-defined "run script" that exists within the container with the command:
+```bash
+singularity run <image_name.sif> [optional arguments to pass on to the run script]
+```
+Or you can execute an arbitrary command within the container with:
+```bash
+singularity exec <image_name.sif> <command>
+```
+
+## Singularity definition files
+
+A singularity image [definition file](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html) consists of a HEADER followed by several SECTIONS. (Here you can find many [examples](https://github.com/sylabs/examples) to look at.)
+
+### Header
+The HEADER describes the core operating system to build within the container, such as which Linux distribution to use.
+This is done with a _bootstrap agent_, which comes in many different [flavours](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html#preferred-bootstrap-agents), each with their own [options](https://docs.sylabs.io/guides/3.7/user-guide/appendix.html#buildmodules). The image can, for instance, be based on pre-existing container images (either Singularity of Docker) which can then be customized. The `Bootstrap` keyword must be the first entry in the header. 
+
+One way to build a container with the Debian distribution, is to base it on a Docker image with the following header:
+```
+Bootstrap: docker
+From: debian
+```
+Or you can base your container on an existing container in the Container Library which runs a specific version of Ubuntu:
+```
+Bootstrap: library
+From: ubuntu:18.04
+```
+
+
+### Sections
+Following the _header_ in the definition file comes several _sections_, which have predefined names prefixed with a percentage sign, e.g. `%post`.
+The sections can be listed in any order, but they will be applied at specific times during the build process or at run-time. The most useful sections are described below. See the official documentation for a full list.
+
+#### %files
+The `%files` section is used to specify files and folders that are to be copied into the container during the build process. Each entry in this section is on the form `<source_path> <dest_path>`, where the _source path_ refers to an existing file on the host machine (where you are building the container) and the _destination path_ is the location on the filesystem within the container that the file should be copied to. Directories in the destination path will be created as needed. To copy an entire directory, use a _wildcard_ to refer to all the files within the directory (i.e. place a `/*` after the source path). If you have trouble copying a directory this way, you can create a tarball of the whole directory, copy this as a single file and then "untar" the file inside the container during the `%post` step.
+```
+%files
+   <source_path> <dest_path>
+   <source_folder>/* <dest_folder>
+```
+
+  
+
