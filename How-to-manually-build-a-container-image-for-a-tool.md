@@ -162,7 +162,7 @@ From: ubuntu:18.04
 
 ### Sections
 Following the _header_ in the definition file comes several _sections_, which have predefined names prefixed with a percentage sign, e.g. `%post`.
-The sections can be listed in any order, but they will be applied at specific times during the build process or at run-time. The most useful sections are described below. See the official documentation for a full list.
+The sections can be listed in any order, but they will be applied at specific times during the build process or at run-time. The most useful sections are described below. See the [official documentation](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html#sections) for a more comprehensive list.
 
 #### %files
 The `%files` section is used to specify files and folders that are to be copied into the container during the build process. Each entry in this section is on the form `<source_path> <dest_path>`, where the _source path_ refers to an existing file on the host machine (where you are building the container) and the _destination path_ is the location on the filesystem within the container that the file should be copied to. Directories in the destination path will be created as needed. To copy an entire directory, use a _wildcard_ to refer to all the files within the directory (i.e. place a `/*` after the source path). If you have trouble copying a directory this way, you can create a tarball of the whole directory, copy this as a single file and then "untar" the file inside the container during the `%post` step.
@@ -172,5 +172,34 @@ The `%files` section is used to specify files and folders that are to be copied 
    <source_folder>/* <dest_folder>
 ```
 
-  
+#### %post
+After all the "%files" have been copied into the container, you can run various shell commands in the `%post` section. These are executed with `/bin/sh`.
+This section can be used to e.g. install additional OS-packages using a package manager such as `apt` or `yum` (depending on the container's OS),
+fetch other files from the internet with `wget`, uncompress tarballs that you have copied into the container and do other kinds of file manipulation.
+You can also compile programs from source, if necessary, for instance by running Makefiles to build and install executables to their final location in the container filesystem.
 
+The section is run with elevated privileges, so you don't need to prefix commands with "sudo".
+```
+%post
+    yum -y install tar
+    
+    wget http://eddylab.org/software/hmmer/hmmer-2.3.2.tar.gz
+    tar -xzf hmmer-2.3.2.tar.gz
+    
+    cd hmmer-2.3.2
+    ./configure
+    make
+    make install
+```
+
+#### %environment
+This section can be used to set environment variables that will be available when the container is run. 
+You can for instance modify the PATH variable to include directories containing tools that you installed during the `%post` step.
+Note that these will not be available at build-time, however. While the container is being built, this section is written to a file in the containers meta-data directory, but it is not sourced at this point.
+The file is only sourced when the container is run.
+```
+%environment
+    export PATH="/my/new/tool/bin/:$PATH"
+    export LISTEN_PORT=12345
+    export LC_ALL=C  
+```
