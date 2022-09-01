@@ -182,6 +182,7 @@ The section is run with elevated privileges, so you don't need to prefix command
 ```
 %post
     yum -y install tar
+    yum -y install gzip
     
     wget http://eddylab.org/software/hmmer/hmmer-2.3.2.tar.gz
     tar -xzf hmmer-2.3.2.tar.gz
