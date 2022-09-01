@@ -212,8 +212,10 @@ This section runs `/bin/sh` commands that you can use to verify that the contain
 ```
 
 #### %runscript
-The lines in the `%runscript` section will be saved to a file somewhere during the build phase and later executed by `/bin/sh` when the container is started with the command `singularity run <image_name>.sif`. Additional arguments after command this will be passed on to the runscript. A similar `%startscript` secion is run when a container is started with `singularity instance start`, but neither of these sections are really needed for Galaxy tool containers, since these are always executed with the `singularity exec` command.
+The lines in the `%runscript` section will be saved to a file somewhere during the build phase and later executed by `/bin/sh` when the container is started with the command `singularity run <image_name>.sif`. Additional arguments after this command will be passed on to the runscript. A similar `%startscript` section is run when a container is started with `singularity instance start`, but neither of these sections are really needed for Galaxy tool containers, since these are always executed with the `singularity exec` command.
 ```
 %runscript
-    echo "The container
+    echo "Container was created $NOW"
+    echo "Arguments received: $*"
+    exec echo "$@"
 ```
