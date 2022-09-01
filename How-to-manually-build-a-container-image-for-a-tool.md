@@ -162,7 +162,7 @@ From: ubuntu:18.04
 
 ### Sections
 Following the _header_ in the definition file comes several _sections_, which have predefined names prefixed with a percentage sign, e.g. `%post`.
-The sections can be listed in any order, but they will be applied at specific times during the build process or at run-time. The most useful sections are described below. See the [official documentation](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html#sections) for a more comprehensive list.
+The sections can be listed in any order, but they will be applied at specific times during the build process or at run-time. The most useful sections are described below. See the [official documentation](https://docs.sylabs.io/guides/3.7/user-guide/definition_files.html#sections) for a more comprehensive list. Indentation is not necessary within the sectio, but it can improve layout and make the definition file more readable. Comments can be included by starting the line with a `#` sign.
 
 #### %files
 The `%files` section is used to specify files and folders that are to be copied into the container during the build process. Each entry in this section is on the form `<source_path> <dest_path>`, where the _source path_ refers to an existing file on the host machine (where you are building the container) and the _destination path_ is the location on the filesystem within the container that the file should be copied to. Directories in the destination path will be created as needed. To copy an entire directory, use a _wildcard_ to refer to all the files within the directory (i.e. place a `/*` after the source path). If you have trouble copying a directory this way, you can create a tarball of the whole directory, copy this as a single file and then "untar" the file inside the container during the `%post` step.
@@ -195,8 +195,8 @@ The section is run with elevated privileges, so you don't need to prefix command
 #### %environment
 This section can be used to set environment variables that will be available when the container is run. 
 You can for instance modify the PATH variable to include directories containing tools that you installed during the `%post` step.
-Note that these will not be available at build-time, however. While the container is being built, this section is written to a file in the containers meta-data directory, but it is not sourced at this point.
-The file is only sourced when the container is run.
+Note that these will not be available at build-time, however. While the container is being built, this section is written to a file in the container's meta-data directory, but it is not sourced at this point.
+The file is only sourced when the container is run, before the execution of the `%runscript`, `%startscript` or `%test`.
 ```
 %environment
     export PATH="/my/new/tool/bin/:$PATH"
@@ -205,8 +205,15 @@ The file is only sourced when the container is run.
 ```
 
 #### %test
-This section runs `/bin/sh` commands that you can use to verify that the container has been built properly, for instance by calling the name of the tool that you just installed into the container to see if it runs correctly (and can be found on the PATH). This section is executed at the end of the build phase, but it can also be run after the container has been built with the command `singularity test <image_name.sif>`.
+This section runs `/bin/sh` commands that you can use to verify that the container has been built properly, for instance by calling the name of the tool that you just installed into the container to see if it runs correctly (and can be found on the PATH). This section is executed automatically at the end of the build phase, but it can also be run manually after the container has been built with the command `singularity test <image_name.sif>`.
 ```
 %test
     hmmsearch -h
+```
+
+#### %runscript
+The lines in the `%runscript` section will be saved to a file somewhere during the build phase and later executed by `/bin/sh` when the container is started with the command `singularity run <image_name>.sif`. Additional arguments after command this will be passed on to the runscript. A similar `%startscript` secion is run when a container is started with `singularity instance start`, but neither of these sections are really needed for Galaxy tool containers, since these are always executed with the `singularity exec` command.
+```
+%runscript
+    echo "The container
 ```
