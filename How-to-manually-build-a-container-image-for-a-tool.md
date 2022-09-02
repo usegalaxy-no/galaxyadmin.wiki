@@ -131,6 +131,8 @@ If the required packages cannot be found in any Conda channel, you will have to 
 ```bash
 sudo singularity build <image_name.sif> <definition_file.def>
 ```
+**Tip**: During the build process, singularity first writes the entire filesystem of the container to a temp-directory, so you may need a lot of disk space to run this command. If you run out of space (for instance on "test.usegalaxy.no"), you can relocate this tmp-directory to a partition with more space by setting the `SINGULARITY_TMPDIR` environment variable, e.g. `export SINGULARITY_TMPDIR=/data/part0/singularity_build/`. Run the sudo command with an extra `-E` option afterwards to preserve this environment: `sudo -E singularity build ...`.
+
 After you have built the container, you can either execute a pre-defined "run script" that exists within the container with the command:
 ```bash
 singularity run <image_name.sif> [optional arguments to pass on to the run script]
