@@ -2,7 +2,7 @@ Tools that specify `<requirements>` in their tool wrappers will be executed in c
 
 The Singularity image for a tool is created the first time the tool is executed and will be placed in the directory: `/srv/galaxy/containers/singularity/mulled/`
 
-For tools that only have a single requirement, the Singularity image will be named after the tool _name_ and _version_ (and possibly also _build_), as specified in the tool wrapper, e.g. "gnuplot:5.2.3" or "krona:2.7.1--pl526_4". If the tool has multiple requirements, Galaxy will build a _mulled container_ that contains all the required packages. In this case, the name of the image will just be an uninformative hash string (based on the concatenated names and versions of all the requirements), and it will be difficult to find the image that corresponds to a particular tool. (If you have just installed the tool and run it for the first time, you can list the contents of the container directory sorted by time to find the most recent one.)
+For tools that only have a single requirement, the Singularity image will be named after the tool _name_ and _version_ (and possibly also _build_), as specified in the tool wrapper, e.g. "gnuplot:5.2.3" or "krona:2.7.1--pl526_4". If the tool has multiple requirements, Galaxy will build a _mulled container_ that contains all the required packages. The name of this mulled container will start with "`mulled-v2-`", followed by an uninformative hash string based on the concatenated names of all the requirements, then a colon and finally another hash string based on the versions of all the requirements. (If all requirements are versionless, this second hash would just be the number `0`.)
 
 There are two ways you can find the name of the container image for a tool with multiple requirements. In both cases you need to know already what these requirements are, and you can find them in the tool wrapper XML file. If the tool is installed on a Galaxy server, you can click on the tool in the Tools Panel to bring up the execution form and then press the "Options" button in the page header. Select "See in Tool Shed" from the popup menu. In the tool shed, click on the link with the "Name:" of the tool (or press the “Repository Actions” button in the top-right corner and select "Browse repository tip files"). On the next page, locate the "Contents:" box (looks like a file browser) and click on the tool wrapper XML file to display it. You should be able to find the `<requirements>` block near the top of this file (alternatively, it could be included in a “macros.xml” file in the same directory).
 
@@ -25,7 +25,7 @@ The XXXX parameter on the last line should be replaced with a Python list of pac
 
 `[ build_target('samtools', version='1.3.1'), build_target('bwa', version='0.7.15') ]`
 
-See the `util.py` file for more information, if necessary.
+See the `util.py` file for more information, if necessary. The container name should be on the format "`mulled-v2-NNNNN:vvv`" where `NNNNN` is a hash-string based on the _names_ of the requirements and `vvv` is another hash-string based on the _versions_ of the requirements. If all the tools are versionless, the `:vvv` may be missing, in which case you should add a `:0` to the end of the name to avoid problems with a bug in Galaxy.
 
 ## 3. Finding the container name with a new script
 
