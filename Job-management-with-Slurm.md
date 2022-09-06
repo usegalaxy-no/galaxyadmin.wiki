@@ -146,24 +146,24 @@ sysadmin@usegalaxy ~ $ sacct -u galaxy -S 2022-03-10T00:00:00 -E 2022-03-10T23:5
 
 You can use the `--format` option to specify what information to display. Run `sacct --helpformat` to see the names of all the fields you can add to the _format_ list.
 ```bash
-sysadmin@usegalaxy ~ $ sacct -u galaxy -X --format=JobID,JobName%30,Start,End,Elapsed,AllocCPUS,State,NodeList%20
+sysadmin@usegalaxy ~ $ sacct -u galaxy -X --format=JobID,JobName%30,Start,End,Elapsed,AllocCPUS,ReqMem,State,NodeList%20
 
-       JobID                        JobName               Start                 End    Elapsed  AllocCPUS      State             NodeList
------------- ------------------------------ ------------------- ------------------- ---------- ---------- ---------- --------------------
-143115              g154575_lastzsubwrapper 2022-03-16T20:16:40 2022-03-17T05:18:18   09:01:38          1  COMPLETED   slurm.usegalaxy.no
-139170                       g150413_fastqc 2022-03-16T21:15:20             Unknown   16:50:47          1    RUNNING   slurm.usegalaxy.no
-143210                        g154577_sort1 2022-03-17T05:18:21 2022-03-17T05:18:29   00:00:08          1  COMPLETED   slurm.usegalaxy.no
-143211                g154578_mergeoverlap2 2022-03-17T05:18:21 2022-03-17T05:18:29   00:00:08          1  COMPLETED    ecc1.usegalaxy.no
-143212                g154579_mergeoverlap2 2022-03-17T05:18:31 2022-03-17T05:18:38   00:00:07          1  COMPLETED    ecc1.usegalaxy.no
-143213         g154580_fasta_compute_length 2022-03-17T05:18:40 2022-03-17T05:18:47   00:00:07          1  COMPLETED   slurm.usegalaxy.no
-143214              g154581_lastz_wrapper_2 2022-03-17T05:18:43 2022-03-17T05:28:05   00:09:22          1  COMPLETED   nrec2.usegalaxy.no
-143218                         g154585_Cut1 2022-03-17T05:19:08 2022-03-17T05:19:15   00:00:07          1  COMPLETED   slurm.usegalaxy.no
-143219                   g154586_seq_rename 2022-03-17T05:19:17 2022-03-17T05:19:24   00:00:07          1  COMPLETED   slurm.usegalaxy.no
-143220              g154673_lastzsubwrapper 2022-03-17T06:30:01 2022-03-17T07:00:19   00:30:18          1  COMPLETED   nrec2.usegalaxy.no
-143221              g154674_lastz_wrapper_2 2022-03-17T06:30:01 2022-03-17T06:32:16   00:02:15          1  COMPLETED   slurm.usegalaxy.no
-143222              g154685_lastzsubwrapper 2022-03-17T06:37:14 2022-03-17T06:50:34   00:13:20          1  COMPLETED   slurm.usegalaxy.no
-143223              g154686_lastz_wrapper_2 2022-03-17T06:37:14 2022-03-17T06:37:59   00:00:45          1  COMPLETED   slurm.usegalaxy.no
-143833          g155410_ncbi_blastn_wrapper 2022-03-17T11:46:59 2022-03-17T11:47:18   00:00:19         10  COMPLETED    ecc1.usegalaxy.no
+       JobID                        JobName               Start                 End    Elapsed  AllocCPUS     ReqMem       State             NodeList
+------------ ------------------------------ ------------------- ------------------- ---------- ----------  ---------- ---------- --------------------
+143115              g154575_lastzsubwrapper 2022-03-16T20:16:40 2022-03-17T05:18:18   09:01:38          1        4Gn   COMPLETED   slurm.usegalaxy.no
+139170                       g150413_fastqc 2022-03-16T21:15:20             Unknown   16:50:47          1       20Gn     RUNNING   slurm.usegalaxy.no
+143210                        g154577_sort1 2022-03-17T05:18:21 2022-03-17T05:18:29   00:00:08          1        4Gn   COMPLETED   slurm.usegalaxy.no
+143211                g154578_mergeoverlap2 2022-03-17T05:18:21 2022-03-17T05:18:29   00:00:08          1        4Gn   COMPLETED    ecc1.usegalaxy.no
+143212                g154579_mergeoverlap2 2022-03-17T05:18:31 2022-03-17T05:18:38   00:00:07          1        4Gn   COMPLETED    ecc1.usegalaxy.no
+143213         g154580_fasta_compute_length 2022-03-17T05:18:40 2022-03-17T05:18:47   00:00:07          1        4Gn   COMPLETED   slurm.usegalaxy.no
+143214              g154581_lastz_wrapper_2 2022-03-17T05:18:43 2022-03-17T05:28:05   00:09:22          1        8Gn   COMPLETED   nrec2.usegalaxy.no
+143218                         g154585_Cut1 2022-03-17T05:19:08 2022-03-17T05:19:15   00:00:07          1        4Gn   COMPLETED   slurm.usegalaxy.no
+143219                   g154586_seq_rename 2022-03-17T05:19:17 2022-03-17T05:19:24   00:00:07          1        4Gn   COMPLETED   slurm.usegalaxy.no
+143220              g154673_lastzsubwrapper 2022-03-17T06:30:01 2022-03-17T07:00:19   00:30:18          1        4Gn   COMPLETED   nrec2.usegalaxy.no
+143221              g154674_lastz_wrapper_2 2022-03-17T06:30:01 2022-03-17T06:32:16   00:02:15          1        8Gn   COMPLETED   slurm.usegalaxy.no
+143222              g154685_lastzsubwrapper 2022-03-17T06:37:14 2022-03-17T06:50:34   00:13:20          1        4Gn   COMPLETED   slurm.usegalaxy.no
+143223              g154686_lastz_wrapper_2 2022-03-17T06:37:14 2022-03-17T06:37:59   00:00:45          1        8Gn   COMPLETED   slurm.usegalaxy.no
+143833          g155410_ncbi_blastn_wrapper 2022-03-17T11:46:59 2022-03-17T11:47:18   00:00:19         10       40Gn   COMPLETED    ecc1.usegalaxy.no
 ```
 
 Use the `-j <jobID>` option to see information about a specific job
