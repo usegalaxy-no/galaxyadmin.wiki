@@ -68,12 +68,23 @@ pip install -r requirements.txt
 # Playbooks
 
 ## galaxy.yml
-The [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml) playbook installs Galaxy itself, the NGINX web proxy and some other stuff on the Main node. Most of this is handled by [roles](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml#L51-L72)
+The [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml) playbook installs Galaxy itself, the NGINX web proxy and some other stuff on the Main node. Most of this is handled by "official" ansible [roles](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml#L51-L72) developed by the Galaxy community.
 
 | Service | Installed by Ansible role | Code
 | ------- | -------------------------------------------- | ---- |
 | Galaxy  | [galaxyproject.galaxy](https://galaxy.ansible.com/galaxyproject/galaxy) | [galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)
-| NGINX| [galaxyproject.nginx](https://galaxy.ansible.com/galaxyproject/nginx) | [galaxyproject.nginx](https://github.com/galaxyproject/ansible-nginx)
+| NGINX | [galaxyproject.nginx](https://galaxy.ansible.com/galaxyproject/nginx) | [galaxyproject.nginx](https://github.com/galaxyproject/ansible-nginx)
+| CVMFS | [galaxyproject.cvmfs](https://galaxy.ansible.com/galaxyproject/cvmfs) | [galaxyproject.cvmfs](https://github.com/galaxyproject/ansible-cvmfs) | 
+
+
+### Galaxy
+Lorem ipsum
+
+### NGINX
+Lorem ipsum
+
+### CVMFS
+Lorem ipsum
 
 ## database.yml
 
