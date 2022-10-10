@@ -6,7 +6,7 @@ The playbooks can be found under the [`env`](https://github.com/usegalaxy-no/inf
 The execute a playbook, either enter the `env/main` directory (for production) or `env/test` directory (for test) and run the playbook from there. This will then run the playbooks against either the production servers listed in the [`env/main/hosts`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/main/hosts) file or the test servers in [`env/test/hosts`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/hosts). You will also need our _ansible vault_ password which should be saved to a file named `vault_password` inside the directory. Ask another admin if you don't have the password already.
 
 ## Hosts
-The UseGalaxy.no services are split across multiple nodes with different roles. The original production setup consisted of 3 VMs (Main, Database and Compute) created on a hypervisor running on hardware that we purchased specifically for this purpose (located at UiB). Additional nodes from NREC were later added. The test stack is almost identical to the production stack, but it only runs on NREC VMs (usually with smaller capacity) and the domain names are on the form `*.test.usegalaxy.no`.
+The UseGalaxy.no services are split across multiple nodes with different roles. The original production setup consisted of 3 VMs (Main, Database and Compute) created on a hypervisor running on hardware that we purchased specifically for this purpose (located at UiB). More nodes from NREC were added later. The test stack is almost identical to the production stack, but it only runs on NREC VMs (usually with smaller capacity), and the domain names are on the form `*.test.usegalaxy.no`.
 
 | Node | Domain name | 
 | ---- | -------------- |
