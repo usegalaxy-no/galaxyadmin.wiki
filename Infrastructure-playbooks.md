@@ -13,7 +13,7 @@ The UseGalaxy.no services are split across multiple nodes with different roles. 
 | Main | **`usegalaxy.no`** |
 | Database | **`db.usegalaxy.no`** |
 | Compute | **`slurm.usegalaxy.no`** + `nrec2.usegalaxy.no`
-| Dynamic compute | `eccN.usegalaxy.no` |
+| Dynamic compute | `eccN.usegalaxy.no` (_N_ is a number between 1 and 6?)|
 | Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` |
 
 ## Playbooks
