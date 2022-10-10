@@ -1,3 +1,19 @@
+# Contents
+* [Overview](#overview)
+  * [Hosts](#hosts)
+  * [Playbooks](#playbooks)
+  * [Requirements](#requirements)
+* [Playbooks](#playbooks-1)
+  * [galaxy.yml](#galaxyyml)
+  * [database.yml](#databaseyml)
+  * [system.yml](#systemyml)
+  * [slurm.yml](#slurmyml)
+  * [ecc.yml](#eccyml)
+  * [cvmfsproxy.yml](#cvmfsproxyyml)
+  * [cvmfs-server.yml](#cvmfs-serveryml)
+  * [nga.yml](#ngayml)
+  * [workflows.yml](#workflowsyml)
+
 # Overview
 The [Ansible playbook](https://github.com/usegalaxy-no/infrastructure-playbook) used to set up the UseGalaxy.no infrastructure was inspired by the [UseGalaxy.eu playbook](https://github.com/usegalaxy-eu/infrastructure-playbook), but our repository is not a fork of the European playbook. Rather, our playbooks were written from scratch based on lessons learned at the [Galaxy Admin Training](https://github.com/galaxyproject/admin-training/tree/2020-barcelona) course in Barcelona 2020.
 
@@ -22,10 +38,23 @@ The UseGalaxy.no services are split across multiple nodes with different roles. 
 | ------------ | -------------------------------------------- | ---- |
 | [galaxy.yml](#galaxyyml)     | Sets up Galaxy itself and some other services on the Main node | [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml)  |
 | [database.yml](#databaseyml) | Sets up Postgres and some other services on the Database node | [database.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/database.yml) |
-| [system.yml](#systemyml)     | General boot strapping of all servers        | [system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml) |
+| [system.yml](#systemyml) | General boot strapping of all servers | [system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml) |
+| [slurm.yml](#slurmyml) | Sets up the Slurm Workload Manager (controller and compute nodes)| [slurm.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/slurm.yml) |
+| [ecc.yml](#eccyml) | Sets up the Elastic Compute Cloud service (ECC) | [ecc.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/ecc.yml) |
+| [cvmfsproxy.yml](#cvmfsproxyyml) | Sets up Squid proxies for CVMFS | [cvmfsproxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/cvmfsproxy.yml) |
+| [cvmfs-server.yml](#cvmfs-serveryml) | Sets up a local CVMFS stratum 0 server for our `/cvmfs/data.usegalaxy.no` reference data repository | [cvmfs-server.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/cvmfs-server.yml) |
+| [nga.yml](#ngayml) | Sets up the NeLS Galaxy API service (NGA) | [nga.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/nga.yml) |
+| [workflows.yml](#workflowsyml) | Automatic installation of workflows to Galaxy server | [workflows.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/workflows.yml) |
 
+**Unused or deprecated playbooks:**
+| Playbook     | Description                                  | Code |
+| ------------ | -------------------------------------------- | ---- |
+| dns.yml | For setting up CloudFlare DNS entries? (Note used)| [dns.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/dns.yml) |
+| pulsar.yml | Sets up Pulsar service at NMBU (for testing)| [pulsar.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/pulsar.yml) |
+| jenkins.yml | Sets up Jenkins on the Main node (not used)| [jenkins.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/jenkins.yml) |
+| logrotate.yml | Sets up logrotate? (test)| [logrotate.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/logrotate.yml) |
 
-### Requirements
+## Requirements
 
 All the Ansible _roles_ required by the playbooks should already be included in the repository, but if you get complaints about missing roles or undefined variables when running the playbook, you can try to reinstall them by running the following command inside either `env/main` or `env/test`.
 ```bash
@@ -36,10 +65,19 @@ If you get complaints about missing _modules_ when running a playbook, you may h
 ```bash
 pip install -r requirements.txt
 ```
+# Playbooks
 
-# galaxy.yml 
+## galaxy.yml 
 
-# database.yml
+## database.yml
 
-# system.yml
+## system.yml
+
+## slurm.yml
+
+## cvmfsproxy.yml
+
+## cvmfs-server.yml
+
+## nga.yml
 
