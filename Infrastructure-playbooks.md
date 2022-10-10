@@ -49,7 +49,7 @@ The UseGalaxy.no services are split across multiple nodes with different roles. 
 **Unused or deprecated playbooks:**
 | Playbook     | Description                                  | Code |
 | ------------ | -------------------------------------------- | ---- |
-| dns.yml | For setting up CloudFlare DNS entries? (Note used)| [dns.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/dns.yml) |
+| dns.yml | For setting up CloudFlare DNS entries? (not used)| [dns.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/dns.yml) |
 | pulsar.yml | Sets up Pulsar service at NMBU (for testing)| [pulsar.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/pulsar.yml) |
 | jenkins.yml | Sets up Jenkins on the Main node (not used)| [jenkins.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/jenkins.yml) |
 | logrotate.yml | Sets up logrotate? (test)| [logrotate.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/logrotate.yml) |
