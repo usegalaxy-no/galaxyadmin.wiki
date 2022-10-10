@@ -4,3 +4,35 @@ The [Ansible playbook](https://github.com/usegalaxy-no/infrastructure-playbook) 
 The playbooks can be found under the [`env`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env) directory in the repository. There are separate playbooks for the production stack in [`env/main`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/main) and the test stack in [`env/test`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/test). However, most of the files are common for the two setups and are just symlinks to files residing under [`env/common`](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common). 
 
 The execute a playbook, either enter the `env/main` directory (for production) or `env/test` directory (for test) and run the playbook from there. This will then run the playbooks against either the production servers listed in the [`env/main/hosts`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/main/hosts) file or the test servers in [`env/test/hosts`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/hosts). You will also need our _ansible vault_ password which should be saved to a file named `vault_password` inside the directory. Ask another admin if you don't have the password already.
+
+## Hosts
+The UseGalaxy.no services are split across multiple nodes with different roles. The original production setup consisted of 3 VMs (Main, Database and Compute) created on a hypervisor running on hardware that we purchased specifically for this purpose (located at UiB). Additional nodes from NREC were later added. The test stack is almost identical to the production stack, but it only runs on NREC VMs (usually with smaller capacity) and the domain names are on the form `*.test.usegalaxy.no`.
+
+| Node | Domain name | 
+| ---- | -------------- |
+| Main | **`usegalaxy.no`** |
+| Database | **`db.usegalaxy.no`** |
+| Compute | **`slurm.usegalaxy.no`** + `nrec2.usegalaxy.no`
+| ECC (compute) | `eccN.usegalaxy.no` |
+| Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` |
+
+## Playbooks
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
+### Requirements
+
+All the Ansible _roles_ required by the playbooks should already be included in the repository, but if you get complaints about missing roles or undefined variables when running the playbook, you can try to reinstall them by running the following command inside either `env/main` or `env/test`.
+```bash
+ansible-galaxy install -r requirements.yml
+```
+
+If you get complaints about missing _modules_ when running a playbook, you may have to install some Python dependencies by running the following command in the repository's root directory. (You can create a virtual environment to install the modules in if you want.)
+```bash
+pip install -r requirements.txt
+```
+
+# Galaxy
