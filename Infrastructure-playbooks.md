@@ -67,7 +67,13 @@ pip install -r requirements.txt
 ```
 # Playbooks
 
-## galaxy.yml 
+## galaxy.yml
+The [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml) playbook installs Galaxy itself, the NGINX web proxy and some other stuff on the Main node. Most of this is handled by [roles](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml#L51-L72)
+
+| Service | Installed by Ansible role | Code
+| ------- | -------------------------------------------- | ---- |
+| Galaxy  | [galaxyproject.galaxy](https://galaxy.ansible.com/galaxyproject/galaxy) | [galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)
+| NGINX| [galaxyproject.nginx](https://galaxy.ansible.com/galaxyproject/nginx) | [galaxyproject.nginx](https://github.com/galaxyproject/ansible-nginx)
 
 ## database.yml
 
