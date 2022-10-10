@@ -13,15 +13,17 @@ The UseGalaxy.no services are split across multiple nodes with different roles. 
 | Main | **`usegalaxy.no`** |
 | Database | **`db.usegalaxy.no`** |
 | Compute | **`slurm.usegalaxy.no`** + `nrec2.usegalaxy.no`
-| ECC (compute) | `eccN.usegalaxy.no` |
+| Dynamic compute | `eccN.usegalaxy.no` |
 | Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` |
 
 ## Playbooks
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| Playbook     | Description                                  | Code |
+| ------------ | -------------------------------------------- | ---- |
+| [galaxy.yml](#galaxyyml)     | Sets up Galaxy itself and some other services on the Main node | [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml)  |
+| [database.yml](#databaseyml) | Sets up Postgres and some other services on the Database node | [database.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/database.yml) |
+| [system.yml](#systemyml)     | General boot strapping of all servers        | [system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml) |
+
 
 ### Requirements
 
@@ -35,4 +37,9 @@ If you get complaints about missing _modules_ when running a playbook, you may h
 pip install -r requirements.txt
 ```
 
-# Galaxy
+# galaxy.yml 
+
+# database.yml
+
+# system.yml
+
