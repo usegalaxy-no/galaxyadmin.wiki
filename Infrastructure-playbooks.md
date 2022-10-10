@@ -75,9 +75,12 @@ pip install -r requirements.txt
 
 ## slurm.yml
 
+## ecc.yml
+
 ## cvmfsproxy.yml
 
 ## cvmfs-server.yml
 
 ## nga.yml
 
+## workflows.yml
