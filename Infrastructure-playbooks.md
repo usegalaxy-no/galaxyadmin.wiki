@@ -98,7 +98,7 @@ The [`tasks/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook
 
 
 ### NGINX
-Lorem ipsum
+The Galaxy service running on [port 8080](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/group_vars/galaxy.yml#L88) on the Main node is reverse proxied by an [NGINX web server](https://www.nginx.com/) [set up on the same node](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/galaxy.yml#L62) by the [`galaxyproject.nginx`](https://galaxy.ansible.com/galaxyproject/nginx) role.
 
 ### CVMFS
 Lorem ipsum
