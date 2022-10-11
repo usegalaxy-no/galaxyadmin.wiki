@@ -134,6 +134,13 @@ In addition to the , we have also set up our own Stratum 0 server on the Databas
 
 
 ## database.yml
+The [`database.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/database.yml) playbook installs a [PostgreSQL](https://www.postgresql.org/) database on the Database node `db.usegalaxy.no`. The main work of this playbook is handled by the [`galaxyproject.postgresql`](https://galaxy.ansible.com/galaxyproject/postgresql) ansible role.
+
+The playbook also installs a [MySQL server](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/database.yml#L66-L68) using the [`geerlingguy.mysql`](https://github.com/geerlingguy/ansible-role-mysql) ansible role, an [Apache server](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/database.yml#L65) using the [`geerlingguy.apache`](https://github.com/geerlingguy/ansible-role-apache) role, and a [RabbitMQ server](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/database.yml#L35-L38) via tasks defined in [`tasks/rabbitmq.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/rabbitmq.yml)
+
+https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/database.yml#L58
+
+
 
 ## system.yml
 
