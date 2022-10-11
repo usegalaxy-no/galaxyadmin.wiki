@@ -9,6 +9,7 @@
        * [NeLS Galaxy customizations](#nels-galaxy-customizations)
        * [Galaxy Reports server](#galaxy-reports-server) 
     * [NGINX](#nginx)
+       * [SSL certificates](#ssl-certificates)
     * [CVMFS](#cvmfs)
   * [database.yml](#databaseyml)
   * [system.yml](#systemyml)
@@ -119,7 +120,7 @@ The unsecure `redirect-ssl` host just redirects all plain HTTP traffic coming in
 All other HTTPS requests are handled by the `galaxy` host, which mostly just redirects them to Galaxy's internal [uWSGI server on port 8080](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/templates/nginx/galaxy.j2#L27). However, "static" files located in the `/srv/galaxy/server/static/` directory on the server and accessed from the [https://usegalaxy.no/static/](https://usegalaxy.no/static/) subdirectory are [served directly by NGINX itself](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/templates/nginx/galaxy.j2#L60-L78). A few other subdirectories are also recognized and redirected to other services. For instance, requests referring to the [https://usegalaxy.no/reports](https://usegalaxy.no/reports) subdirectory will be [redirected to the Reports server on port 9001](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/templates/nginx/galaxy.j2#L100-L106), and requests referring to [https://usegalaxy.no/nga](https://usegalaxy.no/nga) will be [redirected to the NGA server on port 8888](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/templates/nginx/galaxy.j2#L120-L122).
 
 #### SSL certificates
-We have [configured the NGINX role](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml#L223) to use the [`usegalaxy_eu.certbot`](https://github.com/usegalaxy-eu/ansible-certbot) role to automatically obtain and install SSL certificates from [Let's encrypt](https://letsencrypt.org/).
+We have configured the NGINX role to use [Certbot](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml#L223) (via the [`usegalaxy_eu.certbot`](https://github.com/usegalaxy-eu/ansible-certbot) role) to automatically obtain and install SSL certificates from [Let's encrypt](https://letsencrypt.org/).
 
 
 
