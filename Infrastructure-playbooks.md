@@ -30,13 +30,13 @@ The execute a playbook, either enter the `env/main` directory (for production) o
 ## Hosts
 The UseGalaxy.no services are split across multiple nodes with different purposes. The original production setup consisted of 3 VMs (Main, Database and Compute) created on a hypervisor running on hardware that we purchased specifically to host the Norwegian Galaxy server (located at UiB). More nodes from NREC were added later to increase the compute capacity. The test stack is almost identical to the production stack, but it only runs on NREC VMs (usually smaller), and the domain names are on the form `*.test.usegalaxy.no`.
 
-| Node | Domain name | 
-| ---- | -------------- |
-| Main | **`usegalaxy.no`** |
-| Database | **`db.usegalaxy.no`** |
-| Compute | **`slurm.usegalaxy.no`** + `nrec2.usegalaxy.no`
-| Dynamic compute | `eccN.usegalaxy.no` <sub><sup>(_N_ is a number between 1 and 6?)</sup></sub>|
-| Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` |
+| Node | Domain name | Ansible hosts group |
+| ---- | -------------- | ---------------- |
+| Main | **`usegalaxy.no`** | galaxyserver |
+| Database | **`db.usegalaxy.no`** | database |
+| Compute | **`slurm.usegalaxy.no`** + `nrec2.usegalaxy.no` | slurm |
+| Dynamic compute | `eccN.usegalaxy.no` <sub><sup>(_N_ is a number between 1 and 6?)</sup></sub>| slurm |
+| Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` | cvmfsproxy |
 
 ## Playbooks
 
