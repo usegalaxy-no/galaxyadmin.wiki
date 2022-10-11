@@ -60,6 +60,7 @@ All the Ansible _roles_ required by the playbooks should already be included in 
 ```bash
 ansible-galaxy install -r requirements.yml
 ```
+Note that the versions of the roles are pinned in the [`env/common/requirements.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/requirements.yml) file. Future upgrades of UseGalaxy.no should probably use more recent versions of the roles also.
 
 If you get complaints about missing _modules_ when running a playbook, you may have to install some Python dependencies by running the following command in the repository's root directory. (You can create a virtual environment to install the modules in if you want.)
 ```bash
@@ -78,7 +79,9 @@ The [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/ma
 
 
 ### Galaxy
-Lorem ipsum
+The [Galaxy role](https://galaxy.ansible.com/galaxyproject/galaxy) installs Galaxy itself guided by the configuration in [`group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml). One of the most important variables used by this role is [`galaxy_layout`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/group_vars/galaxy.yml#L11), which is a high-level setting that controls where all the files are placed on the server. We use the `root-dir` layout, which means that all the Galaxy code and configuration files by default will be installed into subdirectories of the [`galaxy_root`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/group_vars/galaxy.yml#L12) directory. In our setup, the root directory is `/srv/galaxy/`. The Galaxy codebase itself will end up under `/srv/galaxy/server`, and static configuration files can be found in `/srv/galaxy/config`. For security reasons, these files are owned by the "root" OS user, whereas the Galaxy service is run by the "galaxy" OS user. This means that Galaxy does not have permission to change these files itself. Configuration files that Galaxy needs to modify dynamically are placed in `/srv/galaxy/var` and are owned by the "galaxy" OS user. For instance, the HTML display "whitelist" file and anything related to tools installed from tool sheds, including the tool wrappers themselves in `/srv/galaxy/var/shed_tools/`. 
+
+The playbook also unsures that (certain files have the right access permissions and ownerships](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/galaxy.yml#L87-L137)
 
 ### NGINX
 Lorem ipsum
