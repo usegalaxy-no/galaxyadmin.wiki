@@ -76,7 +76,7 @@ pip install -r requirements.txt
 # Playbooks
 
 ## galaxy.yml
-The [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml) playbook installs Galaxy, the NGINX web proxy and some other stuff on the Main node. This is the playbook that should be run whenever we need to upgrade Galaxy to a new version. Most of the work in the playbook is handled by "official" ansible [roles](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml#L51-L72) developed by the Galaxy community.
+The [`galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml) playbook installs Galaxy, the NGINX web proxy and some other stuff on the Main node. This is the playbook that should be run whenever we need to upgrade Galaxy to a new version. Most of the work in the playbook is handled by "official" ansible [roles](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml#L51-L72) developed by the Galaxy community.
 
 | Service | Installed by Ansible role | Code
 | ------- | -------------------------------------------- | ---- |
@@ -86,7 +86,7 @@ The [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/ma
 
 
 ### Galaxy
-The [Galaxy role](https://galaxy.ansible.com/galaxyproject/galaxy) installs Galaxy itself (plus dependencies in a virtual environment) guided by the configuration in [`group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml). 
+The [galaxyproject.galaxy](https://galaxy.ansible.com/galaxyproject/galaxy) role installs Galaxy itself (plus dependencies in a virtual environment) guided by the configuration in [`group_vars/galaxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/galaxy.yml). 
 
 The role will fetch the [Galaxy codebase from GitHub](https://github.com/galaxyproject/galaxy), using the branch specified by the [`galaxy_commit_id`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/37cebb0a2283b67a1d944b25cae2b2aa94575988/env/main/group_vars/env.yml#L4) variable. Unlike most other Galaxy-related settings, we decided to place this particular variable in the [`group_vars/env.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/main/group_vars/env.yml) file. This file is one of very few that have different versions for [test](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/test/group_vars/env.yml) and [production](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/main/group_vars/env.yml) in our playbook. 
 
