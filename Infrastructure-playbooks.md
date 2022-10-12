@@ -48,7 +48,7 @@ The UseGalaxy.no services are split across multiple nodes with different purpose
 | [system.yml](#systemyml) | General boot strapping of all servers | [system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml) |
 | [slurm.yml](#slurmyml) | Sets up the Slurm Workload Manager (controller and compute nodes)| [slurm.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/slurm.yml) |
 | [ecc.yml](#eccyml) | Sets up the Elastic Compute Cloud service (ECC) | [ecc.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/ecc.yml) |
-| [cvmfsproxy.yml](#cvmfsproxyyml) | Sets up Squid proxies for CVMFS | [cvmfsproxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/cvmfsproxy.yml) |
+| [cvmfsproxy.yml](#cvmfsproxyyml) | Sets up caching proxies (Squid) for CVMFS and configures the CVMFS clients to use these| [cvmfsproxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/cvmfsproxy.yml) |
 | [cvmfs-server.yml](#cvmfs-serveryml) | Sets up a local CVMFS stratum 0 server for our `/cvmfs/data.usegalaxy.no` reference data repository | [cvmfs-server.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/cvmfs-server.yml) |
 | [nga.yml](#ngayml) | Sets up the NeLS Galaxy API service (NGA) | [nga.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/nga.yml) |
 | [workflows.yml](#workflowsyml) | Automatic installation of workflows to Galaxy server | [workflows.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/workflows.yml) |
