@@ -3,6 +3,7 @@
   * [Hosts](#hosts)
   * [Playbooks](#playbooks)
   * [Requirements](#requirements)
+
 * [Playbooks](#playbooks-1)
   * [galaxy.yml](#galaxyyml)
     * [Galaxy](#galaxy)
@@ -11,13 +12,21 @@
     * [NGINX](#nginx)
        * [SSL certificates](#ssl-certificates)
     * [CVMFS](#cvmfs)
+
   * [database.yml](#databaseyml)
+
   * [system.yml](#systemyml)
+
   * [slurm.yml](#slurmyml)
+
   * [ecc.yml](#eccyml)
+
   * [cvmfsproxy.yml](#cvmfsproxyyml)
+
   * [cvmfs-server.yml](#cvmfs-serveryml)
+
   * [nga.yml](#ngayml)
+
   * [workflows.yml](#workflowsyml)
 
 # Overview
