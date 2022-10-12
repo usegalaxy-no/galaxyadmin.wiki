@@ -43,7 +43,7 @@ The UseGalaxy.no services are split across multiple nodes with different purpose
 
 | Playbook     | Description                                  | Code |
 | ------------ | -------------------------------------------- | ---- |
-| [galaxy.yml](#galaxyyml)     | Sets up Galaxy itself, an NGINX reverse proxy and some other services on the Main node | [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml)  |
+| [galaxy.yml](#galaxyyml)     | Sets up Galaxy itself, plus an NGINX reverse proxy and some other services on the Main node | [galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/galaxy.yml)  |
 | [database.yml](#databaseyml) | Sets up Postgres and some other services on the Database node | [database.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/database.yml) |
 | [system.yml](#systemyml) | General boot strapping of all servers | [system.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml) |
 | [slurm.yml](#slurmyml) | Sets up the Slurm Workload Manager (controller and compute nodes)| [slurm.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/slurm.yml) |
