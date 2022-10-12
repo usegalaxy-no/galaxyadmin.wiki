@@ -164,6 +164,14 @@ The playbook also installs a [MySQL server](https://github.com/usegalaxy-no/infr
 
 
 ## system.yml
+The [`system.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/system.yml) playbook is run against _all_ the nodes in our infrastructure to perform some common tasks that 
+
+For instance, it [sets the hostname](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L27-L29) of the VM, [installs some basic utilities/dependencies](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L21-L26), [disables IPv6 in the kernel](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L16-L20) and [sets the SELinux policy](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L10-L15). It also [sets the time zone](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L31-L33) and [creates OS users and groups](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L34-L36) (viz. _galaxy_, _galaxyadmin_, _sysadmin_, _slurm_ and _docker_) with tasks in [tasks/users_groups.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/users_groups.yml) and configurations in [`group_vars/global.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/group_vars/global.yml#L1-L41)).
+
+
+[miscellaneous tasks](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/system.yml#L37-L38) in [`tasks/system.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/system.yml) to [install some scripts] (https://github.com/usegalaxy-no/infrastructure-playbook/blob/0abb44904270a6ea685d02e15d4a0a20c0ff2ba8/env/common/tasks/system.yml#L1-L26) used by Telegraf
+
+
 
 ## slurm.yml
 
