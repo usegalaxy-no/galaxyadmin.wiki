@@ -124,11 +124,29 @@ We have [configured the NGINX role](https://github.com/usegalaxy-no/infrastructu
 
 
 ### CVMFS
-The Galaxy community has set up [CVMFS](https://cernvm.cern.ch/fs/) servers to share a large number of [reference datasets](http://datacache.galaxyproject.org/), including full genome sequences for several standard model organisms and corresponding indexes for many popular sequence mapping tools. Installing and configuring a CVMFS client on any machine allows this repository to be mounted locally as a read-only FUSE file system under `/cvmfs/data.galaxyproject.org/`. Files and metadata are fetched on-the-fly (and only when needed) using the HTTP protocol, and then stored in a small local cache behind the scenes. This gives the appearance of having direct access to a large file repository (>4 TB) on the local machine without actually spending lots of resources.
+The Galaxy community has set up [CVMFS](https://cernvm.cern.ch/fs/) servers to share a large number of [reference datasets](http://datacache.galaxyproject.org/), including full genome sequences for several standard model organisms and corresponding indexes for many popular sequence mapping tools. Installing and configuring a CVMFS client on any machine allows this repository to be mounted locally as a read-only FUSE file system under `/cvmfs/data.galaxyproject.org/`. Files and metadata are fetched on-the-fly (and only when needed) from the CVMFS server using the HTTP protocol and then stored in a small local cache behind the scenes. This gives the appearance of having direct access to a large file repository (>4 TB) on the local machine without actually spending lots of resources.
 
 CVMFS clients are installed on both the Main node (in the [`galaxy.yml` playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/galaxy.yml#L63)) and every Compute node (in the [`slurm.yml` playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/slurm.yml#L121)) using the [`galaxyproject.cvmfs`](https://github.com/galaxyproject/ansible-cvmfs) ansible role. 
 
 [Configuration in galaxy.yml](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/group_vars/galaxy.yml#L37)
+
+CVMFS configuration for Compute nodes in "group_vars/slurm.yml":
+https://github.com/usegalaxy-no/infrastructure-playbook/blob/e37cdcd8b36f503af0bc995333f194ee81eda5b7/env/common/group_vars/slurm.yml#L91-L108
+
+By setting the "galaxy_cvmfs_repos_enabled" variable to "config-repo" the "galaxyproject.cvmfs" role will automatically configure the CVMFS client with repositores for "data.galaxyproject.org" using a [config repository](https://cvmfs.readthedocs.io/en/stable/cpt-configure.html#the-config-repository) (files can be found under `/cvmfs/cvmfs-config.galaxyproject.org`)
+
+
+Also on the Main node: 
+https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L99-L134
+
+And on compute nodes ("slurm" hosts group): 
+https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L136-L240
+
+And on the Database node:
+https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L242-L277
+
+Both the Main node and Compute nodes run the command "cvmfs_config probe <repo>" against all the CVMFS repositories to check that they work
+https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L279-L298
 
 In addition to the , we have also set up our own Stratum 0 server on the Database node to host . This is done by the ['cvmfs-server.yml'](#cvmfs-serveryml) playbook described below.
 
@@ -149,6 +167,11 @@ The playbook also installs a [MySQL server](https://github.com/usegalaxy-no/infr
 ## ecc.yml
 
 ## cvmfsproxy.yml
+For clusters of nodes with CVMFS clients, the [CVMFS documentation](https://cvmfs.readthedocs.io/en/stable/cpt-squid.html) recommends setting up _two or more forward proxy servers_ to act as caching proxies. This will _"reduce the latency for the local worker nodes, which is critical for cold cache performance [and] also reduce the load on the Stratum 1 servers"_.
+
+The [`cvmfsproxy.yml`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/cvmfsproxy.yml) playbook [first](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L1) installs [Squid](http://www.squid-cache.org/) proxies on all the nodes in the "[cvmfsproxy](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/main/hosts#L15-L17)" hosts group (which currently contains the two NREC VMs "cvmfsproxy01.usegalaxy.no" and "cvmfsproxy02.usegalaxy.no" in our production setup).  It also [configures](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L99-L298) the other nodes running CVMFS clients to use these proxies by changing the  [`CVMFS_HTTP_PROXY`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/0f2cd5486dc4cbc4e1348e4654add6fe97e58ab1/env/common/cvmfsproxy.yml#L118-L134) directive in the `/etc/cvmfs/default.local` configuration file on these nodes to point to these proxies.
+
+
 
 ## cvmfs-server.yml
 
