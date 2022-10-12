@@ -10,7 +10,7 @@
        * [NeLS Galaxy customizations](#nels-galaxy-customizations)
        * [Galaxy Reports server](#galaxy-reports-server) 
     * [NGINX](#nginx)
-       * [SSL certificates](#ssl-certificates)
+       * [SSL settings and certificates](#ssl-settings-and-certificates)
     * [CVMFS](#cvmfs)
   * [database.yml](#databaseyml)
   * [system.yml](#systemyml)
