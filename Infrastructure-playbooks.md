@@ -38,6 +38,7 @@ The UseGalaxy.no services are split across multiple nodes with different purpose
 | Compute | **`slurm.usegalaxy.no`** + `nrec2.usegalaxy.no` | slurm |
 | Dynamic compute | `eccN.usegalaxy.no` <sub><sup>(_N_ is a number between 1 and 6?)</sup></sub>| slurm |
 | Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` | cvmfsproxy |
+| CVMFS Stratum 0 | `cvmfs0.usegalaxy.no`  (same as Database node!) |cvmfsstratum0servers | 
 
 ## Playbooks
 The `system.yml` playbook performs general tasks that should be applied to all nodes irrespective of their intended purpose.
