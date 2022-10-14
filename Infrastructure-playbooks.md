@@ -40,6 +40,8 @@ The UseGalaxy.no services are split across multiple nodes with different purpose
 | Squid proxies | `cvmfsproxy01.usegalaxy.no` and `cvmfsproxy02.usegalaxy.no` | cvmfsproxy |
 | CVMFS Stratum 0 | `cvmfs0.usegalaxy.no`  (same as Database node!) |cvmfsstratum0servers | 
 
+![](https://github.com/usegalaxy-no/galaxyadmin/blob/main/images/usegalaxy_no_setup.png)
+
 ## Playbooks
 The `system.yml` playbook performs general tasks that should be applied to all nodes irrespective of their intended purpose.
 Most of the other playbooks, like `galaxy.yml`, `database.yml`, `slurm.yml` and `cvmfsproxy.yml`, target specific nodes (or host groups) and will set up all the services that are needed on those nodes. However, a few playbooks, like `ecc.yml`, `nga.yml` and `cvmfs-server.yml` only sets up a single service on a selected node.
