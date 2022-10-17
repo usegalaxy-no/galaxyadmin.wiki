@@ -1,5 +1,6 @@
 ### Problem: Jobs are queued but not starting (stuck in "queued" or "new" states)
 - Go to the [Jobs](https://usegalaxy.no/admin/jobs) admin page in Galaxy and check that the job dispatching is not _locked_ under Job Control.
+- Check the Slurm queue with the `squeue` command. If a job is listed as being in the "pending" state, it means that there is not enough cores or memory currently available to run the job. So, it will just have to wait until other jobs have completed first and enough resources have been released.
 - Check the status of the compute nodes with `sinfo`. If a node is in the _drained_ or _down_ states, it will not start any new jobs. You can undrain a node with the command: `sudo` `scontrol update nodename=XXX state=resume`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no"). 
 - There could be other problems with Slurm as well. Check out this [troubleshooting guide](https://slurm.schedmd.com/troubleshoot.html)
 - Check that the directory "/srv/galaxy/server/dependencies" has file rights `drwxr-xr-x` (755). If this is not the case, you will have to change it with `chmod 755 /srv/galaxy/server/dependencies`. (We also have a cron-job which will set these files rights regularly if they are wrong)
