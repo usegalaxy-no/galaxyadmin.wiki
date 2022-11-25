@@ -28,7 +28,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - Restarting the Slurm Controller (or even the Slurm Database) service on the main node (`usegalaxy.no`) can sometimes help: `sudo systemctl restart slurmctl` (and `sudo systemctl restart slurmdbd`). This should not affect running jobs.
 - Look into the logs to see if that can point you in the right direction. The logs can be found in `/var/log/slurm/`. Check both on the main node and the compute node.
 - Make sure the IP-address for the compute node is correct in `etc/slurm/slurm.conf` 
-- Make sure that both the main node, which is running the Slurm controller (`usegalaxy.no`), and the compute node have identical copies of the `etc/slurm/slurm.conf` file. If these differ it could cause problems. 
+- Make sure that both the main node, which is running the Slurm controller (`usegalaxy.no`), and the compute node have identical copies of the `etc/slurm/slurm.conf` file. If these differ it could cause problems. (Note: on all nodes, this file should now have been replaced with a symlink pointing to `/srv/galaxy/slurm/slurm.conf` to ensure all nodes use the same configuration.)
 - Have a look at the [Slurm troubleshooting guide](https://slurm.schedmd.com/troubleshoot.html).
 
 ### Problem: A tool that has worked previously suddenly does not work anymore
