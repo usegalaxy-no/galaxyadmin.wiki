@@ -35,8 +35,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - If the job goes directly from a queued state to an error state without "running" in between, or if no informative error message is given, there could be something wrong with the compute node the job was assigned to. Try to _drain_ that node to force all new jobs to run on other nodes instead: `sudo scontrol update nodename=XXX state=drain reason=issues`, where XXX is the name of the node (e.g. "slurm.usegalaxy.no" or "ecc2.usegalaxy.no").
 
 ### Problem: import/export of histories between UseGalaxy.no and NeLS Storage does not work
-If you are using the old NGA-based operations: 
-- Check that both the NGA Master and 2 NGA Runner processes are running with: `systemctl list-units --type service | grep nga`. If some of these are not running, restart them with `sudo systemctl restart nga-master`, `sudo systemctl restart nga-runner@1` and `sudo systemctl restart nga-runner@2`, respectively.
+- If you are using the old NGA-based operations: Check that both the NGA Master and 2 NGA Runner processes are running with: `systemctl list-units --type service | grep nga`. If some of these are not running, restart them with `sudo systemctl restart nga-master`, `sudo systemctl restart nga-runner@1` and `sudo systemctl restart nga-runner@2`, respectively.
 
 ### Problem: The whole Galaxy page is blank (but it seems to have been loaded)
 - There could be problems loading the static resources (javascript and CSS) that are needed to dynamically generate the page contents after it has been loaded. Check the network log in your browser to see if some files return HTTP errors
