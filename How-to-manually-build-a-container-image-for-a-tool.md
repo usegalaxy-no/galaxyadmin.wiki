@@ -28,7 +28,13 @@ The `planemo mull` command will create the Docker image and place it somewhere o
 ```bash
 docker image list
 ```
-To convert the Docker image to a Singularity image, you first have to export the Docker image to a tarball file:
+Afterwards, you must convert it into a Singularity image, as described below.
+
+### Tips
+* If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes a package may be broken in one channel but work in another.
+
+# Converting a Docker image into a Singularity image
+To convert a Docker image into a Singularity image, you first have to export the Docker image to a tarball file:
 
 ```bash
 docker save <imageID> -o dockerimagefile.tar
@@ -45,9 +51,6 @@ You can manually check that the container works by running the tool command insi
 ```bash
 singularity exec /path/to/container/image <command>
 ```
-
-### Tips
-* If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes a package may be broken in one channel but work in another.
 
 # Building a container from a Conda environment
 If you are able to create a functioning Conda environment to run the tool on one machine, you can create a Singularity container from that environment.
