@@ -34,15 +34,22 @@ Afterwards, you must convert it into a Singularity image, as described below.
 * If the container is not built properly, try specifying the `--conda_channels` in a different order (or using fewer channels). Sometimes a package may be broken in one channel but work in another.
 
 # Converting a Docker image into a Singularity image
-To convert a Docker image into a Singularity image, you first have to export the Docker image to a tarball file:
+If the Docker image exists in a public repository, you can pull it and convert it into a Singularity image with a single command:
+
+```bash
+singularity build <singularityImageFilename> docker://<url-to-docker-image>
+```
+
+If you only have the Docker image on your local machine, you first have to export the Docker image to a tarball file:  
+(Tip: You can find the image ID with `docker image list`)
 
 ```bash
 docker save <imageID> -o dockerimagefile.tar
 ```
-Then you can run the following command to convert it to a Singularity image file (assuming you have Singularity installed also)
+Then you can run the following command to convert it to a Singularity image file:
 
 ```bash
-singularity build <singularityImageName> docker-archive://dockerimagefile.tar
+singularity build <singularityImageFilename> docker-archive://dockerimagefile.tar
 ```
 
 Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site), and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember to also change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands) and also the file access rights, if necessary.
