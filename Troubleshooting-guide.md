@@ -41,6 +41,9 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - If the tool error looks something like this: `FATAL:   Unable to handle docker://.... uri: while building SIF from layers: ...: no space left on device`, it means that the Singularity container creation step has failed because there was not enough disk space. You can try building the container manually while pointing the environment variables `SINGULARITY_CACHEDIR` and `SINGULARITY_TMPDIR` (or `APPTAINER_CACHEDIR` and `APPTAINER_TMPDIR`) to a location with more space. If the problem reoccurs many times, we should consider [changing these permanently](https://github.com/usegalaxy-no/infrastructure-playbook/blob/ac040e9c577d73b862d018003408f510cb41fe0e/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml#L34-L37).
 - For other problems, consult our [tool troubleshooting flowchart](https://docs.google.com/document/d/1MztcGyVTw8hD7Cn5jmXb8CN6tv1zX85CWhy-RwNUUTY)
 
+### Problem: A tool needs more memory or CPU than it is currently provided
+- You can configure the amount of memory and cores each tool is allotted in the file `/srv/galaxy/dynamic_rules/usegalaxy/tool_destinations.yaml`. Changes require a restart of the Galaxy server with `sudo systemctl restart galaxy`.
+
 ### Problem: import/export of histories between UseGalaxy.no and NeLS Storage does not work
 - If you are using the old NGA-based operations: Check that both the NGA Master and 2 NGA Runner processes are running with: `systemctl list-units --type service | grep nga`. If some of these are not running, restart them with `sudo systemctl restart nga-master`, `sudo systemctl restart nga-runner@1` and `sudo systemctl restart nga-runner@2`, respectively.
 
