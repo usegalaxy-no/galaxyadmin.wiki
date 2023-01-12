@@ -75,7 +75,7 @@ sysadmin@usegalaxy ~ $ sudo scontrol release <jobID>
 ```
 
 The `requeue` command will put a running, suspended or finished job back into _pending_ state, so it will execute again when resources become available.
-(Note that the job may not start right away even if resources are available, if the 'BeginTime' of the job is in the future. You can check this attribute with `scontrol show job <jobID>`)
+(Note that the job may not start right away even if resources are available, if the 'EligibleTime' of the job is in the future. You can check this attribute with `scontrol show job <jobID>`)
 
 ```bash
 sysadmin@usegalaxy ~ $ sudo scontrol requeue <jobID>
