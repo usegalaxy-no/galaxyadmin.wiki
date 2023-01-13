@@ -5,7 +5,7 @@ To add a new Server Alert, log in as "sysadmin" to the usegalaxy server with SSH
 `/srv/galaxy/server/static/server_alerts.json`
 
 This file defines the current Server Alerts as a list of JSON objects. You can modify and reuse one of the existing alerts or just add new ones to the list.
-```json
+```
 [
   {
     "title" : "Server Maintenance Alert",
