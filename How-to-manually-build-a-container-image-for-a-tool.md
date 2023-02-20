@@ -1,4 +1,4 @@
-> :warning: Before you start building your own container for a tool, it could be wise to check if a suitable container already exists in some public repository, such as [BioContainers](https://biocontainers.pro) (mirrored in the [singularity.galaxyproject.org](http://datacache.galaxyproject.org/singularity/) CVMFS repository)
+> :warning: **NOTE:** Before you start building your own container for a tool, it could be wise to check if a suitable container already exists in some public repository, such as [BioContainers](https://biocontainers.pro) (mirrored in the [singularity.galaxyproject.org](http://datacache.galaxyproject.org/singularity/) CVMFS repository)
 
 # Building a container image with Planemo
 If the tool's requirements are available in Conda but the container building step fails in Galaxy, you can try to build the container manually. The most convenient way to do this is with the help of [Planemo](https://planemo.readthedocs.io/en/latest/). If you have access to Docker on your own machine, you can install Planemo there, but Planemo has also been installed in the home directory of the SysAdmin user on `test.usegalaxy.no` (note that it may fail here if you run out of disk space):
@@ -57,6 +57,19 @@ Give the Singularity image file the [proper name expected by Galaxy](How-to-find
 You can manually check that the container works by running the tool command inside it. You can find the tool command from the tool wrapper. 
 ```bash
 singularity exec /path/to/container/image <command>
+```
+### Fixing a tool that requires a Docker image
+Sometimes a tool can fail because it lists a Docker container as its requirement, and we are currently not able to run Docker containers directly. E.g.:
+```xml
+<requirements>
+    <container type="docker">labsyspharm/basic-illumination:1.0.3</container>
+</requirements>
+```
+The easiest (albeit a bit _hackish_) way to fix this is to convert the Docker image into a Singularity image (as described above), and then modify the installed tool wrapper directly to use the Singularity image instead. To do this, find the [location of the wrapper file](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-find-the-tool-wrapper-for-a-particular-tool#on-usegalaxyno) and change the _type_ property of the `<container>` element from "docker" to "singularity". Then replace the Docker URL within the container element with the _full path_ to the Singularity image file. It does not really matter what you name the Singularity file in this case, but it is advisable to use the same name as the original image. You need to restart Galaxy for the changes to take effect.
+```xml
+<requirements>
+    <container type="singularity">/srv/galaxy/containers/singularity/basic-illumination:1.0.3</container>
+</requirements>
 ```
 
 # Building a container from a Conda environment
