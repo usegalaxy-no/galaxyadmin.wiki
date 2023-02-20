@@ -4,5 +4,5 @@ If you just want to inspect the wrapper for a tool to see how it works and debug
 
 
 ## On UseGalaxy.no
-If you want to view the actual tool wrapper files installed on UseGalaxy.no, they can be found in the directory `/srv/galaxy/var/shed_tools/`.
-These are organized in subdirectories sorted first by _toolshed name_, (with subdir `repos`), then _owner_ (creator of repository), _tool name_ and finally _revision_.
+If you want to view the actual tool wrapper files installed on UseGalaxy.no, they can be found under the directory `/srv/galaxy/var/shed_tools/`.
+They are organized in subdirectories sorted first by _toolshed name_, (with subdir `repos`), then _owner_ (creator of repository), _tool name_ and finally _revision_.
