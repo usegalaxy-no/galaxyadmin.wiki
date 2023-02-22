@@ -52,7 +52,8 @@ Then you can run the following command to convert it to a Singularity image file
 singularity build <singularityImageFilename> docker-archive://dockerimagefile.tar
 ```
 
-Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site), and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. Remember to also change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands) and also the file access rights, if necessary.
+Give the Singularity image file the [proper name expected by Galaxy](How-to-find-the-container-for-a-particular-tool#1-finding-the-container-name-from-the-biocontainers-web-site), and place it in the directory `/srv/galaxy/containers/singularity/mulled/`. :warning: **WARNING**: If the name of the file is on a form not expected by Galaxy, it could cause _all_ tools to malfunction! (Ref: [issue #82](https://github.com/usegalaxy-no/galaxyadmin/issues/82)).
+Remember to also change the owner and group of the file to "galaxy" (with "chown" and "chgrp" commands) and also the file access rights, if necessary.
 
 You can manually check that the container works by running the tool command inside it. You can find the tool command from the tool wrapper. 
 ```bash
@@ -65,7 +66,7 @@ Sometimes a tool can fail because it lists a Docker container as its requirement
     <container type="docker">labsyspharm/basic-illumination:1.0.3</container>
 </requirements>
 ```
-The easiest (albeit a bit _hackish_) way to fix this is to convert the Docker image into a Singularity image (as described [above](#converting-a-docker-image-into-a-singularity-image)), and then modify the installed tool wrapper directly to use the Singularity image instead. To do this, find the [location of the wrapper file](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-find-the-tool-wrapper-for-a-particular-tool#on-usegalaxyno) and change the _type_ property of the `<container>` element from "docker" to "singularity". Then replace the Docker URL within the container element with the _full path_ to the local Singularity image file. It does not really matter what you name the Singularity file in this case, but it is advisable to use the same name as the original image. You need to restart Galaxy for the changes to take effect.
+The easiest (albeit a bit _hackish_) way to fix this is to convert the Docker image into a Singularity image (as described [above](#converting-a-docker-image-into-a-singularity-image)), and then modify the installed tool wrapper directly to use the Singularity image instead. To do this, find the [location of the wrapper file](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-find-the-tool-wrapper-for-a-particular-tool#on-usegalaxyno) and change the _type_ property of the `<container>` element from "docker" to "singularity". Then replace the Docker URL within the container element with the _full path_ to the local Singularity image file. It does not really matter what you name the Singularity file in this case, but it is advisable to use the same name as the original image. (**NB!** If you place the image file in the `/srv/galaxy/containers/singularity/mulled/` directory, the filename must be in a format expected by Galaxy, or else _all tools_ will [malfunction](https://github.com/usegalaxy-no/galaxyadmin/issues/82)!). You need to restart Galaxy for the changes to take effect.
 ```xml
 <requirements>
     <container type="singularity">/srv/galaxy/containers/singularity/basic-illumination:1.0.3</container>
