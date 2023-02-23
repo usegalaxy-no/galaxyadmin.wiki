@@ -47,7 +47,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - For other problems, consult our [tool troubleshooting flowchart](https://docs.google.com/document/d/1MztcGyVTw8hD7Cn5jmXb8CN6tv1zX85CWhy-RwNUUTY)
 
 ### Problem: A tool needs more memory or CPU than it is currently provided
-- You can configure the amount of memory and cores each tool is allotted in the file `/srv/galaxy/dynamic_rules/usegalaxy/tool_destinations.yaml`. Changes require a restart of the Galaxy server with `sudo systemctl restart galaxy`.
+- You can configure the amount of memory and cores each tool is allotted by following [this documentation](How-to-specify-CPU-and-memory-requirements-for-a-tool).
 
 ### Problem: import/export of histories between UseGalaxy.no and NeLS Storage does not work
 - If you are using the old NGA-based operations: Check that both the NGA Master and 2 NGA Runner processes are running with: `systemctl list-units --type service | grep nga`. If some of these are not running, restart them with `sudo systemctl restart nga-master`, `sudo systemctl restart nga-runner@1` and `sudo systemctl restart nga-runner@2`, respectively.
