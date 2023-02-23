@@ -1,3 +1,5 @@
+:point_right: Note that the Galaxy training network has also published their own [troubleshooting guide](https://training.galaxyproject.org/training-material/topics/admin/tutorials/troubleshooting/slides-plain.html)!
+
 ### Problem: Jobs are queued but not starting (stuck in "queued" or "new" states)
 - Go to the [Jobs](https://usegalaxy.no/admin/jobs) admin page in Galaxy and check that the job dispatching is not _locked_ under Job Control.
 - Check the Slurm queue with the `squeue` command. If a job is listed as being in the "pending" state, it means that there is not enough cores or memory currently available to run the job. So, it will just have to wait until other jobs have completed first and enough resources have been released.
