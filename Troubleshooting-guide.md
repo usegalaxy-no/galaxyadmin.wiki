@@ -58,7 +58,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - There could be problems loading the static resources (javascript and CSS) that are needed to dynamically generate the page contents after it has been loaded. Check the network log in your browser to see if some files return HTTP errors
 - One of the disc partitions on the server may be full (check with `df -h`)
 
-### Problem: Galaxy has crashed and does not start up correctly.
+### Problem: Galaxy has crashed and does not start up correctly
 - Check the logs for problems with `sudo journalctl -u galaxy`. Add the `-e` flag to see the last messages (using `-n <N>` to control how many lines to see) or `-f` to follow while the log is being updated.
 - If the log complains about `No usable temporary directory found in ['/tmp', '/var/tmp' ...]`, the disk may be full. Check with `df -h` and remove unnecessary files to free up space (especially log files in `/var/log` and other temporary files).
 
