@@ -74,12 +74,14 @@ If a job fails on a node, it can be "held" by Slurm rather than being queued on 
 sysadmin@usegalaxy ~ $ sudo scontrol release <jobID>
 ```
 
-The `requeue` command will put a running, suspended or finished job back into _pending_ state, so it will execute again when resources become available.
-(Note that the job may not start right away even if resources are available, if the 'EligibleTime' of the job is in the future. You can check this attribute with `scontrol show job <jobID>`)
+The `requeue` command will put a running, suspended or finished job back into a _pending_ state, so it will execute again when resources become available. If some jobs are taking unexpectedly long to complete and you suspect it might be caused by issues with the compute node, you can _drain_ the node and _requeue_ the job to start it on another node instead. (Note that the job may not start right away even if resources are available, if the 'EligibleTime' of the job is in the future. You can check this attribute with `scontrol show job <jobID>`). 
 
 ```bash
 sysadmin@usegalaxy ~ $ sudo scontrol requeue <jobID>
 ```
+
+If a user has submitted lots of big jobs that are hogging all the resources on the compute backend, you can use `requeuehold` to remove some of them from the cluster and place them back in a _pending_ state. The jobs will not be started until you explicitly _release_ them at a later time. 
+
 
 ### squeue
 The `squeue` command shows information about jobs located in the Slurm scheduling queue, including currently running jobs and jobs still waiting to be run.
