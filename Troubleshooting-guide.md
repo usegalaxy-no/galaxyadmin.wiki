@@ -26,6 +26,10 @@
 - First make absolutely sure that the job/process is not running at all, and that it's not just taking a long time to complete. 
 - If no other jobs are running on the same compute node, you should take down the node with `sudo scontrol update nodename=XXX state=down reason=hang_proc` and then bring it back up again with `sudo scontrol update nodename=XXX state=resume`. If there are other jobs still running on the same node, you should _drain_ the node first and wait for these jobs to complete before you take down the node. [[Ref: Slurm Troubleshooting guide](https://slurm.schedmd.com/troubleshoot.html#completing)]
 
+### Problem: A user has submitted a lot of jobs and is hogging the entire compute cluster
+- You can (temporarily) stop a running job with `sudo systemctl requeuehold <jobid>`. It will be placed back in a _pending_ state, so it can be run later instead, but not until you explicitly _release_ it from its hold with  `sudo systemctl release <jobid>`.
+- If a job has not started yet because it is waiting for resources to become available, you can prevent it from starting with `sudo systemctl hold <jobid>`. It will not start until you _release_ it.  
+
 ### Problem: One of the compute nodes is not responding
 If you run the `sinfo` command and a node has a star behind its state, e.g. `idle*`, it means that the node is not responding and will not be assigned jobs.
 - Try `ping`ing the node to see if it responds, or log in to the node with SSH. If that does not work, there is something wrong with the node itself or the network. If the node can be accessed normally, there is something wrong with Slurm or the Slurm configuration.
