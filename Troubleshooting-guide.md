@@ -59,7 +59,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - Log into the node that the tool was running on and try to list or access the files in `/cvmfs/data.galaxyproject.org` or `/cvmfs/data.usegalaxy.no`.
 - If that doesn't work, try probing the repositories with `sudo cvmfs_config probe data.galaxyproject.org` or `sudo cvmfs_config probe data.usegalaxy.no`.
 - If that doesn't work either, try to restart "autofs" with `sudo systemctl restart autofs`.
-- And if that also fails, check that the disks are not full with `df -h`. If the '/var' partition is full, this can cause trouble for CVMFS. Delete some log files in `/var/log/` to free up space.
+- And if that also fails, check that the disks are not full with `df -h`. If the `/var`-partition (or root-partition `/`) is full, it can cause trouble for CVMFS. Delete some log files in `/var/log/` to free up space.
 - If the output from the `df -h` command contains lines like this: `df: ‘/cvmfs/data.usegalaxy.no’: Transport endpoint is not connected`, you can try to manually unmount the CVMFS file systems with `sudo fusermount -uz /cvmfs/data.galaxyproject.org; sudo fusermount -uz /cvmfs/data.usegalaxy.no` and the reload the CVMFS configuration with `sudo cvmfs_config reload`. Check with `ls /cvmfs/data.galaxyproject.org` afterwards.
 
 ### Problem: A tool needs more memory or CPU than it is currently provided
