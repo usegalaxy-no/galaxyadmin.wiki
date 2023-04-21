@@ -2,3 +2,6 @@ You can configure the amount of memory and cores each tool is allotted in the fi
 
 ### How to force a tool to run on a specific compute node
 This is not possible at the moment...
+
+### How to force a tool to run on the "local" node
+If you are having trouble running a tool on the Slurm cluster nodes, you can force it to run on the "main" node instead, i.e. the same VM that runs Galaxy itself. Note that this is not usually recommended, since it will steal resources from the other services running on that node.
