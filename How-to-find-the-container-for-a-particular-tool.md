@@ -29,18 +29,12 @@ See the `util.py` file for more information, if necessary. The container name sh
 
 ## 3. Finding the container name with a new script
 
-A simple Python-script has been created in `/home/sysadmin/find_container_id.py` to simplify the process described above. It just takes the tool-wrapper XML-file containing the requirements as input, and it will output a list of the requirements found in the wrapper plus the (mulled) name of the resulting container. Note that the requirements may be placed in a separate macros-file rather than in the main tool wrapper file, so you should check first that you are supplying the correct file.
+A simple Python-script has been created in `/usr/local/bin/find_container_id.py` to simplify the process described above. It just takes the tool-wrapper XML-file containing the requirements as input, and it will output a list of the requirements found in the wrapper plus the (mulled) name of the resulting container. If the location of the script is in your $PATH (and it should be), you can execute it with the command:
 
 ```bash
-source /srv/galaxy/venv/bin/activate
-python find_container_id.py <tool_wrapper.xml>
+find_container_id.py <tool_wrapper.xml>
 ```
-The actual name of the final container may include extra suffixes (e.g. `-0`) which are not reported by this script, but at least it will point you in the right direction.
 
-Sometimes, the version of a package is specified in the requirements by referring to a macro-token. If this is the case, you must first inspect the macros-file to find the values for these tokens and supply them as extra arguments on the command line. E.g.:
+(When run this way, the script will be executed by the Python version included in Galaxy's virtual environment. This is necessary for it to function, since it relies on certain dependencies that are included in Galaxy).
 
-```bash
-source /srv/galaxy/venv/bin/activate
-python find_container_id.py <tool_wrapper.xml> @TOOL_VERSION@=2.4
-```
 
