@@ -35,6 +35,6 @@ A simple Python-script has been created in `/usr/local/bin/find_container_id.py`
 find_container_id.py <tool_wrapper.xml>
 ```
 
-(When run this way, the script will be executed by the Python version included in Galaxy's virtual environment. This is necessary for it to function, since it relies on certain dependencies that are included in Galaxy).
+When run this way, the script will be executed by the Python version included in Galaxy's virtual environment. This is necessary for it to function, since it relies on certain dependencies that are included in Galaxy.
 
 
