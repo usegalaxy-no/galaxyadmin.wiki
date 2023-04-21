@@ -14,7 +14,8 @@
 - [How to manually build a container image for a tool](How-to-manually-build-a-container-image-for-a-tool)
 - [How to update the default container](How-to-edit-the-default-container)
 - [How to force a tool to use Conda, and not Singularity](How-to-force-conda)
-- [How to specify that a tool has certain CPU or memory requirements or force a tool to run on a specific compute node](How-to-specify-CPU-and-memory-requirements)
+- [How to specify that a tool has certain CPU or memory requirements](How-to-specify-CPU-and-memory-requirements-for-a-tool)
+- [How to force a tool to run on a specific compute node](How-to-specify-CPU-and-memory-requirements-for-a-tool)
 
 ## Reference data and CVMFS
 - [How to add local reference data](Local-reference-datasets)
