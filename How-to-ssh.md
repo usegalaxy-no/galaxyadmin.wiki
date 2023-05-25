@@ -25,6 +25,8 @@
 * `test.usegalaxy.no`  (Galaxy server and NginX web proxy)
 * `db.test.usegalaxy.no` aka `data.test.usegalaxy.no` (Postgres database and local CVMFS)
 * `slurm.test.usegalaxy.no`  (Compute node)
+* `eccN.test.usegalay.no`  (dynamic compute nodes in NREC)
+* `cvmfsproxy01.test.usegalaxy.no` and `cvmfsproxy02.test.usegalaxy.no` (Squid caching proxies for CVMFS)
 
 ## The users
 It is possible to login as one of the following OS users (if your SSH key has been added for that user [[Howto?](How-to-grant-SSH-access-to-the-servers)])
