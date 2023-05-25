@@ -4,6 +4,7 @@
 * Only key based ssh login is allowed.
 * Your public key needs to be entered into the playbook so it will be installed as a valid key for the 'galaxyadmin' or 'sysadmin' user on the different relevant hosts (both in the test stack and the prod stack)
   * Contact another admin to have your key added.
+  * If you don't already have a public key in `~/.ssh/id_rsa.pub` on your local machine, you can use the `ssh-keygen` command to create a new key pair, as [described here](https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key)
 
 ## How to connect example
 * First do `ssh galaxyadmin@test.usegalaxy.no` (or alternatively use the -i option to specify the exact private key you should connect with. Can also be configured in your .ssh/config file so you don't have to specify it each time).
