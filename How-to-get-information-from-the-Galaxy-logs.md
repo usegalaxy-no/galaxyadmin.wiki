@@ -5,7 +5,7 @@ To see the log, login to the server with SSH and become the galaxy user [[Howto?
 ```bash
 journalctl -u galaxy
 ```
-If you are not the "galaxy" user, you may have to run the command as `sudo`.
+If you are not the "galaxy" user, you may have to run the command with `sudo`.
 
 You can navigate the log using space bar to show the next page, arrow keys to move up or down one line, and PageUp/PageDown to move a full page up or down. Press "Q" to exit the viewer.
 
