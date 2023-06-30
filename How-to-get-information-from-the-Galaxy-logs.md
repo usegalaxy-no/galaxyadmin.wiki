@@ -11,6 +11,10 @@ You can also show the last page of the log directly with the command
 ```bash
 journalctl -u galaxy -e
 ```
+This will only show a limited number of lines. But you can ask for more with the `-n` option.
+```bash
+journalctl -u galaxy -e -n <number of lines to include>
+```
 
 "Follow mode" will display new lines dynamically as they are added to the log 
 ```bash
