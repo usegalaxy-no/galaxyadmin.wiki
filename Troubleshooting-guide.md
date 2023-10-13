@@ -87,3 +87,6 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 
 ### Problem: The Galaxy Reports server just shows a blank page when you click on a Job ID number to show more information about a job
 - This will typically happen after upgrading Galaxy. A simple restart of the Reports server with `sudo systemctl restart galaxy-reports` should fix it.
+
+### Problem: An NREC compute node is unable to access the internet
+- There are several layers of firewalls in NREC. In addition to configuring the firewall on the compute node itself (which is done by our [Ansible playbook] https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/firewall.yml)), you must also add the node to a [security group](https://uh-iaas.readthedocs.io/security-groups.html) that allows internet access via the NREC administration interface.
