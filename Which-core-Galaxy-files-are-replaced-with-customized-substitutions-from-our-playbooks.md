@@ -11,7 +11,7 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 
   The original purpose of this file was to fix a faulty implementation of "history options menu" webhooks, which originally did not work at all in Galaxy. We use these webhooks to add options for importing and exporting histories between Galaxy and NeLS Storage to the history options menu. The fix has since been [incorporated into Galaxy](https://github.com/galaxyproject/galaxy/pull/10949), so this file is not strictly needed anymore. However, we still keep it around just to be able to change the "Webhooks" section header on [line 196](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/client/options-menu.js#L196) to "NeLS Storage", which is a bit more informative for our use.
 
-* [`client/src/components/login/Login.vue`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/Login.vue)
+* [`client/src/components/login/Login.vue`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/Login.vue) (renamed to `LoginForm.vue` in v22.05. Parent directory renamed to `Login` in v23.0)
 
   This [Vue](https://vuejs.org/) template defines the login page (although some of the functionality has since been moved to other files). We have modified this file in order to disable the login form for "regular Galaxy users" (that are registered in Galaxy's internal database) and to force everyone to log in with FEIDE or NeLS ID instead. Some informative welcome text and images have also been added to the page in the latest version.
 
@@ -21,7 +21,7 @@ For the old NeLS Galaxies, we made a fork of the Galaxy codebase in order to inc
 
 ### Extra files that don't replace existing files but are added alongside
 
-* [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2)
+* [`{{ galaxy_venv_dir }}/lib/python3.6/site-packages/social_core/backends/nels.py`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/templates/galaxy/auth/nels.py.j2) (Python version changed to 3.7 with Galaxy v22.01)
 
   This file is added to the [`social-auth-core`](https://github.com/python-social-auth/social-core) Python package which is required by Galaxy and installed in the virtual environment. The file defines a class for our NeLS OIDC authorization backend, which is referenced by the file "lib/galaxy/authnz/psa_authnz.py" (see above). It is an Ansible template file where the OIDC endpoint URL is defined with a variable, which allows us to use different endpoints for test and production setups.
 
