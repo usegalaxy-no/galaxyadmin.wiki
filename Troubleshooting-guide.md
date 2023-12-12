@@ -91,3 +91,6 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 
 ### Problem: An NREC compute node is unable to access the internet
 - There are several layers of firewalls in NREC. In addition to configuring the firewall on the compute node itself (which is done by our [Ansible playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/firewall.yml)), you must also add the node to a [security group](https://uh-iaas.readthedocs.io/security-groups.html) that allows internet access via the NREC administration interface.
+
+### Problem: Job handlers complain about ModuleNotFoundError: No module named 'usegalaxy'
+- The "usegalaxy" module is something that we have made ourselves, and it contains our _dynamic job dispatching rules_ that controls where and how various jobs are executed. It can be found in the directory "/srv/galaxy/dynamic_rules". Make sure that the PYTHONPATH environment variable for the job handler processes includes this directory.
