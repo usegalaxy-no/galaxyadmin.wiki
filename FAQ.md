@@ -33,3 +33,6 @@
 ## Fixing problems
 - [Troubleshooting guide](Troubleshooting-guide) 
 - How to restore the UseGalaxy.no server from backup
+
+## Miscellaneous
+- [How to manage our mailing list](How-to-manage-our-mailing-list)
