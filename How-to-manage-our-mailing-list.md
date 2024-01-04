@@ -1,0 +1,1 @@
+The mailing list for the UseGalaxy.no team is hosted by the Department of Informatics at UiO and can be managed on their web site: [https://sympa.uio.no/ifi.uio.no](https://sympa.uio.no/ifi.uio.no). You can always edit your own subscriptions from this page, but you need to be a registered admin to modify the UseGalaxy.no mailing list.
