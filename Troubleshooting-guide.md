@@ -94,3 +94,6 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 
 ### Problem: Job handlers complain about ModuleNotFoundError: No module named 'usegalaxy'
 - The "usegalaxy" module is something that we have made ourselves, and it contains our _dynamic job dispatching rules_ that controls where and how various jobs are executed. It can be found in the directory "/srv/galaxy/dynamic_rules". Make sure that the PYTHONPATH environment variable for the job handler processes includes this directory.
+
+### Problem: The [compute backend status page](https://usegalaxy.no/static/slurm_cluster_stats.html) suddenly reports zero job executions in the last week, even though I know that some jobs have been run. I also get an error message when running the command (alias) "list_jobs" on the main node.
+- This is usually due to a problem with the connection between the SlurmDB daemon running on the main node and the MySQL/MariaDB database that stores this information on the database node (db.[test.]usegalaxy.no). Look in the logs located in "/var/log/slurm/slurmdbd.log". Sometimes, the connection can be restored by running `sudo mysqladmin flush-hosts` on the DB-node followed by a restart of SlurmDBD on the main node with `sudo systemctl restart slurmdbd`.
