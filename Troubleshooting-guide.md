@@ -93,7 +93,7 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - There are several layers of firewalls in NREC. In addition to configuring the firewall on the compute node itself (which is done by our [Ansible playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/firewall.yml)), you must also add the node to a [security group](https://uh-iaas.readthedocs.io/security-groups.html) that allows internet access via the NREC administration interface.
 
 ### Problem: Job handlers complain about ModuleNotFoundError: No module named 'usegalaxy'
-- The "usegalaxy" module is something that we have made ourselves, and it contains our _dynamic job dispatching rules_ that controls where and how various jobs are executed. It can be found in the directory "/srv/galaxy/dynamic_rules". Make sure that the PYTHONPATH environment variable for the job handler processes includes this directory.
+- The "usegalaxy" module is something that we have made ourselves, and it contains our _dynamic job dispatching rules_ that controls where and how various jobs are executed. It can be found in the directory "/srv/galaxy/dynamic_rules/usegalaxy". Make sure that the PYTHONPATH environment variable for the job handler processes includes the parent directory "/srv/galaxy/dynamic_rules".
 
 ### Problem: The [compute backend status page](https://usegalaxy.no/static/slurm_cluster_stats.html) suddenly reports zero job executions in the last week, even though I know that some jobs have been run
 I also get an error message when running the command "list_jobs" on the main node (this is an alias for `sacct -u galaxy -X --format=JobID,JobName%30,Start,End,Elapsed,AllocCPUS,ReqMem,State,NodeList%20`).
