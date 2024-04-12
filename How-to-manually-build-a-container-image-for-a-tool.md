@@ -72,6 +72,40 @@ The easiest (albeit a bit _hackish_) way to fix this is to convert the Docker im
     <container type="singularity">/srv/galaxy/containers/singularity/basic-illumination:1.0.3</container>
 </requirements>
 ```
+# Installing additional packages into an existing container
+If you have a pre-built container for a specific tool but need to install additional packages into the container as well, you can do that with Conda.
+These containers do not normally include Conda already, and it might be difficult to download the Conda install script inside the containers.
+So, the easiest way to install Conda is to download the install script to your local machine first, import it into the container from your machine and then run the installation script.
+
+First download the Miniconda install script and rename it to "miniconda.sh" for simplicity (this example is on a Linux machine).
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-py38_4.12.0-Linux-x86_64.sh
+mv Miniconda3-py38_4.12.0-Linux-x86_64.sh miniconda.sh
+```
+
+Next, create a Singularity definition file named e.g. "image.def" and specify which existing image you want to base your new image on. The example below uses the container for the "Salmon" tool.
+Add the name of the Conda installation script to the `%files` section of the definition file. This will import the script into the container at the beginning of the build process. In the `%post` section, execute the installation script first, and then proceed to install the Conda packages as usual with `conda install`.
+
+```
+Bootstrap: docker
+From: combinelab/salmon:latest
+
+%files
+    miniconda.sh
+
+%post
+    bash miniconda.sh -b -p /opt/conda
+    /opt/conda/bin/conda install -c bioconda -c defaults -c conda-forge seqtk==1.3
+    /opt/conda/bin/conda install -c bioconda -c defaults -c conda-forge samtools==1.16.1
+    /opt/conda/bin/conda install -c bioconda -c defaults -c conda-forge vpolo==0.2.0
+    /opt/conda/bin/conda install -c bioconda -c defaults -c conda-forge pandas==1.5.2
+    /opt/conda/bin/conda install -c bioconda -c defaults -c conda-forge graphviz==3.0.0
+    /opt/conda/bin/conda install -c bioconda -c defaults -c conda-forge scipy=1.9.3
+```
+Build the container by running
+```bash
+sudo singularity build ContainerName.sif image.def
+```
 
 # Building a container from a Conda environment
 If you are able to create a functioning Conda environment to run the tool on one machine, you can create a Singularity container from that environment.
