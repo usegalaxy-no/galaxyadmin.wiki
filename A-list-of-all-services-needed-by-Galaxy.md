@@ -2,10 +2,27 @@
 
 |service|description|Ports|
 |-------|-----------|-----:|
-|galaxy-gunicorn|The Galaxy web application. Handles incoming that are relayed by the NGINX web proxy| |
-|galaxy-celery|Distributed task queue that performs small tasks for Galaxy that are not tool jobs| |
+|galaxy-gunicorn|The Galaxy web application. Handles incoming web requests from users (Galaxy clients) that are relayed by the NGINX web proxy| |
+|galaxy-celery|Distributed task queue that performs small tasks on behalf of Galaxy (not tool jobs)| |
 |galaxy-celery-beat|Celery's scheduler| |
-|galaxy-tusd|TusD handles uploads from the users' local machines| |
+|galaxy-tusd|TusD handles uploads from the users' local machines| 1080|
 |galaxy-handler@N|Galaxy job handlers. N is an integer between 0 and 1. These handlers do pre- and post-processing of jobs that are submitted to the Slurm cluster| |
-|NGINX|A web server that proxies several services on the main node, including the Galaxy web handlers (Gunicorn), Flower |80, 443 |
+|NGINX|A web server that proxies several services on the main node, including the Galaxy web handlers (Gunicorn), TusD, NGA, Flower, Jenkins |80, 443 |
+|slurmctld|The Slurm controller daemon that schedules jobs on the Slurm compute nodes | 6817 |
+|slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node| 6819 |
+|redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379|
 
+# db.usegalaxy.no
+
+|service|description|Ports|
+|-------|-----------|-----:|
+|PostgreSQL|The database that stores all the information needed by Galaxy. (Except the actual datasets which are stored as files under "/data/part0")| 5432|
+|RabbitMQ|An asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA  | 15672 (admin web page)|
+|Apache|A web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 5432|
+
+
+# compute nodes
+
+|service|description|Ports|
+|-------|-----------|-----:|
+|slurmd|The Slurm daemon that accepts tasks from the Slurm controller daemon on the main node, launches tasks on the compute node and monitors them| 6818|
