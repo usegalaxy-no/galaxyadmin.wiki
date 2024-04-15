@@ -34,7 +34,7 @@
 ## Fixing problems
 - [Troubleshooting guide](Troubleshooting-guide) 
 - [Playbooks troubleshooting guide](Playbooks-troubleshooting-guide)
-- [Tool problems troubleshooting guide](Playbooks-troubleshooting-guide)
+- [Tool problems troubleshooting flowchart](https://docs.google.com/document/d/1MztcGyVTw8hD7Cn5jmXb8CN6tv1zX85CWhy-RwNUUTY)
 - How to restore the UseGalaxy.no server from backup
 
 ## Miscellaneous
