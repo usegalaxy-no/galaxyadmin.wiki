@@ -1,3 +1,5 @@
+The tables below list all the services that are required by Galaxy on the different nodes. The list does not include services that are expected to be present on the servers anyway, such as regular network services, and services related to monitoring and other functions that are not strictly needed by Galaxy.
+
 # usegalaxy.no
 
 |service|description|Ports|
