@@ -2,7 +2,7 @@
 
 |service|description|Ports|
 |-------|-----------|-----:|
-|galaxy-gunicorn|The Galaxy web application. Handles incoming web requests from users (Galaxy clients) that are relayed by the NGINX web proxy| |
+|galaxy-gunicorn|[Gunicorm](https://gunicorn.org/) is the Galaxy web application server. It handles incoming web requests from users (Galaxy clients) that are relayed by the NGINX web proxy| |
 |galaxy-celery|[Celery](https://docs.celeryq.dev/en/stable/) is a distributed task queue that performs small tasks on behalf of Galaxy (not tool jobs)| |
 |galaxy-celery-beat|Celery's scheduler| |
 |galaxy-tusd|[TusD](https://github.com/tus/tusd?tab=readme-ov-file#tusd) handles uploads from the users' local machines| 1080|
