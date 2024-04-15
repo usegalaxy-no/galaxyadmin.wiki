@@ -15,6 +15,7 @@ The tables below list all the services that are required by Galaxy on the differ
 |slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node. Not strictly needed for Galaxy to function, but nice to have.| 6819, 3306 |
 |redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379|
 |flower|(_optional_) [Flower](https://flower.readthedocs.io/en/latest/) is a web interface for monitoring Celery clusters|5555|
+|cvmfs client| | |
 
 # db.usegalaxy.no
 
@@ -24,6 +25,7 @@ The tables below list all the services that are required by Galaxy on the differ
 |rabbitmq-server|[RabbitMQ](https://www.rabbitmq.com/) is an asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA.  | 5671 (AMQPS), 5672 (AMQP), 15672 (admin web page)|
 |httpd|An Apache web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 5432|
 |mariadb|A MariaDB (MySQL) database that stores Slurm job statistics on behalf of the Slurm Database daemon running on the main node. It is only used for this purpose and is not strictly needed by Galaxy | 3306|
+|cvmfs server| | |
 
 
 # compute nodes
@@ -31,3 +33,10 @@ The tables below list all the services that are required by Galaxy on the differ
 |service|description|Ports|
 |-------|-----------|-----:|
 |slurmd|The Slurm daemon that accepts tasks from the Slurm controller daemon on the main node, launches tasks on the compute node and monitors them| 6818|
+|cvmfs client| | |
+
+# Squid proxies
+
+|service|description|Ports|
+|-------|-----------|-----:|
+|squid|A [caching proxy](https://www.squid-cache.org/) that sits between the CVMFS clients on the compute nodes and the remote Stratum servers | 3128 (external requests), 3130 (ICP communication between siblings)|
