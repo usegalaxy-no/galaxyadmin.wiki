@@ -12,7 +12,7 @@
 |slurmctld|The Slurm controller daemon that schedules jobs on the Slurm compute nodes | 6817 |
 |slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node| 6819, 3306 |
 |redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379|
-|flower|[Flower](https://flower.readthedocs.io/en/latest/) is a web interface for monitoring Celery clusters|5555|
+|flower|(_optional_) [Flower](https://flower.readthedocs.io/en/latest/) is a web interface for monitoring Celery clusters|5555|
 
 # db.usegalaxy.no
 
