@@ -1,4 +1,4 @@
-Before Galaxy version 22.01, we had one Galaxy master process that started up all the web handler and job handler processes. Galaxy 22.01 introduced several new services (such as Celery and TusD) and also a new process manager called [Gravity](https://github.com/galaxyproject/gravity) to control them. Gravity in turn relied on [Supervisor](http://supervisord.org/) to start and stop the other processes. With version 23.0+, Gravity can either use Supervisor or [SystemD](https://systemd.io/) as the underlying process manager. On UseGalaxy.no, we are using the latter, and the services are now controlled directly by SystemD (with configuration files in "/etc/systemd/system"). Gravity is no longer run as a continuous service but is only invoked to make changes to the configurations of the other services.
+Before Galaxy version 22.01, we had one Galaxy master process that started up all the web handler and job handler processes. Galaxy 22.01 introduced several new services (such as [Celery](https://docs.celeryq.dev/en/stable/index.html) and [TusD](https://github.com/tus/tusd?tab=readme-ov-file#tusd)) and also a new process manager called [Gravity](https://github.com/galaxyproject/gravity) to control them. Gravity in turn relied on [Supervisor](http://supervisord.org/) to start and stop the other processes. With version 23.0+, Gravity can either use Supervisor or [SystemD](https://systemd.io/) as the underlying process manager. On UseGalaxy.no, we are using the latter, and the services are now controlled directly by SystemD (with configuration files in "/etc/systemd/system"). Gravity is no longer run as a continuous service but is only invoked to make changes to the configurations of the other services.
 
 Login to the usegalaxy.no server as "sysadmin" with SSH [[Howto?]](How-to-ssh) and run one of the following commands
 
@@ -10,9 +10,9 @@ sudo systemctl start|stop|restart <service-name>
 The services that are managed by Gravity are the following (they all have "galaxy-" prefix).   
 
 * `galaxy-gunicorn`  - Web handlers
-* `galaxy-celery`  - [Celery](https://docs.celeryq.dev/en/stable/index.html) is a distributed task queue performing small tasks that are not tool jobs
+* `galaxy-celery`  - Celery is a distributed task queue performing small tasks that are not tool jobs
 * `galaxy-celery-beat`  - Celery's scheduler
-* `galaxy-tusd`   - [TusD](https://github.com/tus/tusd?tab=readme-ov-file#tusd) is used for file uploads
+* `galaxy-tusd`   - TusD is used for file uploads
 * `galaxy-handler@N`  - Job handlers for tool jobs. N is an integer between 0 and 1. 
 
 Note that Galaxy also relies on lots of other services that are not part of Galaxy itself and are not managed by Gravity See [this page]() for a full list
