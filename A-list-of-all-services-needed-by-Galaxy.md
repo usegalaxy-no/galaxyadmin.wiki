@@ -6,7 +6,7 @@
 |galaxy-celery|[Celery](https://docs.celeryq.dev/en/stable/) is a distributed task queue that performs small tasks on behalf of Galaxy (not tool jobs)| |
 |galaxy-celery-beat|Celery's scheduler| |
 |galaxy-tusd|[TusD](https://github.com/tus/tusd?tab=readme-ov-file#tusd) handles uploads from the users' local machines| 1080|
-|galaxy-handler@N|Galaxy job handlers. N is an integer between 0 and 1. These handlers do pre- and post-processing of jobs that are submitted to the Slurm cluster| |
+|galaxy-handler@N|Galaxy job handlers. N is an integer between 0 and 1. These handlers perform pre- and post-processing of jobs that are submitted to the Slurm cluster| |
 |NGINX|A web server that proxies several services on the main node, including the Galaxy web handlers (Gunicorn), TusD, NGA, Flower, Jenkins |80, 443 |
 |slurmctld|The Slurm controller daemon that schedules jobs on the Slurm compute nodes | 6817 |
 |slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node| 6819, 3306 |
