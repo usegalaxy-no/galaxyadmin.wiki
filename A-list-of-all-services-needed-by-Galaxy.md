@@ -8,6 +8,7 @@
 |galaxy-tusd|[TusD](https://github.com/tus/tusd?tab=readme-ov-file#tusd) handles uploads from the users' local machines| 1080|
 |galaxy-handler@N|Galaxy job handlers. N is an integer between 0 and 1. These handlers perform pre- and post-processing of jobs that are submitted to the Slurm cluster| |
 |NGINX|A web server that proxies several services on the main node, including the Galaxy web handlers (Gunicorn), TusD, NGA, Flower, Jenkins |80, 443 |
+|NGA| The [NeLS Galaxy API](https://github.com/usegalaxy-no/nels-galaxy-api?tab=readme-ov-file#nels-galaxy-api--nga) service is 
 |slurmctld|The Slurm controller daemon that schedules jobs on the Slurm compute nodes | 6817 |
 |slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node| 6819, 3306 |
 |redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379|
@@ -18,7 +19,7 @@
 |service|description|Ports|
 |-------|-----------|-----:|
 |postgresql-10|The database that stores all the information needed by Galaxy. (Except the actual datasets which are stored as files under "/data/part0")| 5432|
-|rabbitmq-server|An asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA  | 15672 (admin web page)|
+|rabbitmq-server|[RabbitMQ](https://www.rabbitmq.com/) is an asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA.  | 5671 (AMQPS), 5672 (AMQP), 15672 (admin web page)|
 |httpd|An Apache web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 5432|
 |mariadb|A MariaDB (MySQL) database that stores Slurm job statistics on behalf of the Slurm Database daemon running on the main node | 3306|
 
