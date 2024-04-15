@@ -2,6 +2,7 @@
 - [How to access the server with SSH](How-to-ssh) 
 - [How to restart Galaxy](How-to-restart-Galaxy) 
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
+- [Which services are needed by Galaxy](A-list-of-all-services-needed-by-Galaxy)
 - [How to add a Server Alert on the welcome page](How-to-add-a-Server-Alert-on-the-welcome-page)
 - [Job management with Slurm](Job-management-with-Slurm)
 
