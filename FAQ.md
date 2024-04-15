@@ -33,6 +33,8 @@
 
 ## Fixing problems
 - [Troubleshooting guide](Troubleshooting-guide) 
+- [Playbooks troubleshooting guide](Playbooks-troubleshooting-guide)
+- [Tool problems troubleshooting guide](Playbooks-troubleshooting-guide)
 - How to restore the UseGalaxy.no server from backup
 
 ## Miscellaneous
