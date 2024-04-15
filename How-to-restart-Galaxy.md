@@ -15,7 +15,7 @@ The services that are managed by Gravity are the following (they all have "galax
 * `galaxy-tusd`   - TusD is used for file uploads
 * `galaxy-handler@N`  - Job handlers for tool jobs. N is an integer between 0 and 1. 
 
-Note that Galaxy also relies on lots of other services that are not part of Galaxy itself and are not managed by Gravity See [this page](#A-list-of-all-services-needed-by-Galaxy) for a full list
+Note that Galaxy also relies on [lots of other services](A-list-of-all-services-needed-by-Galaxy) that are not part of Galaxy itself and are not managed by Gravity.
 
 ### Starting, stopping and restarting all Galaxy services
 
