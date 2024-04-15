@@ -15,7 +15,7 @@ The services that are managed by Gravity are the following (they all have "galax
 * `galaxy-tusd`   - TusD is used for file uploads
 * `galaxy-handler@N`  - Job handlers for tool jobs. N is an integer between 0 and 1. 
 
-Note that Galaxy also relies on [lots of other services](A-list-of-all-services-needed-by-Galaxy) that are not part of Galaxy itself and are not managed by Gravity.
+Note that Galaxy also relies on [lots of other services](A-list-of-all-services-needed-by-Galaxy) that are not part of Galaxy itself and are not managed by Gravity. Most of these are managed by SystemD as well and can be controlled with the same commands as above.
 
 ### Starting, stopping and restarting all Galaxy services
 
@@ -25,3 +25,10 @@ The services listed above are grouped into a SystemD [target](https://www.freede
 sudo systemctl start|stop|restart galaxy.target
 ```
 
+### Checking the status of a service
+
+You can check the status of a SystemD service with this command:
+
+```bash
+sudo systemctl status <service-name>
+```
