@@ -30,7 +30,7 @@ The ports have codes indicates which servers that need access to that port:
 
 |service|description|Ports|
 |-------|-----------|-----:|
-|postgresql-10|The database that stores all the information needed by Galaxy. (Except the actual datasets which are stored as files under "/data/part0")| 5432 (`M,C?`)|
+|postgresql-10|The database that stores all the information needed by Galaxy (except the actual datasets which are stored as files under "/data/part0")| 5432 (`M,C?`)|
 |rabbitmq-server|[RabbitMQ](https://www.rabbitmq.com/) is an asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA.  | 5671 for AMQPS (`M,C?`), 5672 for AMQP (`?`), 15672 for admin web page (`I*`)|
 |httpd|An Apache web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 80 (`W`), 443 (`W`)|
 |mariadb|A MariaDB (MySQL) database that stores Slurm job statistics on behalf of the Slurm Database daemon running on the main node. It is only used for this purpose and is not strictly needed by Galaxy | 3306 (`M`)|
