@@ -1,5 +1,5 @@
 ## Galaxy administration
-- [How to access the server with SSH](How-to-ssh) 
+- [How to access the servers with SSH](How-to-ssh) 
 - [How to restart Galaxy and manage other services](How-to-restart-Galaxy) 
 - [How to get information from the Galaxy logs](How-to-get-information-from-the-Galaxy-logs)
 - [Which services are needed by Galaxy](A-list-of-all-services-needed-by-Galaxy)
