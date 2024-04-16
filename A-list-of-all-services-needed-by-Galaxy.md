@@ -48,4 +48,4 @@ The ports have codes indicates which servers that need access to that port:
 
 |service|description|Ports|
 |-------|-----------|-----:|
-|squid|A [caching proxy](https://www.squid-cache.org/) that sits between the CVMFS clients on the compute nodes and the remote Stratum servers | 3128 f or external requests (`M,C`), 3130 for ICP communication between siblings (`S`)|
+|squid|A [caching proxy](https://www.squid-cache.org/) that sits between the CVMFS clients on the compute nodes and the remote Stratum servers | 3128 for external requests (`M,C`), 3130 for ICP communication between siblings (`S`)|
