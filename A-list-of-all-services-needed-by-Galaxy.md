@@ -1,5 +1,13 @@
 The tables below list all the services that are required by Galaxy on the different nodes. The list does not include services that are expected to be present on the servers anyway, such as regular network services, and services related to monitoring and other functions that are not strictly needed by Galaxy.
 
+The ports have codes indicates which servers that need access to that port:
+- `I` : the port is only used internally on that server. `I*` means the service is proxied by a web server running on the same host
+- `M` : the port must be accessible from the Main node (usegalaxy.no)
+- `D` : the port must be accessible from the Database node (db.usegalaxy.no)
+- `C` : the port must be accessible from all the compute nodes
+- `S` : the port must be accessible from sibling Squid proxies
+- `W` : the port must be open to the world
+
 # usegalaxy.no
 
 |service|description|Ports|
@@ -12,7 +20,7 @@ The tables below list all the services that are required by Galaxy on the differ
 |NGINX|A web server that proxies several services on the main node, including the Galaxy web application (Gunicorn), TusD, NGA and Flower (and Jenkins?) |80 (`W`), 443 (`W`)|
 |NGA| The [NeLS Galaxy API](https://github.com/usegalaxy-no/nels-galaxy-api?tab=readme-ov-file#nels-galaxy-api--nga) service performs tasks that are specific to the NeLS-branded UseGalaxy.no server. It used to handle transfers of histories between UseGalaxy.no and NeLS Storage via the "nga-runner@N" services, but currently only the "nga-master" service is used to check if users have agreed to our Terms of Service. NGA is proxied by NGINX|8888 (`I*`)|
 |slurmctld|The Slurm controller daemon that schedules jobs on the Slurm compute nodes | 6817 (`M,C`)|
-|slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node. Not strictly needed for Galaxy to function, but nice to have.| 6819 (`I`) |
+|slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node. Not strictly needed for Galaxy to function, but nice to have.| 6819 (`I?`) |
 |redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379 (`I`)|
 |flower|(_optional_) [Flower](https://flower.readthedocs.io/en/latest/) is a web interface for monitoring Celery clusters. It is proxied by NGINX |5555 (`I*`)|
 |cvmfs client| | |
