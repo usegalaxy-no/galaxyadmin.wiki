@@ -1,7 +1,7 @@
 The tables below list all the services that are required by Galaxy on the different nodes. The list does not include services that are expected to be present on the servers anyway, such as regular network services, and services related to monitoring and other functions that are not strictly needed by Galaxy.
 
 The ports have codes that indicate which servers that need access to that port:
-- `I` : the port is only used internally on that server. `I*` means the service is proxied by a web server
+- `I` : the port is only used internally on the same server. `I*` means the service is proxied by a web server to allow external access
 - `M` : the port must be accessible from the Main node (usegalaxy.no)
 - `D` : the port must be accessible from the Database node (db.usegalaxy.no)
 - `C` : the port must be accessible from all the compute nodes
