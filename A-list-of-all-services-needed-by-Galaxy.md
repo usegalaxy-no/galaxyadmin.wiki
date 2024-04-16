@@ -12,18 +12,18 @@ The tables below list all the services that are required by Galaxy on the differ
 |NGINX|A web server that proxies several services on the main node, including the Galaxy web application (Gunicorn), TusD, NGA and Flower (and Jenkins?) |80 (`W`), 443 (`W`)|
 |NGA| The [NeLS Galaxy API](https://github.com/usegalaxy-no/nels-galaxy-api?tab=readme-ov-file#nels-galaxy-api--nga) service performs tasks that are specific to the NeLS-branded UseGalaxy.no server. It used to handle transfers of histories between UseGalaxy.no and NeLS Storage via the "nga-runner@N" services, but currently only the "nga-master" service is used to check if users have agreed to our Terms of Service. NGA is proxied by NGINX|8888 (`I*`)|
 |slurmctld|The Slurm controller daemon that schedules jobs on the Slurm compute nodes | 6817 (`M,C`)|
-|slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node. Not strictly needed for Galaxy to function, but nice to have.| 6819, 3306 |
+|slurmdbd|The Slurm database daemon that stores information about Slurm job statistics in the MySQL database on the database node. Not strictly needed for Galaxy to function, but nice to have.| 6819 (`I`) |
 |redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379 (`I`)|
 |flower|(_optional_) [Flower](https://flower.readthedocs.io/en/latest/) is a web interface for monitoring Celery clusters. It is proxied by NGINX |5555 (`I*`)|
 |cvmfs client| | |
-|Jenkins| |4000 (`I*`)|
+|Jenkins| Not used by Galaxy |4000 (`I*`)|
 
 # db.usegalaxy.no
 
 |service|description|Ports|
 |-------|-----------|-----:|
 |postgresql-10|The database that stores all the information needed by Galaxy. (Except the actual datasets which are stored as files under "/data/part0")| 5432 (`M,C?`)|
-|rabbitmq-server|[RabbitMQ](https://www.rabbitmq.com/) is an asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA.  | 5671 for AMQPS (`M,C`?), 5672 for AMQP (?), 15672 for admin web page (`I*`)|
+|rabbitmq-server|[RabbitMQ](https://www.rabbitmq.com/) is an asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA.  | 5671 for AMQPS (`M,C?`), 5672 for AMQP (`?`), 15672 for admin web page (`I*`)|
 |httpd|An Apache web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 80 (`W`), 443 (`W`)|
 |mariadb|A MariaDB (MySQL) database that stores Slurm job statistics on behalf of the Slurm Database daemon running on the main node. It is only used for this purpose and is not strictly needed by Galaxy | 3306 (`M`)|
 |cvmfs server| | |
@@ -40,4 +40,4 @@ The tables below list all the services that are required by Galaxy on the differ
 
 |service|description|Ports|
 |-------|-----------|-----:|
-|squid|A [caching proxy](https://www.squid-cache.org/) that sits between the CVMFS clients on the compute nodes and the remote Stratum servers | 3128 f or external requests (`M`,`C`), 3130 for ICP communication between siblings (`S`)|
+|squid|A [caching proxy](https://www.squid-cache.org/) that sits between the CVMFS clients on the compute nodes and the remote Stratum servers | 3128 f or external requests (`M,C`), 3130 for ICP communication between siblings (`S`)|
