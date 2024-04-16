@@ -23,7 +23,7 @@ The tables below list all the services that are required by Galaxy on the differ
 |-------|-----------|-----:|
 |postgresql-10|The database that stores all the information needed by Galaxy. (Except the actual datasets which are stored as files under "/data/part0")| 5432|
 |rabbitmq-server|[RabbitMQ](https://www.rabbitmq.com/) is an asynchronous message broker that Galaxy relies on for communication between the Galaxy services. It is also used by NGA.  | 5671 (AMQPS), 5672 (AMQP), 15672 (admin web page)|
-|httpd|An Apache web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 5432|
+|httpd|An Apache web server that proxies our CVMFS stratum 0 server "data.usegalaxy.no". It also proxies the RabbitMQ administration web page  | 80, 443|
 |mariadb|A MariaDB (MySQL) database that stores Slurm job statistics on behalf of the Slurm Database daemon running on the main node. It is only used for this purpose and is not strictly needed by Galaxy | 3306|
 |cvmfs server| | |
 
