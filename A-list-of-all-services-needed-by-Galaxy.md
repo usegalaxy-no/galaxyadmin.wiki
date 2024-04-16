@@ -4,7 +4,7 @@ The tables below list all the services that are required by Galaxy on the differ
 
 |service|description|Ports|
 |-------|-----------|-----:|
-|galaxy-gunicorn|[Gunicorm](https://gunicorn.org/) is the Galaxy web application server. It handles incoming web requests from users (Galaxy clients) that are relayed by the NGINX web proxy| |
+|galaxy-gunicorn|[Gunicorn](https://gunicorn.org/) is the Galaxy web application server. It handles incoming web requests from users (Galaxy clients) that are relayed by the NGINX web proxy, and it communicates with the proxy through the socket file "/srv/galaxy/var/gunicorn.sock"|UDS socket file|
 |galaxy-celery|[Celery](https://docs.celeryq.dev/en/stable/) is a distributed task queue that performs small tasks on behalf of Galaxy (not tool jobs)| |
 |galaxy-celery-beat|Celery's scheduler| |
 |galaxy-tusd|[TusD](https://github.com/tus/tusd?tab=readme-ov-file#tusd) handles uploads from the users' local machines| 1080|
