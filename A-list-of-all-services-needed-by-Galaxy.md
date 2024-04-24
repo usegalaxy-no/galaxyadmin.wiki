@@ -5,7 +5,7 @@ The ports have codes that indicate which servers that need access to that port:
 - `M` : the port must be accessible from the Main node (usegalaxy.no)
 - `D` : the port must be accessible from the Database node (db.usegalaxy.no)
 - `C` : the port must be accessible from all the compute nodes
-- `S` : the port must be accessible from sibling Squid proxies
+- `S` : the port must be accessible from sibling Squid proxies (i.e. other nodes in the "[cvmfsproxy](https://github.com/usegalaxy-no/infrastructure-playbook/blob/b9bc43825a09c025868445d4b397b2ba878cc07a/env/main/hosts#L15-L17)" host group)
 - `W` : the port must be open to the world
 
 # usegalaxy.no
