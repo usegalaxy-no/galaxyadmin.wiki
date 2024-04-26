@@ -13,7 +13,7 @@ The services that are managed by Gravity are the following (they all have "galax
 * `galaxy-celery`  - Celery is a distributed task queue performing small tasks that are not tool jobs
 * `galaxy-celery-beat`  - Celery's scheduler
 * `galaxy-tusd`   - TusD is used for file uploads
-* `galaxy-handler@N`  - Job handlers for tool jobs. N is an integer between 0 and 1. 
+* `galaxy-handler@N`  - Job handlers for tool jobs. N is currently an integer between 0 and 1, but this number can be increased. 
 
 Note that Galaxy also relies on [lots of other services](A-list-of-all-services-needed-by-Galaxy) that are not part of Galaxy itself and are not managed by Gravity. Most of these are managed by SystemD as well and can be controlled with the same commands as above.
 
