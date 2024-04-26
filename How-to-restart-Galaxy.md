@@ -42,3 +42,12 @@ However, if you want to add/remove services or increase the number of dynamic jo
 ```bash
 sudo /srv/server/venv/bin/galaxyctl update -c /srv/galaxy/config/galaxy.yml
 ```
+
+### Rebuilding the Galaxy client
+The Galaxy client interface is mostly based on [Vue](https://vuejs.org/) and some legacy [Mako-template](https://www.makotemplates.org/). If you need to [rebuild the client](https://github.com/galaxyproject/galaxy/blob/dev/client/README.md), for some reason (e.g. if you have made local changes to the client source files), you can do so by running the following commands when logged in as the "sysadmin" user.
+
+```bash
+cd /srv/galaxy/server
+source /srv/galaxy/venv/bin/activate
+sudo -E env PATH=$PATH make client-production
+```
