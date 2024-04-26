@@ -32,3 +32,13 @@ You can check the status of a SystemD service with this command:
 ```bash
 sudo systemctl status <service-name>
 ```
+
+### Changing service configurations
+
+Configuration changes to the Galaxy services are mostly done in the file `/srv/galaxy/config/galaxy.yml`. Some changes only require you to restart the affected service afterwards. For instance, to increase the number of Gunicorn web handlers, simply increase the number of "workers" under `gravity:gunicorn:` in the configuration file and restart Gunicorn with `sudo systemctl restart galaxy-gunicorn`.
+
+However, if you want to add/remove services or increase the number of dynamic job handler processes, you must re-generate the SystemD service files using Gravity by running the following command:
+
+```bash
+sudo /srv/server/venv/bin/galaxyctl update -c /srv/galaxy/config/galaxy.yml
+```
