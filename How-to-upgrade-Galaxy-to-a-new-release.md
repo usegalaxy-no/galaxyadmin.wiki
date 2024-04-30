@@ -1,12 +1,18 @@
 # Preparation
-The upgrade process can be performed by running the infrastructure playbook on your local computer. You don't have to login to the UseGalaxy.no server to do this. If you haven't obtained the [playbook](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
+The upgrade process can be performed by running the infrastructure playbook on your local computer. You don't have to login to the UseGalaxy.no server to do this, but you need [login access](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-ssh) to the nodes as the "sysadmin" user. If you haven't obtained the [playbook](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook.git
 cd infrastructure-playbook
 ```
-If you already have the playbook, do a "`git pull`" in the playbook directory to get the latest changes.
+If you already have the playbook, do a `git pull` in the playbook directory to get the latest changes. (Note that the last upgrade was made with the branch "[upgrade_to_23.2](https://github.com/usegalaxy-no/infrastructure-playbook/tree/upgrade_to_23.2/env/common)" and these modifications have not been merged into the master branch yet, so you should then start from this branch with `git checkout upgrade_to_23.2`!)
 
-In order to run the playbook, you need a vault password that can be obtained from Olaf. Save this password in a file called "`env/[main|test]/vault_password`". Also, if you don't have Ansible already, you must install this first.
+In order to run the playbook, you need the _vault password_, which you can obtain from the file `/home/sysadmin/README_secret.txt` on the "usegalaxy.no" server. Save this password in a file called `vault_password` on your local computer, in either the `env/main` or `env/test` directory, depending on whether you are upgrading the production stack or test stack. Also, if you don't have Ansible already, you must install this first.
+
+It can also be wise to check that you are using the latest version of the "[galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)" Ansible role in the file `requirements.yml` (found in `env/common/`). If not, update the version number in that file and run the command 
+
+```bash
+ansible-galaxy install -r requirements.yml -p roles
+```
 
 Before you upgrade Galaxy, it can be wise to make a backup of the database, just in case. 
 Log into the database node (for test or prod) as "sysadmin" [[Howto?]](How-to-ssh) and run:
