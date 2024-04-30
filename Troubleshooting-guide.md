@@ -68,6 +68,9 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - If that doesn't work either, try to restart "autofs" with `sudo systemctl restart autofs`.
 - And if that also fails, check that the disks are not full with `df -h`. If the `/var`-partition (or root-partition `/`) is full, it can cause trouble for CVMFS. Delete some log files in `/var/log/` to free up space.
 - If the output from the `df -h` command contains lines like this: `df: ‘/cvmfs/data.usegalaxy.no’: Transport endpoint is not connected`, you can try to manually unmount the CVMFS file systems with `sudo fusermount -uz /cvmfs/data.galaxyproject.org; sudo fusermount -uz /cvmfs/data.usegalaxy.no` and the reload the CVMFS configuration with `sudo cvmfs_config reload`. Check with `ls /cvmfs/data.galaxyproject.org` afterwards.
+- Try wiping the CVMFS configuration cache with `sudo cvmfs_config wipecache`
+- Try killing all the CVMFS processes with `sudo cvmfs_config killall`
+- Check that the Squid proxies can be reached from the node. E.g. `curl http://cvmfsproxy01.usegalaxy.no:3128` should return an HTML error page from the Squid proxy rather than just freeze. If it freezes, try disabling the proxy by setting `CVMFS_HTTP_PROXY=DIRECT` in the file "/etc/cvmfs/default.local" and reload the config somehow. If that works, then there is something wrong with the Squid or the connection to the Squid.
 - The official CVMFS documentation has its own [troubleshooting page](https://cvmfs.readthedocs.io/en/stable/cpt-quickstart.html#troubleshooting)
 
 ### Problem: A tool needs more memory or CPU than it is currently provided
