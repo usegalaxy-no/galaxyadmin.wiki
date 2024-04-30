@@ -50,3 +50,6 @@ The ports have codes that indicate which servers that need access to that port:
 |service|description|Ports|
 |-------|-----------|-----:|
 |squid|A [caching proxy](https://www.squid-cache.org/) that sits between the CVMFS clients on the compute nodes and the remote Stratum servers | 3128 for external requests (`M,C`), 3130 for ICP communication between siblings (`S`)|
+
+# UseGalaxy.no setup
+![UseGalaxy.no setup](https://github.com/usegalaxy-no/galaxyadmin/blob/main/images/UseGalaxy.no%20architecture%202024.svg)
