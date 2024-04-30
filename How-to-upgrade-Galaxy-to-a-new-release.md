@@ -19,6 +19,8 @@ ansible-galaxy install -r requirements.yml -p roles
 
 To upgrade to a new Galaxy release, it should normally be sufficient to just run the official "[galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)" role against the Galaxy server itself, followed by a set of tasks that apply the NeLS-related files on top of the installation. The file below is a simple example of such a playbook. It does not include a _restart handler_, so Galaxy must be [started manually](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy) afterwards. The "flower" role is optional, but might be necessary to run if you want it. (Redis also required by Celery, but it should not be necessary to reinstall this).
 
+
+**galaxy_upgrade_playbook.yml**
 ```yaml
 - hosts: galaxyserver
   become: true
