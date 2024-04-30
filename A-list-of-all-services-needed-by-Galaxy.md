@@ -24,6 +24,7 @@ The ports have codes that indicate which servers that need access to that port:
 |redis|[Redis](https://redis.io/) is an in-memory key-value database used as a backend by Celery to store task results|6379 (`I`)|
 |flower|(_optional_) [Flower](https://flower.readthedocs.io/en/latest/) is a web interface for monitoring Celery clusters. It is proxied by NGINX |5555 (`I*`)|
 |cvmfs client| | |
+|ECC| (*Currently disabled*) The Elastic Compute Cloud service can dynamically spin up new compute nodes and add them to the cluster in times of heavy load, and then take them down again afterwards| |
 |Jenkins| Not used by Galaxy |4000 (`I*`)|
 
 # db.usegalaxy.no
