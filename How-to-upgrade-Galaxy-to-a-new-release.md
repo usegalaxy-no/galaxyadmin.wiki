@@ -1,5 +1,5 @@
-# Preparation
-The upgrade process can be performed by running the infrastructure playbook on your local computer. You don't have to login to the UseGalaxy.no server to do this, but you need [login access](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-ssh) to the nodes as the "sysadmin" user. If you haven't obtained the [playbook](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
+# Ansible preparations
+The upgrade process can be performed by running the Galaxy upgrade playbook on your local computer. You don't have to login to the UseGalaxy.no server to do this, but you need [login access](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-ssh) to the nodes as the "sysadmin" user. If you haven't obtained the [playbooks](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook.git
 cd infrastructure-playbook
@@ -14,15 +14,32 @@ It can also be wise to check that you are using the latest version of the "[gala
 ansible-galaxy install -r requirements.yml -p roles
 ```
 
-Before you upgrade Galaxy, it can be wise to make a backup of the database, just in case. 
-Log into the database node (for test or prod) as "sysadmin" [[Howto?]](How-to-ssh) and run:
-```bash
-sudo su - postgres
-pg_dump usegalaxy > backupfile.sql
-```
-Note that the database on the test node is called "usegalaxy-test" instead of "usegalaxy".
 
-You can also temporarily disable job dispatching by logging in to Galaxy, go to the Admin page, select "Jobs" in the panel on the left and toggle the switch on top of the page. Make sure that job dispatching is reenabled again after you have done the upgrade.
+# The Galaxy upgrade playbook
+
+To upgrade to a new Galaxy release, it should normally be sufficient to just run the official "[galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)" role against the Galaxy server itself, followed by a set of tasks that apply the NeLS-related files on top of the installation. The file below is a simple example of such a playbook. It does not include a _restart handler_, so Galaxy must be [started manually](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy) afterwards. The "flower" role is optional, but might be necessary to run if you want it. (Redis also required by Celery, but it should not be necessary to reinstall this).
+
+```yaml
+- hosts: galaxyserver
+  become: true
+  tags:
+    - galaxyserver
+  vars_files:
+    - group_vars/env.yml
+    - group_vars/galaxy.yml
+    - secret_group_vars/global.vault
+
+  roles:
+    - galaxyproject.galaxy
+#   - geerlingguy.redis    # Celery related
+    - usegalaxy_eu.flower  # Celery related
+
+  tasks:
+    - name: Apply NeLS branding
+      include: tasks/nels_branding.yml
+      tags:
+        - branding
+```
 
 
 # Upgrade in test
