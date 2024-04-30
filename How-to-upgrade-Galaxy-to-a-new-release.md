@@ -6,7 +6,7 @@ cd infrastructure-playbook
 ```
 If you already have the playbook, do a `git pull` in the playbook directory to get the latest changes. (Note that the last upgrade was made with the branch "[upgrade_to_23.2](https://github.com/usegalaxy-no/infrastructure-playbook/tree/upgrade_to_23.2/env/common)" and these modifications have not been merged into the master branch yet, so you should then start from this branch with `git checkout upgrade_to_23.2`!)
 
-In order to run the playbook, you need the _vault password_, which you can obtain from the file `/home/sysadmin/README_secret.txt` on the "usegalaxy.no" server. Save this password in a file called `vault_password` on your local computer, in either the `env/main` or `env/test` directory, depending on whether you are upgrading the production stack or test stack. Also, if you don't have Ansible already, you must install this first.
+In order to run the playbook, you need the _vault password_, which you can find in the file `/home/sysadmin/README_secret.txt` on the "usegalaxy.no" server. Save this password in a file called `vault_password` on your local computer, in either the `env/main` or `env/test` directory, depending on whether you are upgrading the production stack or test stack. Also, if you don't have Ansible already, you must install this first.
 
 It can also be wise to check that you are using the latest version of the "[galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)" Ansible role in the file `requirements.yml` (found in `env/common/`). If not, update the version number in that file and run the command 
 
@@ -25,9 +25,9 @@ To upgrade to a new Galaxy release, it should normally be sufficient to just run
   tags:
     - galaxyserver
   vars_files:
-    - group_vars/env.yml
-    - group_vars/galaxy.yml
-    - secret_group_vars/global.vault
+    - group_vars/env.yml      # contains some settings that are different in test and production deployments
+    - group_vars/galaxy.yml   # contains all variables needed by the galaxyproject.galaxy role and all settings needed by Galaxy itself
+    - secret_group_vars/global.vault # contains encrypted passwords and such
 
   roles:
     - galaxyproject.galaxy
@@ -59,25 +59,17 @@ cd env/test
 ansible-playbook -i hosts_nfs galaxy_upgrade_playbook.yml
 ```
 
+After upgrading the Galaxy server, restart Galaxy manually with `sudo systemctl start galaxy.target`, and then go through the [Upgrade checklist](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md) to make sure that everything works.
 
 # Upgrade in production
-This description assumes that someone has followed the steps above to upgrade the test server first and that the playbook repository has been updated.
+Before upgrading in production, the users should be given notice at least a week in advanced via a [Server Alert](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-add-a-Server-Alert-on-the-welcome-page) on the welcome page or via the new [notification system](https://docs.galaxyproject.org/en/latest/releases/23.1_announce_user.html#galaxy-notification-framework) that was introduced in Galaxy v23.1. Then, a few days before the announced upgrade time, turn off job submissions by enabling the "Job Lock" on top of the [Jobs page](https://usegalaxy.no/admin/jobs) in the Admin interface. This will prevent new jobs from being scheduled on the clusters and instead hold back the jobs in the queue until the Job Lock is disabled again. On the day of the upgrade, shut down the Galaxy services and make [snapshots](https://github.com/usegalaxy-no/lvm-snapshotting) of all the volumes on the hypervisor so that you can roll back any changes you have made in case things go south. (Sondre knows how to do this.) 
 
-Change into the playbook directory and do a "`git pull`" to get the latest updates. Make sure you are on the "master" branch. (`git checkout master`). Check that the version in the playbook is correct by running 
-```bash
-grep "galaxy_commit_id" env/main/group_vars/env.yml  
-```
-If the version is incorrect, the repository needs to be updated first. (See above).
-
-Run the playbook inside the "`env/main`" directory. This will run it against the production stack defined in "`env/main/hosts`".
+Run the playbook inside the "`env/main`" directory. This will run it against the production stack defined in the file `env/main/hosts`.
 ```bash
    cd env/main
-   ansible-playbook galaxy.yml
+   ansible-playbook galaxy_upgrade_playbook.yml
 ```
-
-# Testing
-For upgrade testing, a new issue with a testing checklist should be created in our issue tracker. The following list can serve as a template:
-[https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md)
+After upgrading the Galaxy server, restart Galaxy manually with `sudo systemctl start galaxy.target`, and then go through the [Upgrade checklist](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md) to make sure that everything works.
 
 # Troubleshooting
 - If Ansible complains about undefined variables when executing a playbook (for instance the variable `galaxy_mutable_data_dir`), the reason is probably that you are missing the required _roles_. If it complains about missing modules, you are missing some required Python packages. If you have already installed the required dependencies in a virtual environment, remember to activate this before you run the playbook!
