@@ -46,47 +46,19 @@ To upgrade to a new Galaxy release, it should normally be sufficient to just run
 # Upgrade in test
 We currently have an official test stack on [test.usegalaxy.no](https://test.usegalaxy.no), which is a complete deployment of all the services (albeit on somewhat smaller VMs), and also a development installation on [nfs.usegalaxy.no](https://nfs.usegalaxy.no). The latter uses the "slurmctld.usegalaxy.no" node as both database node and single compute node, and it lacks some of the services that the full deployment offers. For instance, it does not include Squid proxies or a CVMFS Stratum 0 server. When upgrading, it is recommended to experiment and prepare the upgrade playbook first on the development stack to iron out all problems, then run the playbook against the test stack to check that it runs smoothly, before finally deploying the upgrade in production.
 
-
-The test server should always be upgraded first and tested thoroughly before the production server is upgraded. To keep the changes you make to the playbook separate, you should create a new branch in the repository, e.g.:
-```bash
-git checkout -b upgrade_21.01
-```
-
-Open the file "`env/test/group_vars/env.yml`" in an editor and update the setting "galaxy_commit_id" to point to the latest Galaxy release, e.g. "release_21.01".
-
-The new release may include features that have to be configured in the "galaxy.yml" config file. Read the [release notes](https://docs.galaxyproject.org/en/master/releases/index.html) carefully to find out if this is the case. If modifications to "galaxy.yml" are needed, open the file "`env/common/group_vars/galaxy.yml`" in an editor (this file is shared between test and production), and add/modify the settings in the "galaxy" block under "galaxy_config".
-```yaml
-galaxy_config:
-  galaxy:
-    brand: "Norway"
-    admin_users: "{{ galaxy_admin }}"
-    ...
-    Add_new_setting_here: some_value
-```
-
-To run the playbook on the test server, change into the "`env/test`" directory and execute the command:
+To run the playbook against the test stack, change into the `env/test` directory and execute the "ansible-playbook" command:
 
 ```bash
-ansible-playbook -v galaxy.yml
+cd env/test
+ansible-playbook galaxy_upgrade_playbook.yml
 ```
-This will run against the hosts defined in the file "`env/test/hosts`", which is the test stack. The playbook will restart the Galaxy server automatically after the upgrade. If the playbook finishes without problems, you can start testing afterwards. You should also commit the upgrade branch to the GitHub repository in case you or someone else needs to run the same playbook again.
+This will target the nodes listed in the `env/test/hosts` file. If you want to target the development stack (nfs.usegalaxy.no+slurmctld.usegalaxy.no), you can add the `-i <hostfile>` option to specify 
 
 ```bash
-git commit -a -m "Upgraded playbook to Galaxy version 21.01 for test instance"
-git push origin
+cd env/test
+ansible-playbook -i hosts_nfs galaxy_upgrade_playbook.yml
 ```
-If you don't have write access to the repository, you must set up a pull request instead [[Howto?]](How-to-update-playbooks).
 
-***
-
-When you are done testing, you should prepare the playbook for upgrade to production.
-Open the file "`env/main/group_vars/env.yml`" in an editor and update the setting "galaxy_commit_id" to point to the same release that you just used for the test server. Then commit the changes to your upgrade branch, merge the changes into the master branch and push them back to GitHub.
-```bash
-git commit -a -m "Upgraded playbook to Galaxy version 21.01 for prod instance"
-git checkout master
-git merge upgrade_21.01
-git push origin
-```
 
 # Upgrade in production
 This description assumes that someone has followed the steps above to upgrade the test server first and that the playbook repository has been updated.
@@ -100,7 +72,7 @@ If the version is incorrect, the repository needs to be updated first. (See abov
 Run the playbook inside the "`env/main`" directory. This will run it against the production stack defined in "`env/main/hosts`".
 ```bash
    cd env/main
-   ansible-playbook -v galaxy.yml
+   ansible-playbook galaxy.yml
 ```
 
 # Testing
@@ -123,4 +95,5 @@ ansible-galaxy install -r requirements.yml -p roles
 ```
 
 - If Ansible complains about incompatible package versions during execution of the playbook, especially related to _node_ and _yarn_ packages during the "client build" step, you can try to delete (or rename) the `/srv/galaxy/venv` directory on the Galaxy node (`usegalaxy.no` or `test.usegalaxy.no`) and run the playbook again. This will force the playbook to create the virtual environment used by Galaxy from scratch, hopefully with correct package versions. 
+- For other issues, consult our [Playbook troubleshooting guide](https://github.com/usegalaxy-no/galaxyadmin/wiki/Playbooks-troubleshooting-guide).
   
