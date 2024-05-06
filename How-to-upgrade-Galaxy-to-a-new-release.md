@@ -1,5 +1,5 @@
 # Ansible preparations
-The upgrade process can be performed by running the Galaxy upgrade playbook on your local computer. You don't have to login to the UseGalaxy.no server to do this, but you do need [login access](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-ssh) to the nodes as the "sysadmin" user. If you haven't obtained the [playbooks](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
+The upgrade process can be performed by running the Galaxy upgrade Ansible playbook on your local computer. You don't have to login to the UseGalaxy.no server to do this, but you do need [login access](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-ssh) to the nodes as the "sysadmin" user. If you haven't obtained the [playbooks](https://github.com/usegalaxy-no/infrastructure-playbook) before, you can do so with the command
 ```bash
 git clone https://github.com/usegalaxy-no/infrastructure-playbook.git
 cd infrastructure-playbook
@@ -43,7 +43,28 @@ To upgrade to a new Galaxy release, it should normally be sufficient to just run
         - branding
 ```
 # Preparing the upgrade
-The first thing to do when preparing for a version upgrade is to look at the [release notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html) to see what is new. Make note of any [changes to configuration files](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#configuration-changes) and look at the [administration notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#administration-notes) and [deprecation notices](https://docs.galaxyproject.org/en/release_22.01/releases/22.01_announce.html#deprecation-notices) (examplefrom v22.01) to see if there are major changes to other requirements, such as the supported Python version.
+The first thing to do when preparing for a version upgrade is to look at the [release notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html) to see what is new. Make note of any [changes to configuration files](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#configuration-changes) and look at the [administration notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#administration-notes) and [deprecation notices](https://docs.galaxyproject.org/en/release_22.01/releases/22.01_announce.html#deprecation-notices) (examplefrom v22.01) to find out if there are major changes to other requirements, such as the supported Python version. 
+
+## Changes to configuration files
+The main configuration settings in Galaxy are specified in the file `/srv/galaxy/config/galaxy.yml` which is populated based on the contents of the [`galaxy_config: galaxy:`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/75871833eb0d02f38025e292193a9817df092671/env/main/group_vars/upgrade23.2_galaxy.yml#L69-L138) map in your variables file.
+
+**group_vars/galaxy.yml**  (or similar)
+```yaml
+galaxy_config:
+  galaxy:
+    admin_users: "{{ galaxy_admin }}" # this is defined in the vault to protect the emails
+    allow_path_paste: true
+    allow_user_creation: false
+    allow_user_impersonation: true
+    brand: "Norway"
+    ...
+```
+Other configuration files can be found in the "[env/common/files/galaxy/config](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/files/galaxy/config)" playbook directory (copied into `/srv/galaxy/config/` on the server by [this task](https://github.com/usegalaxy-no/infrastructure-playbook/blob/b9bc43825a09c025868445d4b397b2ba878cc07a/env/common/group_vars/galaxy.yml#L120-L134)) and templated configuration files (which contain references to other Ansible variables) can be found in the "[env/common/templates/galaxy/config](https://github.com/usegalaxy-no/infrastructure-playbook/tree/master/env/common/templates/galaxy/config)" playbook directory (copied into the server by [this task](https://github.com/usegalaxy-no/infrastructure-playbook/blob/b9bc43825a09c025868445d4b397b2ba878cc07a/env/common/group_vars/galaxy.yml#L141-L155)). Check the release notes to see if these require changes as well, or if any new configuration files should be added.
+
+## Changes to custom NeLS files
+[Some files](https://github.com/usegalaxy-no/galaxyadmin/wiki/Which-core-Galaxy-files-are-replaced-with-customized-substitutions-from-our-playbooks) on UseGalaxy.no have been replaced with custom modified versions to . These include the style file "blue.scss" ([Original Galaxy file](https://github.com/galaxyproject/galaxy/blob/dev/client/src/style/scss/theme/blue.scss) versus [NeLS custom file](https://github.com/usegalaxy-no/infrastructure-playbook/blob/upgrade_to_23.2/env/common/templates/galaxy/client/blue.scss)), the "LoginForm.vue" login page ([Original Galaxy file](https://github.com/galaxyproject/galaxy/blob/release_23.2/client/src/components/Login/LoginForm.vue) versus [NeLS custom file](https://github.com/usegalaxy-no/infrastructure-playbook/blob/upgrade_to_23.2/env/common/templates/galaxy/auth/LoginForm.vue)) and the authentication-related file "psa_authnz.py" ([Original Galaxy file](https://github.com/galaxyproject/galaxy/blob/release_23.2/lib/galaxy/authnz/psa_authnz.py) versus [NeLS custom file](https://github.com/usegalaxy-no/infrastructure-playbook/blob/upgrade_to_23.2/env/common/templates/galaxy/auth/psa_authnz.py)).
+
+## Changing the Python version
 
 # Upgrade in test
 We currently have an official test stack on [test.usegalaxy.no](https://test.usegalaxy.no), which is a complete deployment of all the services (albeit on somewhat smaller VMs), and also a development installation on [nfs.usegalaxy.no](https://nfs.usegalaxy.no). The latter uses the "slurmctld.usegalaxy.no" node as both database node and single compute node, and it lacks some of the services that the full deployment offers. For instance, it does not include Squid proxies or a CVMFS Stratum 0 server. When upgrading, it is recommended to experiment and prepare the upgrade playbook first on the development stack to iron out all problems, then run the playbook against the test stack to check that it runs smoothly, before finally deploying the upgrade in production.
