@@ -77,7 +77,7 @@ To run the playbook against the test stack, change into the `env/test` directory
 cd env/test
 ansible-playbook galaxy_upgrade_playbook.yml
 ```
-This will target the nodes listed in the `env/test/hosts` file. If you want to target the development stack (nfs.usegalaxy.no+slurmctld.usegalaxy.no), you can add the `-i <hostfile>` option to specify 
+This will target the nodes listed in the `env/test/hosts` file. If you want to target the development stack instead (nfs.usegalaxy.no+slurmctld.usegalaxy.no), you can add the `-i <hostfile>` option to specify an alternative file defining the hosts to target.
 
 ```bash
 cd env/test
