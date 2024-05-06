@@ -17,7 +17,7 @@ ansible-galaxy install -r requirements.yml -p roles
 
 # The Galaxy upgrade playbook
 
-To upgrade to a new Galaxy release, it should normally be sufficient to just run the official "[galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)" role against the Galaxy server itself, followed by a set of tasks that apply the NeLS-related files on top of the installation. The file below is a simple example of such a playbook. It does not include a _restart handler_, so Galaxy must be [started manually](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy) afterwards. The "flower" role is optional, but might be necessary to run if you want it. (Redis also required by Celery, but it should not be necessary to reinstall this).
+To upgrade to a new Galaxy release, it should normally be sufficient to just run the official "[galaxyproject.galaxy](https://github.com/galaxyproject/ansible-galaxy)" role against the Galaxy server itself, followed by a set of [tasks that apply the NeLS-related files](https://github.com/usegalaxy-no/infrastructure-playbook/blob/upgrade_to_23.2/env/common/tasks/nels_branding.yml) on top of the installation. The file below is a simple example of such a playbook. It does not include a _restart handler_, so Galaxy must be [started manually](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy) afterwards. The "flower" role is optional, but might be necessary to run if you want it. (Redis also required by Celery, but it should not be necessary to reinstall this).
 
 
 **galaxy_upgrade_playbook.yml**
@@ -43,7 +43,7 @@ To upgrade to a new Galaxy release, it should normally be sufficient to just run
         - branding
 ```
 # Preparing the upgrade
-
+The first thing to do when preparing for a version upgrade is to look at the [release notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html) to see what is new. Make note of any [changes to configuration files](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#configuration-changes) and look at the [administration notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#administration-notes) and [deprecation notices](https://docs.galaxyproject.org/en/release_22.01/releases/22.01_announce.html#deprecation-notices) (examplefrom v22.01) to see if there are major changes to other requirements, such as the supported Python version.
 
 # Upgrade in test
 We currently have an official test stack on [test.usegalaxy.no](https://test.usegalaxy.no), which is a complete deployment of all the services (albeit on somewhat smaller VMs), and also a development installation on [nfs.usegalaxy.no](https://nfs.usegalaxy.no). The latter uses the "slurmctld.usegalaxy.no" node as both database node and single compute node, and it lacks some of the services that the full deployment offers. For instance, it does not include Squid proxies or a CVMFS Stratum 0 server. When upgrading, it is recommended to experiment and prepare the upgrade playbook first on the development stack to iron out all problems, then run the playbook against the test stack to check that it runs smoothly, before finally deploying the upgrade in production.
