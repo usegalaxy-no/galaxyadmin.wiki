@@ -45,6 +45,14 @@ To upgrade to a new Galaxy release, it should normally be sufficient to just run
 # Preparing the upgrade
 The first thing to do when preparing for a version upgrade is to look at the [release notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html) to see what is new. Make note of any [changes to configuration files](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#configuration-changes) in case we need to explicitly set values for some settings (although, in most cases, the default settings will work fine). Also look at the [administration notes](https://docs.galaxyproject.org/en/master/releases/24.0_announce.html#administration-notes) and [deprecation notices](https://docs.galaxyproject.org/en/release_22.01/releases/22.01_announce.html#deprecation-notices) (example from v22.01) to find out if there are major changes to other requirements, such as the supported Python version. 
 
+### Changing the Galaxy Commit ID
+The most important thing to remember before running the upgrade playbook is to update the [`galaxy_commit_id`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/75871833eb0d02f38025e292193a9817df092671/env/main/group_vars/upgrade23.2_galaxy.yml#L28) role variable to point to the new release version!
+
+**group_vars/galaxy.yml**  (or similar)
+```yaml
+galaxy_commit_id: release_23.2
+```
+
 ### Changes to configuration files
 The main configuration settings in Galaxy are specified in the file `/srv/galaxy/config/galaxy.yml` which is populated based on the contents of the [`galaxy_config: galaxy:`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/75871833eb0d02f38025e292193a9817df092671/env/main/group_vars/upgrade23.2_galaxy.yml#L69-L138) map in your variables file.
 
@@ -72,16 +80,6 @@ The [`galaxy_virtualenv_python`](https://github.com/galaxyproject/ansible-galaxy
 
 When you upgrade the Python version, you must also upgrade the _default Singularity container_ as well. The process for doing that is described [here](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-edit-the-default-container). The default container sources Galaxy's virtual environment from the host, but the environment may contain symlinks to files outside this environment. In that case, these files must exist in the same location in the container as well. 
 
-
-
-
-### Changing the Galaxy Commit ID
-The most important thing to remember before running the upgrade playbook is to update the [`galaxy_commit_id`](https://github.com/usegalaxy-no/infrastructure-playbook/blob/75871833eb0d02f38025e292193a9817df092671/env/main/group_vars/upgrade23.2_galaxy.yml#L28) role variable to point to the new release version!
-
-**group_vars/galaxy.yml**  (or similar)
-```yaml
-galaxy_commit_id: release_23.2
-```
 
 ### Other considerations
 * When you upgrade, Galaxy may install new packages into the virtual environment, and sometimes these can conflict with existing packages. To avoid this, you can delete the whole virtual environment directory (`/srv/galaxy/venv`) before running the playbook to let the Ansible role recreate it from scratch. (It will take a bit longer time.)
