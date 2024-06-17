@@ -1,20 +1,20 @@
-[gxadmin](https://github.com/galaxyproject/gxadmin) is a command line tool for Galaxy administrators to run common queries against the Postgres database. It additionally includes some code for managing Galaxy and associated features, and other utilities. A tutorial can be found [here](https://training.galaxyproject.org/training-material/topics/admin/tutorials/gxadmin/tutorial.html).
+[gxadmin](https://github.com/galaxyproject/gxadmin?tab=readme-ov-file#gxadmin-make-galaxy-administration-magical-) is a command line tool for Galaxy administrators to run common queries against the Postgres database. It additionally includes some code for managing Galaxy and associated features, and other utilities. A tutorial can be found [here](https://training.galaxyproject.org/training-material/topics/admin/tutorials/gxadmin/tutorial.html).
 
 The run the tool, login as the "sysadmin" user on the main node and set some necessary environment variables by sourcing the following script (located in `/home/sysadmin`) 
 
 ```bash
 source gxadmin_env.sh
 ```
-All commands are on the following format
+All commands are on the following format:
 
 ```bash
 gxadmin <command> <subcommand> [arguments]
 ```
-You can see a list of the available commands if you simply run `gxadmin` without any additional arguments. Run `gxadmin <command>` to see the available subcommands for a specific command. `gxadmin <command> <subcommand> --help` will give more detailed instructions for a specific subcommand.
+You can see a list of the available commands if you simply run `gxadmin` without any additional arguments. Run `gxadmin <command>` to see the available subcommands for a specific command. `gxadmin <command> <subcommand> --help` will give more detailed instructions for a specific subcommand
 
 |Command|Explanation                   | 
 |-----|--------------------------------|
-|query|Run queries against the database. Use `tsvquery` or `csvquery` instead to return results in TAB- or comma-separated format.|
+|query|Run queries against the database. Use `tsvquery`, `csvquery` or `jsonquery` instead to return results in TAB-separated, comma-separated or JSON format.|
 |local|Run user-defined queries against the database|
 |report|Queries which return more complex and structured markdown reports|
 |mutate|DB Mutations. These are like queries, except they mutate the database. All other queries are read-only. CSV/TSV queries are NOT available|
@@ -31,4 +31,17 @@ For example, to see how many jobs have been run each month, use the following `q
 gxadmin query monthly-jobs [year]
 ```
 
-You can specify your own queries by adding them to the file `/home/sysadmin/.config/gxadmin-local.sh`. 
+You can specify your own queries by adding them as functions to the file `/home/sysadmin/.config/gxadmin-local.sh`. The function names must be prefixed with `local_` and if the function represents a database query, this prefix must be followed by `query-`, e.g. `local_query-my-own-statistic`. The query can then be run with the `local` command:
+
+```bash
+gxadmin local query-my-own-statistic [arguments]
+```
+
+Additional arguments can be referenced in the BASH function as $1, $2, etc.
+
+Currently, the following local queries have been defined:
+
+* `query-monthly-jobs-in-error [year]`
+* `query-users-active-jobs <start date> <end date>`
+
+Use these as examples to write your own new queries. You can also find inspiration from the built-in queries, which are defined in `/usr/local/bin/gxadmin`.
