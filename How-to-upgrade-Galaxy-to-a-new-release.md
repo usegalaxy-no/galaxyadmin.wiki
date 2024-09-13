@@ -114,7 +114,9 @@ Run the playbook inside the "`env/main`" directory. This will run it against the
    cd env/main
    ansible-playbook galaxy_upgrade_playbook.yml
 ```
-After upgrading the Galaxy server, restart Galaxy manually with `sudo systemctl start galaxy.target`, and then go through the [Upgrade checklist](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md) to make sure that everything works.  If you run into trouble, consult the [troubleshooting guide](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-upgrade-Galaxy-to-a-new-release#troubleshooting) at the bottom of this page.
+After upgrading the Galaxy server, restart Galaxy manually with `sudo systemctl start galaxy.target`. The Galaxy services should be running under the  "system.slice" CGroup (check with `sudo systemctl status`) and be owned by the "galaxy" OS user and not the "root" user (check first column after running `sudo ps -eo user,cmd | grep "/srv/galaxy/venv"`).
+
+When the Galaxy server is up and running, you can go through the [Upgrade checklist](https://github.com/usegalaxy-no/galaxyadmin/blob/main/documents/upgrade_checklist.md) to make sure that everything works. If you run into trouble, consult the [troubleshooting guide](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-upgrade-Galaxy-to-a-new-release#troubleshooting) at the bottom of this page.
 
 
 # Troubleshooting
