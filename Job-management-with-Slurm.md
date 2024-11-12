@@ -168,6 +168,7 @@ sysadmin@usegalaxy ~ $ sacct -u galaxy -X --format=JobID,JobName%30,Start,End,El
 143223              g154686_lastz_wrapper_2 2022-03-17T06:37:14 2022-03-17T06:37:59   00:00:45          1        8Gn   COMPLETED   slurm.usegalaxy.no
 143833          g155410_ncbi_blastn_wrapper 2022-03-17T11:46:59 2022-03-17T11:47:18   00:00:19         10       40Gn   COMPLETED    ecc1.usegalaxy.no
 ```
+The sacct command with the parameters above can also be run with the alias `list_jobs` on the main node. 
 
 Use the `-j <jobID>` option to see information about a specific job
 ```bash
