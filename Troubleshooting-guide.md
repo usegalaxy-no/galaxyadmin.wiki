@@ -1,6 +1,6 @@
 :point_right: Note that the Galaxy training network has also published their own [troubleshooting guide](https://training.galaxyproject.org/training-material/topics/admin/tutorials/troubleshooting/slides-plain.html)!
 
-# Table of Contents
+# Problems
   <ul>
    <li><a href="#galaxy-problems">Galaxy problems</a>
       <ul>
