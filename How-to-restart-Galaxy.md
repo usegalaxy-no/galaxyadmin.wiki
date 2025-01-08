@@ -40,7 +40,7 @@ Configuration changes to the Galaxy services are mostly done in the file `/srv/g
 However, if you want to add/remove services or increase the number of dynamic job handler processes, you must re-generate the SystemD service files afterwards with Gravity by running the following command:
 
 ```bash
-sudo /srv/server/venv/bin/galaxyctl update -c /srv/galaxy/config/galaxy.yml
+sudo /srv/galaxy/venv/bin/galaxyctl -c /srv/galaxy/config/galaxy.yml update
 ```
 
 ### Rebuilding the Galaxy client
