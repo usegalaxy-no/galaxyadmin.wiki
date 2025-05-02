@@ -45,3 +45,6 @@ Currently, the following local queries have been defined:
 * `query-users-active-jobs <start date> <end date>`
 
 Use these as examples to write your own new queries. You can also find inspiration from the built-in queries, which are defined in `/usr/local/bin/gxadmin`.
+
+> [!WARNING]  
+> The `EOF` terminator at the end of a [heredoc](https://linuxize.com/post/bash-heredoc/) block must _not be indented by spaces_, or else BASH will complain. Indention by TABs is allowed, since they will be stripped as per the minus sign at the end of the `<<-` operator. 
