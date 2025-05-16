@@ -173,7 +173,7 @@ The sorting hat’s "usegalaxy" package is then loaded into the dynamic job runn
         </plugins>
 ```
 
-The sorting hat configuration in `job_conf.xml` defines a default destination named "gateway_1x" which calls a python function in "[sorting_hat.py](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py)" that also happens to be named "[gateway_1x](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L410-L411)". This function takes the tool ID and the name of the user as arguments and returns a [JobDestination](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/jobs/__init__.py#L99-L122) object. 
+The sorting hat configuration in `job_conf.xml` defines a default destination named "gateway_1x" which calls a python function in "[sorting_hat.py](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py)" that also happens to be named "[gateway_1x](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/files/galaxy/dynamic_rules/usegalaxy/sorting_hat.py#L410-L411)". This function takes the tool ID and the name of the user as arguments and returns a [JobDestination](https://github.com/galaxyproject/galaxy/blob/45fdb1de97420327543558e33de1339eee56d406/lib/galaxy/jobs/__init__.py#L131-L154) object. 
 
 ```xml
         <destinations default="gateway_1x">
