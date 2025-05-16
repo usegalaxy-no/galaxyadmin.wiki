@@ -138,7 +138,7 @@ There are two ways to define dynamic destinations. The first one is called _dyna
 DTD selects which destinations to send jobs to based on rules configured in the file
 [`config/tool_destinations.yml`](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/config/sample/tool_destinations.yml.sample) (or another file specified by the [`tool_destinations_config_file`](https://github.com/galaxyproject/galaxy/blob/release_22.01/lib/galaxy/config/sample/galaxy.yml.sample#L2469) setting in "config/galaxy.yml`).
 
-The other alternative is to call an arbitrary Python function that returns a [JobDestination](https://github.com/galaxyproject/galaxy/blob/dev/lib/galaxy/jobs/__init__.py#L99-L122) object. To configure such a dynamic destination, you must set the _type_ parameter of the destination to "python" and specify the name of the function to call with the _function_ parameter.
+The other alternative is to call an arbitrary Python function that returns a [JobDestination](https://github.com/galaxyproject/galaxy/blob/45fdb1de97420327543558e33de1339eee56d406/lib/galaxy/jobs/__init__.py#L131-L154) object. To configure such a dynamic destination, you must set the _type_ parameter of the destination to "python" and specify the name of the function to call with the _function_ parameter.
 
 ```xml
         <destination id="dynamic_destination" runner="dynamic">
