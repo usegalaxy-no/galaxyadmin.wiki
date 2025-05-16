@@ -149,7 +149,7 @@ The other alternative is to call an arbitrary Python function that returns a [Jo
 
 The function can ask for any or all of the following arguments (by name), and Galaxy will pass these resources to the function when called so that it can make an informed decision about where to send the job:  _app, user_email, user, job, job_wrapper, job_id, tool, tool_id, rule_helper, resource_params_ and _workflow_invocation_uuid_.
 
-Since Python must be able to find the function in order to call it, it is customary to place it in a python source file located under `lib/galaxy/jobs/rules/`. The name of the file is not important. Alternatively, you can use the "rules_module" parameter of the dynamic runner to name a different package containing the necessary code.
+Since Python must be able to find the function in order to call it, it is customary to place it in a python source file located under `lib/galaxy/jobs/rules/`. The name of the file is not important. Alternatively, you can use the "rules_module" parameter of the dynamic runner to name a different package containing the necessary code. Note that this module must be placed somewhere that the job handler can find it via its PYTHONPATH.
 
 ```xml
         <plugin id="dynamic" type="runner">
