@@ -51,7 +51,7 @@
 # Galaxy problems
 
 ### Galaxy does not start up correctly
-- Check the logs for problems with `sudo journalctl -u galaxy-celery`. Add the `-e` flag to see the last messages (using `-n <N>` to control how many lines to see) or add the `-f` flag to follow while the log is being updated. If the Galaxy server keeps restarting in a loop and periodically outputs the following block, then make special note of the last error message before this block:
+- Check the logs for problems with `sudo journalctl -u galaxy-gunicorn`. Add the `-e` flag to see the last messages (using `-n <N>` to control how many lines to see) or add the `-f` flag to follow while the log is being updated. If the Galaxy server keeps restarting in a loop and periodically outputs the following block, then make special note of the last error message before this block:
 ```
 Dec 05 12:44:07 usegalaxy.no systemd[1]: galaxy-gunicorn.service: main process exited, code=exited, status=1/FAILURE
 Dec 05 12:44:07 usegalaxy.no systemd[1]: Unit galaxy-gunicorn.service entered failed state.
