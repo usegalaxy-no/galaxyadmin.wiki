@@ -62,6 +62,7 @@ Dec 05 12:44:07 usegalaxy.no systemd[1]: Started Galaxygunicorn.
 ```
 - If the log complains about `No usable temporary directory found in ['/tmp', '/var/tmp' ...]`, the disk may be full. Check with `df -h` and remove unnecessary files to free up space (especially log files in `/var/log` and other temporary files).
 - If the log complains about `ConnectionResetError: [Errno 104] Connection reset by peer` and refers to the file `File "/srv/galaxy/venv/lib/python3.8/site-packages/amqp/transport.py"` there may be something wrong with Galaxy's connection to the RabbitMQ server running on the database node. Check that the RabbitMQ service is actually running, and check that the "rabbitmq" user has read access to the SSL certificate files. You can make sure that it does by executing the command `sudo setfacl -m u:rabbitmq:r /etc/letsencrypt/live/db.usegalaxy.no/xxx.pem` for each file "xxx" in that directory.
+- Check that there are no other Galaxy instances running on the server. The only Galaxy should be "galaxy-gunicorn" running as a SystemD service.
 
 ### The whole Galaxy page is blank (but it seems to have been loaded)
 - There could be problems loading the static resources (javascript and CSS) that are needed to dynamically generate the page contents after it has been loaded. Check the network log in your browser to see if some files return HTTP errors
