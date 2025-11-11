@@ -69,6 +69,7 @@ sudo -u galaxy bash
 source /srv/galaxy/venv/bin/activate
 /srv/galaxy/venv/bin/galaxyctl --config-file /srv/galaxy/config/galaxy.yml exec _default_ gunicorn
 ```
+- If Galaxy doesn't seem to start up (or takes forever to start up) but there is no output in the log, it could be that it is being blocked waiting for some resource, for instance loading configuration files from CVMFS, like `/cvmfs/data.galaxyproject.org/byhand/location/tool_data_table_conf.xml`. Check that this file can be accessed or try to temporarily comment out the "tool_data_table_config_path" setting from the "/srv/galaxy/config/galaxy.yml" file.
 
 ### The whole Galaxy page is blank (but it seems to have been loaded)
 - There could be problems loading the static resources (javascript and CSS) that are needed to dynamically generate the page contents after it has been loaded. Check the network log in your browser to see if some files return HTTP errors
