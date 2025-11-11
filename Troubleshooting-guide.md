@@ -95,8 +95,8 @@ source /srv/galaxy/venv/bin/activate
 
 ### A new tool is not working
 - If the tool fails with the error `tool_script.sh: XXX: not found`, it means something is wrong with the dependencies. Check the `<requirements>` section in the tool wrapper.
-- If the tool is failing directly after starting with the error `This tool was disabled before the job completed.  Please contact your Galaxy administrator.`, it could be solved by simply restarting the Galaxy server (`sudo systemctl restart galaxy`).
-- If you immediately get a red error message in the middle panel instead of the expected tool parameters form when you click on the tool in the Tool Panel, it might perhaps be solved by restarting the Galaxy server (`sudo systemctl restart galaxy`). 
+- If the tool is failing directly after starting with the error `This tool was disabled before the job completed.  Please contact your Galaxy administrator.`, it could be solved by simply [restarting the Galaxy server](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy).
+- If you immediately get a red error message in the middle panel instead of the expected tool parameters form when you click on the tool in the Tool Panel, it might perhaps be solved by [restarting the Galaxy server](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy). 
 - If the tool starts but fails with an error that looks something like this: `FATAL:   Unable to handle docker://.... uri: while building SIF from layers: ...: no space left on device`, it means that the Singularity container creation step has failed because there was not enough disk space. You can try building the container manually while pointing the environment variables `SINGULARITY_CACHEDIR` and `SINGULARITY_TMPDIR` (or `APPTAINER_CACHEDIR` and `APPTAINER_TMPDIR`) to a location with more space. If the problem reoccurs many times, we should consider [changing these permanently](https://github.com/usegalaxy-no/infrastructure-playbook/blob/ac040e9c577d73b862d018003408f510cb41fe0e/env/common/files/galaxy/dynamic_rules/usegalaxy/destination_specifications.yaml#L34-L37).
 - If a newly installed tool does not appear in the Tools Panel at all, check that the _profile_ attribute in the tool wrapper does not specify a more recent Galaxy version than the one currently available on UseGalaxy.no. If it does, the Galaxy server will simply ignore that tool. 
 - If a tool is unable to download required files from the internet, check that the `/etc/resolv.conf` file (which lists available DNS servers) is properly mounted inside the container by running `singularity exec <imagefile> cat /etc/resolv.conf` or  `singularity exec <imagefile> ls -l /etc/resolv.conf`. If this file does not exist inside the container, you will have to build a new Singularity image for the tool.
@@ -130,7 +130,7 @@ source /srv/galaxy/venv/bin/activate
 - Note that the _test server_ uses the same `tool_destinations.yaml` file as the production server to specify resource requirements, but the compute nodes on the test stack have less resources. This means that some tools that work on the production server will not start on the test server, because the nodes do not have enough memory/CPU. To run these tools on the test server, you can modify the `/srv/galaxy/dynamic_rules/usegalaxy/tool_destinations.yaml` file to lower the requirements of the tool or run the `scontrol update` command mentioned above to adjust the resource requirements for a single job.
 - Some jobs that are in a "new" state may be part of a workflow and are just waiting for previous steps to complete before they can start. 
 - If upload jobs (and some other minor tasks) are stuck in a queued state but other tool jobs are running correctly, there may be problems with the Celery task worker. See the section below for solutions.  
-- If "new" jobs are still not being started and are not added to the Slurm queue (particularly "upload" jobs), it means that Galaxy has failed to pick up these new jobs for some reason. Try restarting the Galaxy server with `sudo systemctl restart galaxy`. 
+- If "new" jobs are still not being started and are not added to the Slurm queue (particularly "upload" jobs), it means that Galaxy has failed to pick up these new jobs for some reason. Try [restarting the Galaxy server](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy). 
 
 
 ### Jobs handled by Celery are not running
@@ -149,7 +149,7 @@ source /srv/galaxy/venv/bin/activate
 ### Jobs are stuck in a PAUSED state in Galaxy
 - If a job is part of a workflow and an upstream step fails with an error, the jobs coming after it will be placed in a PAUSED state. 
 - Jobs can also be paused if the user has exceeded their assigned disk quota. In this case, the user must first free up space by deleting datasets they don't need anymore, and then select "Resume Paused Jobs" from the history options menu (cogwheel) to start them up.
-- If resumed jobs are still not being started by Galaxy (even if compute resources are available), you may have to restart the Galaxy server with `sudo systemctl restart galaxy`. 
+- If resumed jobs are still not being started by Galaxy (even if compute resources are available), you may have to [restart the Galaxy server](https://github.com/usegalaxy-no/galaxyadmin/wiki/How-to-restart-Galaxy). 
 
 ### Jobs are stuck in a COMPLETING state (CG) in the Slurm queue
 - First make absolutely sure that the job/process is not running at all, and that it's not just taking a long time to complete. 
