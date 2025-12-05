@@ -20,7 +20,7 @@ cd env/test
 
 When you run a playbook, Ansible will target the servers described in the `hosts` file in the same directory. The entries in the `env/test/hosts` file point to the test servers and the ones in the `env/main/hosts` file point to the production servers.
 
-In order to run a playbook, you will also need to store the password to the Ansible vault in a file called `vault_password` in your current directory (e.g. `env/test/vault_password`). This is needed in order to decrypt secret values that are encrypted in the playbooks. If you don't have this vault password, you can obtain it from another administrator.
+In order to run a playbook, you will also need to store the password to the Ansible vault in a file called `vault_password` in your current directory (e.g. `env/test/vault_password`). This is needed in order to decrypt secret values that are encrypted in the playbooks. If you don't have this vault password, you can obtain it from another administrator (or SSH into usegalaxy.no as _sysadmin_ and find it in the file `README_secrets.txt`).
 
 To run a playbook, you simply execute the command
 ```bash
