@@ -1,6 +1,6 @@
 Server Alerts are short messages displayed in colored boxes on the welcome page. These alerts are not hardcoded on the page itself but are downloaded from a [JSON-file](https://usegalaxy.no/static/server_alerts.json), formatted in HTML and inserted into the page dynamically.
 
-To add a new Server Alert, log in as "sysadmin" to the usegalaxy server with SSH [[Howto?]](How-to-ssh) and open the following file in a text editor, such as "vim" or "nano". You must do this as _sudo_ to have write permission to the file.
+To add a new Server Alert, [log in as "sysadmin" to the usegalaxy server](How-to-ssh) with SSH and open the following file in a text editor, such as "vim" or "nano". You must do this as _sudo_ to have write permission to the file.
 
 `/srv/galaxy/server/static/server_alerts.json`
 
