@@ -39,6 +39,7 @@ slurm.usegalaxy.no      1 usegalaxy_production*       mixed 20     20:1:1 201342
   * **mix** : The node is currently running jobs but it still has capacity to run more
   * **drain** : The node will not accept new jobs but will complete the jobs currently running
   * **down** : The node is unavailable for use and no jobs can run on it
+  * **inval** : This is usually due to a configuration mismatch between the compute node's actual hardware and what is defined in the `slurm.conf` file
 
 An asterisk `*` after the state means that the node is not responding.
 
@@ -192,6 +193,10 @@ The Slurm configuration files can be found in the directory `/etc/slurm/`:
 * /etc/slurm/slurmdb.conf
 * /etc/slurm/cgroup.conf
 
-Do not modify these files directly! They are created by our Ansible [infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/slurm.yml). (Note that the "slurmdb.conf" file is only on the main node)
+Do not modify these files directly! They are created by our Ansible [infrastructure playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/group_vars/slurm.yml). (Note that the "slurmdb.conf" file is only on the main node.)
+To ensure that the main "slurm.conf" file is the same on the controller and all compute nodes, this file is actually placed in the shared location `/srv/galaxy/slurm/slurm.conf` which is symlinked from `/etc/slurm/slurm.conf` on all nodes. 
 
-Logs can be found in `/var/log/slurm/`.
+Logs can be found in `/var/log/slurm/` or by running `sudo journalctl -u slurmctld` on the controller node and `sudo journalctl -u slurmd` on the compute nodes.
+
+## Troubleshooting
+* If a node is in an "inval" state, it means there is a mismatch between the resources configured for the node in `/etc/slurm/slurm.conf` and the node's actual hardware. The node cannot be _resumed_ until the issue is fixed. You can run `slurmd -C` on the compute node to display the hardware resources as detected by the OS and update the configuration accordingly. If the configured RAM is close to the actual hardware limit, the free RAM detected by the OS could be slightly lower if other processes are hogging memory when the daemon is started. For this reason, it could be wise to set the configured available memory somewhat lower. Remember to restart the daemons after making changes to the configuration.    
