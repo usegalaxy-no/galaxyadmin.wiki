@@ -34,6 +34,7 @@
         <li><a href="#a-user-has-submitted-a-lot-of-jobs-and-is-hogging-the-entire-compute-cluster">A user has submitted a lot of jobs and is hogging the entire compute cluster</a></li>
         <li><a href="#one-of-the-compute-nodes-is-not-responding">One of the compute nodes is not responding</a></li>
         <li><a href="#an-nrec-compute-node-is-unable-to-access-the-internet">An NREC compute node is unable to access the internet</a></li>
+        <li><a href="#the-autoscale-nodes-did-not-start-up-when-the-job-queue-grew">The autoscale nodes did not start up when the job queue grew</a></li>
         <li><a href="#the-compute-backend-status-page-suddenly-reports-zero-job-executions-in-the-last-week-even-though-i-know-that-some-jobs-have-been-run">The compute backend status page suddenly reports zero job executions in the last week, even though I know that some jobs have been run </a></li>
       </ul>
    </li>
@@ -178,6 +179,9 @@ If you run the `sinfo` command and a node has a star behind its state, e.g. `idl
 - Make sure the IP-address for the compute node is correct in `etc/slurm/slurm.conf` 
 - Make sure that both the main node, which is running the Slurm controller (`usegalaxy.no`), and the compute node have identical copies of the `etc/slurm/slurm.conf` file. If these differ it could cause problems. (Note: on all nodes, this file should now have been replaced with a symlink pointing to `/srv/galaxy/slurm/slurm.conf` to ensure all nodes use the same configuration.)
 - Have a look at the [Slurm troubleshooting guide](https://slurm.schedmd.com/troubleshoot.html).
+
+### The autoscale nodes did not start up when the job queue grew
+- Check the [logs](https://github.com/usegalaxy-no/infrastructure-playbook-2025/blob/main/docs/slurm-autoscaling.md#logs) to find the reason for the problem
 
 ### An NREC compute node is unable to access the internet
 - There are several layers of firewalls in NREC. In addition to configuring the firewall on the compute node itself (which is done by our [Ansible playbook](https://github.com/usegalaxy-no/infrastructure-playbook/blob/master/env/common/tasks/firewall.yml)), you must also add the node to a [security group](https://uh-iaas.readthedocs.io/security-groups.html) that allows internet access via the NREC administration interface.
